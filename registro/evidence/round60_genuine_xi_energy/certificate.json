@@ -1,0 +1,47 @@
+{
+  "round": 60,
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "axiom_audits": 13,
+  "summary": "Exact integral symmetry for genuine Riemann ξ on all σ, first derivative odd/central derivative zero, second derivative even. Original RF1 consumer refuted in round59; no proof of actual associated energy strict sign or minimum/zero bridge. External RH adapter conditional only.",
+  "row2321": {
+    "status": "VALID_GENUINE_PARAMETER_TERM_CONSUMER_REFUTED_NO_DEBIT",
+    "term": "RFEnergy60.row2321_genuine",
+    "historical_source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+    "baseXi_source_blob": "4a4f8ec9b8c91bb4d454e5554a4951fd7358dafe"
+  },
+  "related_rows": [
+    1785,
+    2321,
+    2323,
+    2324,
+    2325,
+    2326
+  ],
+  "external": {
+    "RH": {
+      "source": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "compact_repo": "https://github.com/lsernau/grh-lean",
+      "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "statement_blob": "1cd1bce93344065936b2b392b23306254e0785ef",
+      "main_blob": "a5d8389131c985a0b54ce5b0e778ee5c8126a997",
+      "term": "riemannHypothesis : RiemannHypothesis",
+      "pins": "Lean4.35 Mathlib56a0058",
+      "external_verification": "communities checked exact Mathlib statement of Alpöge's original; compact rewrite reports machine checks and comparator; no local build of external proof",
+      "adapter": "ATK.ForaDaLinha.external_rh_to_exact_producer",
+      "adapter_conditional": true
+    },
+    "BSD": {
+      "source": "https://math.mit.edu/~drew/openai-bsd/",
+      "commit": "25d68c071b48",
+      "challenge_blob": "c3ea383b41d990a4c104ffecf493d81a6cd90494",
+      "term": "WeierstrassCurve.Affine.Rat.weakBSD",
+      "sha_term": "WeierstrassCurve.Affine.Rat.finite_tateShafarevich",
+      "pin": "Lean4.34.1/Mathlib4.34.1",
+      "external_verification": "48 checks passed, repeated 24 Dec. Full refined formula over Q not in verified challenge set.",
+      "transport_blocker": "M-Core Continuacao requires entire differentiability whereas external weak BSD supplies meromorphic continuation; compare LSeries, rank-toENat vs finrank, analyticity/order and equivalence of Sha constructions across pins."
+    }
+  },
+  "debits": 0,
+  "terminal": 0
+}

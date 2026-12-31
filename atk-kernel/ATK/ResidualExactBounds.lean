@@ -131,3 +131,112 @@ end ATK.ResidualExactBounds
 #print axioms ATK.ResidualExactBounds.residualSq_le_two_mul_sq
 #print axioms ATK.ResidualExactBounds.mellin_abs_le
 #print axioms ATK.ResidualExactBounds.mellin_abs_critical_le
+open MeasureTheory Set Real
+namespace ATK.ResidualExactBounds
+open ATK.Conditional.Riemann ATK.RiemannFaithful ATK.BaezDuarteBridge ATK.ResidualMellinGuards
+
+/-- The entire reciprocal tail beyond any positive cutoff B ≥ 1,
+with its exact signed coefficient retained in tailS. -/
+theorem residual_tail_at_exact {N : ℕ} (c : Fin N → ℝ) {B : ℝ} (hB : 1 ≤ B) :
+    ∫ t in Ioi B, res c t ^ 2 = tailS c ^ 2 / B := by
+  have hB0 : 0 < B := zero_lt_one.trans_le hB
+  have hpt : ∀ t ∈ Ioi B, res c t ^ 2 = tailS c ^ 2 * t ^ (-2 : ℝ) := by
+    intro t ht
+    have ht1 : 1 < t := hB.trans_lt ht
+    have ht0 : 0 < t := zero_lt_one.trans ht1
+    rw [res_of_gt_one c ht1, Real.rpow_neg ht0.le, Real.rpow_two]
+    field_simp
+  rw [setIntegral_congr_fun measurableSet_Ioi hpt, integral_const_mul,
+    integral_Ioi_rpow_of_lt (by norm_num) hB0]
+  rw [show (-2 : ℝ) + 1 = -1 by norm_num, Real.rpow_neg hB0.le, Real.rpow_one]
+  ring
+
+/-- In contrast to the reciprocal tail, only the short head is bounded.
+No part of the energy is identified with the exact null class. -/
+theorem residual_head_at_le {N : ℕ} (c : Fin N → ℝ) {a : ℝ} (ha : 0 ≤ a) :
+    ∫ t in Ioc (0 : ℝ) a, res c t ^ 2 ≤ a * residualBound c ^ 2 := by
+  calc
+    _ ≤ ∫ _t in Ioc (0 : ℝ) a, residualBound c ^ 2 :=
+      setIntegral_mono_on ((integrable_res_sq c).mono_set Ioc_subset_Ioi_self)
+        (integrableOn_const (by simp)) measurableSet_Ioc
+        (fun t _ => res_sq_head c t)
+    _ = _ := by simp [max_eq_left ha]
+
+/-- All three components survive the change of integration window. -/
+theorem residual_window_partition {N : ℕ} (c : Fin N → ℝ)
+    {a B : ℝ} (ha : 0 ≤ a) (haB : a ≤ B) :
+    residualSq N c =
+      (∫ t in Ioc (0 : ℝ) a, res c t ^ 2) +
+      (∫ t in Ioc a B, res c t ^ 2) +
+      (∫ t in Ioi B, res c t ^ 2) := by
+  have hr := integrable_res_sq c
+  have hb : 0 ≤ B := ha.trans haB
+  have hi1 : IntegrableOn (fun t => res c t ^ 2) (Ioc (0:ℝ) a) := hr.mono_set Ioc_subset_Ioi_self
+  have hi2 := hr.mono_set (show Ioc a B ⊆ Ioi (0:ℝ) from fun t ht => ha.trans_lt ht.1)
+  have hi3 := hr.mono_set (Ioi_subset_Ioi hb)
+  have hd : Disjoint (Ioc (0:ℝ) a) (Ioc a B) :=
+    Set.disjoint_left.mpr fun t h1 h2 => (not_lt_of_ge h1.2) h2.1
+  have h12 := setIntegral_union hd measurableSet_Ioc hi1 hi2
+  rw [Ioc_union_Ioc_eq_Ioc ha haB] at h12
+  rw [residualSq_eq_res, ← Ioc_union_Ioi_eq_Ioi hb,
+    setIntegral_union (Ioc_disjoint_Ioi le_rfl) measurableSet_Ioi
+      (hr.mono_set Ioc_subset_Ioi_self) hi3, h12]
+
+/-- Finite-window certified enclosure with exact reciprocal remainder,
+valid for any finite-dimensional coefficient vector. -/
+theorem residual_window_enclosure {N : ℕ} (c : Fin N → ℝ)
+    {a B : ℝ} (ha : 0 ≤ a) (haB : a ≤ B) (hB : 1 ≤ B) :
+    (∫ t in Ioc a B, res c t ^ 2) + tailS c ^ 2 / B ≤ residualSq N c ∧
+    residualSq N c ≤ (∫ t in Ioc a B, res c t ^ 2) +
+      tailS c ^ 2 / B + a * residualBound c ^ 2 := by
+  have h := residual_window_partition c ha haB
+  rw [residual_tail_at_exact c hB] at h
+  have hhead := residual_head_at_le c ha
+  have hn : 0 ≤ ∫ t in Ioc (0:ℝ) a, res c t ^ 2 :=
+    integral_nonneg fun t => sq_nonneg _
+  constructor <;> linarith
+
+/-- The original spectral consumer now carries the exact energy window and
+both residual boundaries, without an extra convergence assumption. -/
+theorem spectral_window_enclosure {N : ℕ} (c : Fin N → ℝ)
+    {a B : ℝ} (ha : 0 ≤ a) (haB : a ≤ B) (hB : 1 ≤ B) :
+    (∫ t in Ioc a B, res c t ^ 2) + tailS c ^ 2 / B ≤
+      (2 * π)⁻¹ * ∫ τ : ℝ, ATK.EspectralDN.espectro c τ ∧
+    (2 * π)⁻¹ * ∫ τ : ℝ, ATK.EspectralDN.espectro c τ ≤
+      (∫ t in Ioc a B, res c t ^ 2) + tailS c ^ 2 / B + a * residualBound c ^ 2 := by
+  rw [← genuine_spectral_consumer c]
+  exact residual_window_enclosure c ha haB hB
+
+/-- Exact admissible head cutoff for a prescribed strictly positive
+energy tolerance. The upper reciprocal tail is evaluated exactly, not dropped. -/
+noncomputable def certifiedHeadCutoff {N : ℕ} (c : Fin N → ℝ) (ε : ℝ) : ℝ :=
+  min 1 (ε / residualBound c ^ 2)
+
+theorem certifiedHeadCutoff_pos {N : ℕ} (c : Fin N → ℝ) {ε : ℝ} (hε : 0 < ε) :
+    0 < certifiedHeadCutoff c ε := by
+  unfold certifiedHeadCutoff
+  exact lt_min zero_lt_one (div_pos hε (pow_pos (residualBound_pos c) 2))
+
+theorem residual_window_tolerance {N : ℕ} (c : Fin N → ℝ)
+    {ε B : ℝ} (hε : 0 < ε) (hB : 1 ≤ B) :
+    let a := certifiedHeadCutoff c ε
+    let E := (∫ t in Ioc a B, res c t ^ 2) + tailS c ^ 2 / B
+    E ≤ residualSq N c ∧ residualSq N c ≤ E + ε := by
+  dsimp
+  have ha := certifiedHeadCutoff_pos c hε
+  have ha1 : certifiedHeadCutoff c ε ≤ 1 := min_le_left _ _
+  have h := residual_window_enclosure c ha.le (ha1.trans hB) hB
+  have hmul : certifiedHeadCutoff c ε * residualBound c ^ 2 ≤ ε :=
+    (le_div_iff₀ (pow_pos (residualBound_pos c) 2)).mp (min_le_right _ _)
+  exact ⟨h.1, by linarith [h.2, hmul]⟩
+
+end ATK.ResidualExactBounds
+#print axioms ATK.ResidualExactBounds.residual_tail_at_exact
+#print axioms ATK.ResidualExactBounds.residual_head_at_le
+#print axioms ATK.ResidualExactBounds.residual_window_partition
+#print axioms ATK.ResidualExactBounds.residual_window_enclosure
+#print axioms ATK.ResidualExactBounds.spectral_window_enclosure
+
+#print axioms ATK.ResidualExactBounds.certifiedHeadCutoff
+#print axioms ATK.ResidualExactBounds.certifiedHeadCutoff_pos
+#print axioms ATK.ResidualExactBounds.residual_window_tolerance

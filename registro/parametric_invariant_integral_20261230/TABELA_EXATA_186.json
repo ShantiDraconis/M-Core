@@ -1,0 +1,3260 @@
+{
+  "title": "Tabela de valores exatos e relações dos 186 identificadores",
+  "semantics": {
+    "known": "exact integer or derived identity",
+    "symbolic": "exact expression, not evaluated numerically",
+    "undetermined": "no independent value supplied",
+    "scalar_model": "only valid for parameters in a common characteristic-zero field; functional model additionally assumes continuity and positive weight; original heterogeneous identifiers are not assumed to be those scalars/functions"
+  },
+  "counts": {
+    "coordinates": 186,
+    "power_sums_fundamental": 186,
+    "symmetric_coefficients_fundamental": 186,
+    "monic_polynomial_coefficients": 187,
+    "ordered_matrix_entries": 34596,
+    "pair_interactions": 17205,
+    "symmetric_entries": 17391,
+    "diagonal_entries": 186,
+    "factorial_186_exact": "7667874091030956263970112981261743381837801780958756926284038499131566656544482063016853865024329456009306176312635280724790190815220877034818460501462251512083832309369345790438272470013830340470218601504292669972386955175919960370752932203387846242188436500157002915363277749450746884661536882688000000000000000000000000000000000000000000000",
+    "factorial_186_squared_exact": "58796293075903813749902130544998368449286024877560527245678698658163079291713799723372118418519870715670069623911608894828009940647481394536155471076011497272101573144739851078217607213107481894906814716996585707815135195670687595056792402009478955096492934813009435074756101682451354753120187546463170631203600778773716171101009652726213794141133877957759125289120881319862334530528198649588642508231574295102832749340967273649189174232726221495749706374831045029808895652968990491670121124359429821037651749864597234859527875335745734149703249465334410384442316318828252107010135540556674105344000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "S0": 186,
+    "e0": 1,
+    "leading_coefficient_monic": 1,
+    "rank_bounds": [
+      0,
+      186
+    ]
+  },
+  "equations": {
+    "S_k": "sum_(j=1)^186 theta_j^k",
+    "e_k": "sum_(j1<...<jk) theta_j1*...*theta_jk",
+    "newton": "k*e_k=sum_(j=1)^k (-1)^(j-1)*e_(k-j)*S_j, k>=1",
+    "root_polynomial": "product_(j=1)^186 (T-theta_j)",
+    "root_multiplicity": "root multiset, labels not recovered by symmetric invariants alone",
+    "power_recurrence": "S_m=sum_(k=1)^186 (-1)^(k-1)*e_k*S_(m-k), m>186 (also valid m=186 with S0=186)",
+    "Jacobian_entry": "J[k,j]=k*theta_j^(k-1)",
+    "det_J": "186!*product_(i<j)(theta_j-theta_i)",
+    "discriminant": "product_(i<j)(theta_j-theta_i)^2",
+    "det_J_squared": "(186!)^2*discriminant",
+    "first_derivative": "S_k_prime=sum_(j=1)^186 k*theta_j^(k-1)*theta_j_prime",
+    "second_derivative": "S_k_second=sum_j k*((k-1)*theta_j^(k-2)*theta_j_prime^2+theta_j^(k-1)*theta_j_second), k>=2; k=1: sum theta_j_second",
+    "FTC": "integral_a^b S_k_prime(t) dt = S_k(b)-S_k(a)",
+    "weighted_integral_relation": "mu*integral_a^x f^alpha = nu*integral_a^x g^beta locally => mu*f(x)^alpha=nu*g(x)^beta under continuous integrands",
+    "log_relation": "alpha*ln(f)-beta*ln(g)=ln(nu/mu), mu,nu,f,g>0",
+    "exponent_ratio_points": "alpha/beta=ln(gu/gv)/ln(fu/fv), beta!=0 and log denominator!=0",
+    "exponent_ratio_differential": "alpha/beta=f*g_prime/(g*f_prime), beta,g,f_prime nonzero",
+    "M_k": "integral_a^b t^k*w(t) dt",
+    "center": "M1/M0; M0>0",
+    "variance": "(M0*M2-M1^2)/M0^2; M0>0",
+    "central_third": "(M0^2*M3-3*M0*M1*M2+2*M1^3)/M0^3",
+    "gram_quadratic": "v^T*G*v=integral_a^b (sum_i v_i*theta_i(t))^2*w(t) dt",
+    "gram_kernel": "G*v=0 iff the linear combination is pointwise zero on [a,b], under a<b, continuous theta,w, positive w",
+    "gram_det": "det(G)=0 iff exists nonzero v with pointwise zero combination",
+    "rank_nullity": "dim kernel=186-rank, rank is not yet determined"
+  },
+  "six_parameter_example": {
+    "free": [
+      "lambda",
+      "mu != 0"
+    ],
+    "A": "lambda*mu",
+    "B": "mu",
+    "C": "(lambda+1)*mu",
+    "D": "lambda*mu^2",
+    "E": "(lambda-1)*mu",
+    "F": "lambda",
+    "A_reconstructed": "(C+E)/2",
+    "B_reconstructed": "(C-E)/2"
+  },
+  "input_status": {
+    "N": {
+      "kind": "EXACT",
+      "value": 186
+    },
+    "a": {
+      "kind": "UNDETERMINED"
+    },
+    "b": {
+      "kind": "UNDETERMINED",
+      "constraint": "a<b"
+    },
+    "w": {
+      "kind": "UNDETERMINED",
+      "constraint": "continuous, positive on [a,b]"
+    },
+    "rank": {
+      "kind": "UNDETERMINED",
+      "range": [
+        0,
+        186
+      ]
+    },
+    "all_186_absolute_values": {
+      "kind": "UNDETERMINED"
+    }
+  },
+  "parameters": [
+    {
+      "id": "T001",
+      "index": 1,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_1",
+      "function_symbol": "theta_1(t)",
+      "first_derivative": "d/dt theta_1(t)",
+      "second_derivative": "d^2/dt^2 theta_1(t)",
+      "power_sum_term": "theta_1(t)^k",
+      "diagonal_gram": "integral_a^b theta_1(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[1,l]*theta_basis[l](t)",
+      "residual": "G[1,1]-b[1]^T*inverse(G_basis)*b[1]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T002",
+      "index": 2,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_2",
+      "function_symbol": "theta_2(t)",
+      "first_derivative": "d/dt theta_2(t)",
+      "second_derivative": "d^2/dt^2 theta_2(t)",
+      "power_sum_term": "theta_2(t)^k",
+      "diagonal_gram": "integral_a^b theta_2(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[2,l]*theta_basis[l](t)",
+      "residual": "G[2,2]-b[2]^T*inverse(G_basis)*b[2]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T003",
+      "index": 3,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_3",
+      "function_symbol": "theta_3(t)",
+      "first_derivative": "d/dt theta_3(t)",
+      "second_derivative": "d^2/dt^2 theta_3(t)",
+      "power_sum_term": "theta_3(t)^k",
+      "diagonal_gram": "integral_a^b theta_3(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[3,l]*theta_basis[l](t)",
+      "residual": "G[3,3]-b[3]^T*inverse(G_basis)*b[3]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T004",
+      "index": 4,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_4",
+      "function_symbol": "theta_4(t)",
+      "first_derivative": "d/dt theta_4(t)",
+      "second_derivative": "d^2/dt^2 theta_4(t)",
+      "power_sum_term": "theta_4(t)^k",
+      "diagonal_gram": "integral_a^b theta_4(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[4,l]*theta_basis[l](t)",
+      "residual": "G[4,4]-b[4]^T*inverse(G_basis)*b[4]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T005",
+      "index": 5,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_5",
+      "function_symbol": "theta_5(t)",
+      "first_derivative": "d/dt theta_5(t)",
+      "second_derivative": "d^2/dt^2 theta_5(t)",
+      "power_sum_term": "theta_5(t)^k",
+      "diagonal_gram": "integral_a^b theta_5(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[5,l]*theta_basis[l](t)",
+      "residual": "G[5,5]-b[5]^T*inverse(G_basis)*b[5]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T006",
+      "index": 6,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_6",
+      "function_symbol": "theta_6(t)",
+      "first_derivative": "d/dt theta_6(t)",
+      "second_derivative": "d^2/dt^2 theta_6(t)",
+      "power_sum_term": "theta_6(t)^k",
+      "diagonal_gram": "integral_a^b theta_6(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[6,l]*theta_basis[l](t)",
+      "residual": "G[6,6]-b[6]^T*inverse(G_basis)*b[6]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T007",
+      "index": 7,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_7",
+      "function_symbol": "theta_7(t)",
+      "first_derivative": "d/dt theta_7(t)",
+      "second_derivative": "d^2/dt^2 theta_7(t)",
+      "power_sum_term": "theta_7(t)^k",
+      "diagonal_gram": "integral_a^b theta_7(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[7,l]*theta_basis[l](t)",
+      "residual": "G[7,7]-b[7]^T*inverse(G_basis)*b[7]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T008",
+      "index": 8,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_8",
+      "function_symbol": "theta_8(t)",
+      "first_derivative": "d/dt theta_8(t)",
+      "second_derivative": "d^2/dt^2 theta_8(t)",
+      "power_sum_term": "theta_8(t)^k",
+      "diagonal_gram": "integral_a^b theta_8(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[8,l]*theta_basis[l](t)",
+      "residual": "G[8,8]-b[8]^T*inverse(G_basis)*b[8]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T009",
+      "index": 9,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_9",
+      "function_symbol": "theta_9(t)",
+      "first_derivative": "d/dt theta_9(t)",
+      "second_derivative": "d^2/dt^2 theta_9(t)",
+      "power_sum_term": "theta_9(t)^k",
+      "diagonal_gram": "integral_a^b theta_9(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[9,l]*theta_basis[l](t)",
+      "residual": "G[9,9]-b[9]^T*inverse(G_basis)*b[9]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T010",
+      "index": 10,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_10",
+      "function_symbol": "theta_10(t)",
+      "first_derivative": "d/dt theta_10(t)",
+      "second_derivative": "d^2/dt^2 theta_10(t)",
+      "power_sum_term": "theta_10(t)^k",
+      "diagonal_gram": "integral_a^b theta_10(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[10,l]*theta_basis[l](t)",
+      "residual": "G[10,10]-b[10]^T*inverse(G_basis)*b[10]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T011",
+      "index": 11,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_11",
+      "function_symbol": "theta_11(t)",
+      "first_derivative": "d/dt theta_11(t)",
+      "second_derivative": "d^2/dt^2 theta_11(t)",
+      "power_sum_term": "theta_11(t)^k",
+      "diagonal_gram": "integral_a^b theta_11(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[11,l]*theta_basis[l](t)",
+      "residual": "G[11,11]-b[11]^T*inverse(G_basis)*b[11]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T012",
+      "index": 12,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_12",
+      "function_symbol": "theta_12(t)",
+      "first_derivative": "d/dt theta_12(t)",
+      "second_derivative": "d^2/dt^2 theta_12(t)",
+      "power_sum_term": "theta_12(t)^k",
+      "diagonal_gram": "integral_a^b theta_12(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[12,l]*theta_basis[l](t)",
+      "residual": "G[12,12]-b[12]^T*inverse(G_basis)*b[12]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T013",
+      "index": 13,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_13",
+      "function_symbol": "theta_13(t)",
+      "first_derivative": "d/dt theta_13(t)",
+      "second_derivative": "d^2/dt^2 theta_13(t)",
+      "power_sum_term": "theta_13(t)^k",
+      "diagonal_gram": "integral_a^b theta_13(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[13,l]*theta_basis[l](t)",
+      "residual": "G[13,13]-b[13]^T*inverse(G_basis)*b[13]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T014",
+      "index": 14,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_14",
+      "function_symbol": "theta_14(t)",
+      "first_derivative": "d/dt theta_14(t)",
+      "second_derivative": "d^2/dt^2 theta_14(t)",
+      "power_sum_term": "theta_14(t)^k",
+      "diagonal_gram": "integral_a^b theta_14(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[14,l]*theta_basis[l](t)",
+      "residual": "G[14,14]-b[14]^T*inverse(G_basis)*b[14]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T015",
+      "index": 15,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_15",
+      "function_symbol": "theta_15(t)",
+      "first_derivative": "d/dt theta_15(t)",
+      "second_derivative": "d^2/dt^2 theta_15(t)",
+      "power_sum_term": "theta_15(t)^k",
+      "diagonal_gram": "integral_a^b theta_15(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[15,l]*theta_basis[l](t)",
+      "residual": "G[15,15]-b[15]^T*inverse(G_basis)*b[15]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T016",
+      "index": 16,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_16",
+      "function_symbol": "theta_16(t)",
+      "first_derivative": "d/dt theta_16(t)",
+      "second_derivative": "d^2/dt^2 theta_16(t)",
+      "power_sum_term": "theta_16(t)^k",
+      "diagonal_gram": "integral_a^b theta_16(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[16,l]*theta_basis[l](t)",
+      "residual": "G[16,16]-b[16]^T*inverse(G_basis)*b[16]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T017",
+      "index": 17,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_17",
+      "function_symbol": "theta_17(t)",
+      "first_derivative": "d/dt theta_17(t)",
+      "second_derivative": "d^2/dt^2 theta_17(t)",
+      "power_sum_term": "theta_17(t)^k",
+      "diagonal_gram": "integral_a^b theta_17(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[17,l]*theta_basis[l](t)",
+      "residual": "G[17,17]-b[17]^T*inverse(G_basis)*b[17]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T018",
+      "index": 18,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_18",
+      "function_symbol": "theta_18(t)",
+      "first_derivative": "d/dt theta_18(t)",
+      "second_derivative": "d^2/dt^2 theta_18(t)",
+      "power_sum_term": "theta_18(t)^k",
+      "diagonal_gram": "integral_a^b theta_18(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[18,l]*theta_basis[l](t)",
+      "residual": "G[18,18]-b[18]^T*inverse(G_basis)*b[18]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T019",
+      "index": 19,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_19",
+      "function_symbol": "theta_19(t)",
+      "first_derivative": "d/dt theta_19(t)",
+      "second_derivative": "d^2/dt^2 theta_19(t)",
+      "power_sum_term": "theta_19(t)^k",
+      "diagonal_gram": "integral_a^b theta_19(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[19,l]*theta_basis[l](t)",
+      "residual": "G[19,19]-b[19]^T*inverse(G_basis)*b[19]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T020",
+      "index": 20,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_20",
+      "function_symbol": "theta_20(t)",
+      "first_derivative": "d/dt theta_20(t)",
+      "second_derivative": "d^2/dt^2 theta_20(t)",
+      "power_sum_term": "theta_20(t)^k",
+      "diagonal_gram": "integral_a^b theta_20(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[20,l]*theta_basis[l](t)",
+      "residual": "G[20,20]-b[20]^T*inverse(G_basis)*b[20]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T021",
+      "index": 21,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_21",
+      "function_symbol": "theta_21(t)",
+      "first_derivative": "d/dt theta_21(t)",
+      "second_derivative": "d^2/dt^2 theta_21(t)",
+      "power_sum_term": "theta_21(t)^k",
+      "diagonal_gram": "integral_a^b theta_21(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[21,l]*theta_basis[l](t)",
+      "residual": "G[21,21]-b[21]^T*inverse(G_basis)*b[21]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T022",
+      "index": 22,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_22",
+      "function_symbol": "theta_22(t)",
+      "first_derivative": "d/dt theta_22(t)",
+      "second_derivative": "d^2/dt^2 theta_22(t)",
+      "power_sum_term": "theta_22(t)^k",
+      "diagonal_gram": "integral_a^b theta_22(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[22,l]*theta_basis[l](t)",
+      "residual": "G[22,22]-b[22]^T*inverse(G_basis)*b[22]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T023",
+      "index": 23,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_23",
+      "function_symbol": "theta_23(t)",
+      "first_derivative": "d/dt theta_23(t)",
+      "second_derivative": "d^2/dt^2 theta_23(t)",
+      "power_sum_term": "theta_23(t)^k",
+      "diagonal_gram": "integral_a^b theta_23(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[23,l]*theta_basis[l](t)",
+      "residual": "G[23,23]-b[23]^T*inverse(G_basis)*b[23]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T024",
+      "index": 24,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_24",
+      "function_symbol": "theta_24(t)",
+      "first_derivative": "d/dt theta_24(t)",
+      "second_derivative": "d^2/dt^2 theta_24(t)",
+      "power_sum_term": "theta_24(t)^k",
+      "diagonal_gram": "integral_a^b theta_24(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[24,l]*theta_basis[l](t)",
+      "residual": "G[24,24]-b[24]^T*inverse(G_basis)*b[24]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T025",
+      "index": 25,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_25",
+      "function_symbol": "theta_25(t)",
+      "first_derivative": "d/dt theta_25(t)",
+      "second_derivative": "d^2/dt^2 theta_25(t)",
+      "power_sum_term": "theta_25(t)^k",
+      "diagonal_gram": "integral_a^b theta_25(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[25,l]*theta_basis[l](t)",
+      "residual": "G[25,25]-b[25]^T*inverse(G_basis)*b[25]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T026",
+      "index": 26,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_26",
+      "function_symbol": "theta_26(t)",
+      "first_derivative": "d/dt theta_26(t)",
+      "second_derivative": "d^2/dt^2 theta_26(t)",
+      "power_sum_term": "theta_26(t)^k",
+      "diagonal_gram": "integral_a^b theta_26(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[26,l]*theta_basis[l](t)",
+      "residual": "G[26,26]-b[26]^T*inverse(G_basis)*b[26]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T027",
+      "index": 27,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_27",
+      "function_symbol": "theta_27(t)",
+      "first_derivative": "d/dt theta_27(t)",
+      "second_derivative": "d^2/dt^2 theta_27(t)",
+      "power_sum_term": "theta_27(t)^k",
+      "diagonal_gram": "integral_a^b theta_27(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[27,l]*theta_basis[l](t)",
+      "residual": "G[27,27]-b[27]^T*inverse(G_basis)*b[27]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T028",
+      "index": 28,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_28",
+      "function_symbol": "theta_28(t)",
+      "first_derivative": "d/dt theta_28(t)",
+      "second_derivative": "d^2/dt^2 theta_28(t)",
+      "power_sum_term": "theta_28(t)^k",
+      "diagonal_gram": "integral_a^b theta_28(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[28,l]*theta_basis[l](t)",
+      "residual": "G[28,28]-b[28]^T*inverse(G_basis)*b[28]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T029",
+      "index": 29,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_29",
+      "function_symbol": "theta_29(t)",
+      "first_derivative": "d/dt theta_29(t)",
+      "second_derivative": "d^2/dt^2 theta_29(t)",
+      "power_sum_term": "theta_29(t)^k",
+      "diagonal_gram": "integral_a^b theta_29(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[29,l]*theta_basis[l](t)",
+      "residual": "G[29,29]-b[29]^T*inverse(G_basis)*b[29]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T030",
+      "index": 30,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_30",
+      "function_symbol": "theta_30(t)",
+      "first_derivative": "d/dt theta_30(t)",
+      "second_derivative": "d^2/dt^2 theta_30(t)",
+      "power_sum_term": "theta_30(t)^k",
+      "diagonal_gram": "integral_a^b theta_30(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[30,l]*theta_basis[l](t)",
+      "residual": "G[30,30]-b[30]^T*inverse(G_basis)*b[30]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T031",
+      "index": 31,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_31",
+      "function_symbol": "theta_31(t)",
+      "first_derivative": "d/dt theta_31(t)",
+      "second_derivative": "d^2/dt^2 theta_31(t)",
+      "power_sum_term": "theta_31(t)^k",
+      "diagonal_gram": "integral_a^b theta_31(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[31,l]*theta_basis[l](t)",
+      "residual": "G[31,31]-b[31]^T*inverse(G_basis)*b[31]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T032",
+      "index": 32,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_32",
+      "function_symbol": "theta_32(t)",
+      "first_derivative": "d/dt theta_32(t)",
+      "second_derivative": "d^2/dt^2 theta_32(t)",
+      "power_sum_term": "theta_32(t)^k",
+      "diagonal_gram": "integral_a^b theta_32(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[32,l]*theta_basis[l](t)",
+      "residual": "G[32,32]-b[32]^T*inverse(G_basis)*b[32]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T033",
+      "index": 33,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_33",
+      "function_symbol": "theta_33(t)",
+      "first_derivative": "d/dt theta_33(t)",
+      "second_derivative": "d^2/dt^2 theta_33(t)",
+      "power_sum_term": "theta_33(t)^k",
+      "diagonal_gram": "integral_a^b theta_33(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[33,l]*theta_basis[l](t)",
+      "residual": "G[33,33]-b[33]^T*inverse(G_basis)*b[33]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T034",
+      "index": 34,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_34",
+      "function_symbol": "theta_34(t)",
+      "first_derivative": "d/dt theta_34(t)",
+      "second_derivative": "d^2/dt^2 theta_34(t)",
+      "power_sum_term": "theta_34(t)^k",
+      "diagonal_gram": "integral_a^b theta_34(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[34,l]*theta_basis[l](t)",
+      "residual": "G[34,34]-b[34]^T*inverse(G_basis)*b[34]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T035",
+      "index": 35,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_35",
+      "function_symbol": "theta_35(t)",
+      "first_derivative": "d/dt theta_35(t)",
+      "second_derivative": "d^2/dt^2 theta_35(t)",
+      "power_sum_term": "theta_35(t)^k",
+      "diagonal_gram": "integral_a^b theta_35(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[35,l]*theta_basis[l](t)",
+      "residual": "G[35,35]-b[35]^T*inverse(G_basis)*b[35]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T036",
+      "index": 36,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_36",
+      "function_symbol": "theta_36(t)",
+      "first_derivative": "d/dt theta_36(t)",
+      "second_derivative": "d^2/dt^2 theta_36(t)",
+      "power_sum_term": "theta_36(t)^k",
+      "diagonal_gram": "integral_a^b theta_36(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[36,l]*theta_basis[l](t)",
+      "residual": "G[36,36]-b[36]^T*inverse(G_basis)*b[36]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T037",
+      "index": 37,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_37",
+      "function_symbol": "theta_37(t)",
+      "first_derivative": "d/dt theta_37(t)",
+      "second_derivative": "d^2/dt^2 theta_37(t)",
+      "power_sum_term": "theta_37(t)^k",
+      "diagonal_gram": "integral_a^b theta_37(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[37,l]*theta_basis[l](t)",
+      "residual": "G[37,37]-b[37]^T*inverse(G_basis)*b[37]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T038",
+      "index": 38,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_38",
+      "function_symbol": "theta_38(t)",
+      "first_derivative": "d/dt theta_38(t)",
+      "second_derivative": "d^2/dt^2 theta_38(t)",
+      "power_sum_term": "theta_38(t)^k",
+      "diagonal_gram": "integral_a^b theta_38(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[38,l]*theta_basis[l](t)",
+      "residual": "G[38,38]-b[38]^T*inverse(G_basis)*b[38]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T039",
+      "index": 39,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_39",
+      "function_symbol": "theta_39(t)",
+      "first_derivative": "d/dt theta_39(t)",
+      "second_derivative": "d^2/dt^2 theta_39(t)",
+      "power_sum_term": "theta_39(t)^k",
+      "diagonal_gram": "integral_a^b theta_39(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[39,l]*theta_basis[l](t)",
+      "residual": "G[39,39]-b[39]^T*inverse(G_basis)*b[39]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T040",
+      "index": 40,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_40",
+      "function_symbol": "theta_40(t)",
+      "first_derivative": "d/dt theta_40(t)",
+      "second_derivative": "d^2/dt^2 theta_40(t)",
+      "power_sum_term": "theta_40(t)^k",
+      "diagonal_gram": "integral_a^b theta_40(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[40,l]*theta_basis[l](t)",
+      "residual": "G[40,40]-b[40]^T*inverse(G_basis)*b[40]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T041",
+      "index": 41,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_41",
+      "function_symbol": "theta_41(t)",
+      "first_derivative": "d/dt theta_41(t)",
+      "second_derivative": "d^2/dt^2 theta_41(t)",
+      "power_sum_term": "theta_41(t)^k",
+      "diagonal_gram": "integral_a^b theta_41(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[41,l]*theta_basis[l](t)",
+      "residual": "G[41,41]-b[41]^T*inverse(G_basis)*b[41]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T042",
+      "index": 42,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_42",
+      "function_symbol": "theta_42(t)",
+      "first_derivative": "d/dt theta_42(t)",
+      "second_derivative": "d^2/dt^2 theta_42(t)",
+      "power_sum_term": "theta_42(t)^k",
+      "diagonal_gram": "integral_a^b theta_42(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[42,l]*theta_basis[l](t)",
+      "residual": "G[42,42]-b[42]^T*inverse(G_basis)*b[42]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T043",
+      "index": 43,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_43",
+      "function_symbol": "theta_43(t)",
+      "first_derivative": "d/dt theta_43(t)",
+      "second_derivative": "d^2/dt^2 theta_43(t)",
+      "power_sum_term": "theta_43(t)^k",
+      "diagonal_gram": "integral_a^b theta_43(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[43,l]*theta_basis[l](t)",
+      "residual": "G[43,43]-b[43]^T*inverse(G_basis)*b[43]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T044",
+      "index": 44,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_44",
+      "function_symbol": "theta_44(t)",
+      "first_derivative": "d/dt theta_44(t)",
+      "second_derivative": "d^2/dt^2 theta_44(t)",
+      "power_sum_term": "theta_44(t)^k",
+      "diagonal_gram": "integral_a^b theta_44(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[44,l]*theta_basis[l](t)",
+      "residual": "G[44,44]-b[44]^T*inverse(G_basis)*b[44]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T045",
+      "index": 45,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_45",
+      "function_symbol": "theta_45(t)",
+      "first_derivative": "d/dt theta_45(t)",
+      "second_derivative": "d^2/dt^2 theta_45(t)",
+      "power_sum_term": "theta_45(t)^k",
+      "diagonal_gram": "integral_a^b theta_45(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[45,l]*theta_basis[l](t)",
+      "residual": "G[45,45]-b[45]^T*inverse(G_basis)*b[45]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T046",
+      "index": 46,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_46",
+      "function_symbol": "theta_46(t)",
+      "first_derivative": "d/dt theta_46(t)",
+      "second_derivative": "d^2/dt^2 theta_46(t)",
+      "power_sum_term": "theta_46(t)^k",
+      "diagonal_gram": "integral_a^b theta_46(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[46,l]*theta_basis[l](t)",
+      "residual": "G[46,46]-b[46]^T*inverse(G_basis)*b[46]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T047",
+      "index": 47,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_47",
+      "function_symbol": "theta_47(t)",
+      "first_derivative": "d/dt theta_47(t)",
+      "second_derivative": "d^2/dt^2 theta_47(t)",
+      "power_sum_term": "theta_47(t)^k",
+      "diagonal_gram": "integral_a^b theta_47(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[47,l]*theta_basis[l](t)",
+      "residual": "G[47,47]-b[47]^T*inverse(G_basis)*b[47]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T048",
+      "index": 48,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_48",
+      "function_symbol": "theta_48(t)",
+      "first_derivative": "d/dt theta_48(t)",
+      "second_derivative": "d^2/dt^2 theta_48(t)",
+      "power_sum_term": "theta_48(t)^k",
+      "diagonal_gram": "integral_a^b theta_48(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[48,l]*theta_basis[l](t)",
+      "residual": "G[48,48]-b[48]^T*inverse(G_basis)*b[48]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T049",
+      "index": 49,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_49",
+      "function_symbol": "theta_49(t)",
+      "first_derivative": "d/dt theta_49(t)",
+      "second_derivative": "d^2/dt^2 theta_49(t)",
+      "power_sum_term": "theta_49(t)^k",
+      "diagonal_gram": "integral_a^b theta_49(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[49,l]*theta_basis[l](t)",
+      "residual": "G[49,49]-b[49]^T*inverse(G_basis)*b[49]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T050",
+      "index": 50,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_50",
+      "function_symbol": "theta_50(t)",
+      "first_derivative": "d/dt theta_50(t)",
+      "second_derivative": "d^2/dt^2 theta_50(t)",
+      "power_sum_term": "theta_50(t)^k",
+      "diagonal_gram": "integral_a^b theta_50(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[50,l]*theta_basis[l](t)",
+      "residual": "G[50,50]-b[50]^T*inverse(G_basis)*b[50]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T051",
+      "index": 51,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_51",
+      "function_symbol": "theta_51(t)",
+      "first_derivative": "d/dt theta_51(t)",
+      "second_derivative": "d^2/dt^2 theta_51(t)",
+      "power_sum_term": "theta_51(t)^k",
+      "diagonal_gram": "integral_a^b theta_51(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[51,l]*theta_basis[l](t)",
+      "residual": "G[51,51]-b[51]^T*inverse(G_basis)*b[51]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T052",
+      "index": 52,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_52",
+      "function_symbol": "theta_52(t)",
+      "first_derivative": "d/dt theta_52(t)",
+      "second_derivative": "d^2/dt^2 theta_52(t)",
+      "power_sum_term": "theta_52(t)^k",
+      "diagonal_gram": "integral_a^b theta_52(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[52,l]*theta_basis[l](t)",
+      "residual": "G[52,52]-b[52]^T*inverse(G_basis)*b[52]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T053",
+      "index": 53,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_53",
+      "function_symbol": "theta_53(t)",
+      "first_derivative": "d/dt theta_53(t)",
+      "second_derivative": "d^2/dt^2 theta_53(t)",
+      "power_sum_term": "theta_53(t)^k",
+      "diagonal_gram": "integral_a^b theta_53(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[53,l]*theta_basis[l](t)",
+      "residual": "G[53,53]-b[53]^T*inverse(G_basis)*b[53]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T054",
+      "index": 54,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_54",
+      "function_symbol": "theta_54(t)",
+      "first_derivative": "d/dt theta_54(t)",
+      "second_derivative": "d^2/dt^2 theta_54(t)",
+      "power_sum_term": "theta_54(t)^k",
+      "diagonal_gram": "integral_a^b theta_54(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[54,l]*theta_basis[l](t)",
+      "residual": "G[54,54]-b[54]^T*inverse(G_basis)*b[54]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T055",
+      "index": 55,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_55",
+      "function_symbol": "theta_55(t)",
+      "first_derivative": "d/dt theta_55(t)",
+      "second_derivative": "d^2/dt^2 theta_55(t)",
+      "power_sum_term": "theta_55(t)^k",
+      "diagonal_gram": "integral_a^b theta_55(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[55,l]*theta_basis[l](t)",
+      "residual": "G[55,55]-b[55]^T*inverse(G_basis)*b[55]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T056",
+      "index": 56,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_56",
+      "function_symbol": "theta_56(t)",
+      "first_derivative": "d/dt theta_56(t)",
+      "second_derivative": "d^2/dt^2 theta_56(t)",
+      "power_sum_term": "theta_56(t)^k",
+      "diagonal_gram": "integral_a^b theta_56(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[56,l]*theta_basis[l](t)",
+      "residual": "G[56,56]-b[56]^T*inverse(G_basis)*b[56]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T057",
+      "index": 57,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_57",
+      "function_symbol": "theta_57(t)",
+      "first_derivative": "d/dt theta_57(t)",
+      "second_derivative": "d^2/dt^2 theta_57(t)",
+      "power_sum_term": "theta_57(t)^k",
+      "diagonal_gram": "integral_a^b theta_57(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[57,l]*theta_basis[l](t)",
+      "residual": "G[57,57]-b[57]^T*inverse(G_basis)*b[57]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T058",
+      "index": 58,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_58",
+      "function_symbol": "theta_58(t)",
+      "first_derivative": "d/dt theta_58(t)",
+      "second_derivative": "d^2/dt^2 theta_58(t)",
+      "power_sum_term": "theta_58(t)^k",
+      "diagonal_gram": "integral_a^b theta_58(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[58,l]*theta_basis[l](t)",
+      "residual": "G[58,58]-b[58]^T*inverse(G_basis)*b[58]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T059",
+      "index": 59,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_59",
+      "function_symbol": "theta_59(t)",
+      "first_derivative": "d/dt theta_59(t)",
+      "second_derivative": "d^2/dt^2 theta_59(t)",
+      "power_sum_term": "theta_59(t)^k",
+      "diagonal_gram": "integral_a^b theta_59(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[59,l]*theta_basis[l](t)",
+      "residual": "G[59,59]-b[59]^T*inverse(G_basis)*b[59]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T060",
+      "index": 60,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_60",
+      "function_symbol": "theta_60(t)",
+      "first_derivative": "d/dt theta_60(t)",
+      "second_derivative": "d^2/dt^2 theta_60(t)",
+      "power_sum_term": "theta_60(t)^k",
+      "diagonal_gram": "integral_a^b theta_60(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[60,l]*theta_basis[l](t)",
+      "residual": "G[60,60]-b[60]^T*inverse(G_basis)*b[60]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T061",
+      "index": 61,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_61",
+      "function_symbol": "theta_61(t)",
+      "first_derivative": "d/dt theta_61(t)",
+      "second_derivative": "d^2/dt^2 theta_61(t)",
+      "power_sum_term": "theta_61(t)^k",
+      "diagonal_gram": "integral_a^b theta_61(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[61,l]*theta_basis[l](t)",
+      "residual": "G[61,61]-b[61]^T*inverse(G_basis)*b[61]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T062",
+      "index": 62,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_62",
+      "function_symbol": "theta_62(t)",
+      "first_derivative": "d/dt theta_62(t)",
+      "second_derivative": "d^2/dt^2 theta_62(t)",
+      "power_sum_term": "theta_62(t)^k",
+      "diagonal_gram": "integral_a^b theta_62(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[62,l]*theta_basis[l](t)",
+      "residual": "G[62,62]-b[62]^T*inverse(G_basis)*b[62]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T063",
+      "index": 63,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_63",
+      "function_symbol": "theta_63(t)",
+      "first_derivative": "d/dt theta_63(t)",
+      "second_derivative": "d^2/dt^2 theta_63(t)",
+      "power_sum_term": "theta_63(t)^k",
+      "diagonal_gram": "integral_a^b theta_63(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[63,l]*theta_basis[l](t)",
+      "residual": "G[63,63]-b[63]^T*inverse(G_basis)*b[63]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T064",
+      "index": 64,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_64",
+      "function_symbol": "theta_64(t)",
+      "first_derivative": "d/dt theta_64(t)",
+      "second_derivative": "d^2/dt^2 theta_64(t)",
+      "power_sum_term": "theta_64(t)^k",
+      "diagonal_gram": "integral_a^b theta_64(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[64,l]*theta_basis[l](t)",
+      "residual": "G[64,64]-b[64]^T*inverse(G_basis)*b[64]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T065",
+      "index": 65,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_65",
+      "function_symbol": "theta_65(t)",
+      "first_derivative": "d/dt theta_65(t)",
+      "second_derivative": "d^2/dt^2 theta_65(t)",
+      "power_sum_term": "theta_65(t)^k",
+      "diagonal_gram": "integral_a^b theta_65(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[65,l]*theta_basis[l](t)",
+      "residual": "G[65,65]-b[65]^T*inverse(G_basis)*b[65]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T066",
+      "index": 66,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_66",
+      "function_symbol": "theta_66(t)",
+      "first_derivative": "d/dt theta_66(t)",
+      "second_derivative": "d^2/dt^2 theta_66(t)",
+      "power_sum_term": "theta_66(t)^k",
+      "diagonal_gram": "integral_a^b theta_66(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[66,l]*theta_basis[l](t)",
+      "residual": "G[66,66]-b[66]^T*inverse(G_basis)*b[66]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T067",
+      "index": 67,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_67",
+      "function_symbol": "theta_67(t)",
+      "first_derivative": "d/dt theta_67(t)",
+      "second_derivative": "d^2/dt^2 theta_67(t)",
+      "power_sum_term": "theta_67(t)^k",
+      "diagonal_gram": "integral_a^b theta_67(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[67,l]*theta_basis[l](t)",
+      "residual": "G[67,67]-b[67]^T*inverse(G_basis)*b[67]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T068",
+      "index": 68,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_68",
+      "function_symbol": "theta_68(t)",
+      "first_derivative": "d/dt theta_68(t)",
+      "second_derivative": "d^2/dt^2 theta_68(t)",
+      "power_sum_term": "theta_68(t)^k",
+      "diagonal_gram": "integral_a^b theta_68(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[68,l]*theta_basis[l](t)",
+      "residual": "G[68,68]-b[68]^T*inverse(G_basis)*b[68]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T069",
+      "index": 69,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_69",
+      "function_symbol": "theta_69(t)",
+      "first_derivative": "d/dt theta_69(t)",
+      "second_derivative": "d^2/dt^2 theta_69(t)",
+      "power_sum_term": "theta_69(t)^k",
+      "diagonal_gram": "integral_a^b theta_69(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[69,l]*theta_basis[l](t)",
+      "residual": "G[69,69]-b[69]^T*inverse(G_basis)*b[69]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T070",
+      "index": 70,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_70",
+      "function_symbol": "theta_70(t)",
+      "first_derivative": "d/dt theta_70(t)",
+      "second_derivative": "d^2/dt^2 theta_70(t)",
+      "power_sum_term": "theta_70(t)^k",
+      "diagonal_gram": "integral_a^b theta_70(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[70,l]*theta_basis[l](t)",
+      "residual": "G[70,70]-b[70]^T*inverse(G_basis)*b[70]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T071",
+      "index": 71,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_71",
+      "function_symbol": "theta_71(t)",
+      "first_derivative": "d/dt theta_71(t)",
+      "second_derivative": "d^2/dt^2 theta_71(t)",
+      "power_sum_term": "theta_71(t)^k",
+      "diagonal_gram": "integral_a^b theta_71(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[71,l]*theta_basis[l](t)",
+      "residual": "G[71,71]-b[71]^T*inverse(G_basis)*b[71]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T072",
+      "index": 72,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_72",
+      "function_symbol": "theta_72(t)",
+      "first_derivative": "d/dt theta_72(t)",
+      "second_derivative": "d^2/dt^2 theta_72(t)",
+      "power_sum_term": "theta_72(t)^k",
+      "diagonal_gram": "integral_a^b theta_72(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[72,l]*theta_basis[l](t)",
+      "residual": "G[72,72]-b[72]^T*inverse(G_basis)*b[72]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T073",
+      "index": 73,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_73",
+      "function_symbol": "theta_73(t)",
+      "first_derivative": "d/dt theta_73(t)",
+      "second_derivative": "d^2/dt^2 theta_73(t)",
+      "power_sum_term": "theta_73(t)^k",
+      "diagonal_gram": "integral_a^b theta_73(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[73,l]*theta_basis[l](t)",
+      "residual": "G[73,73]-b[73]^T*inverse(G_basis)*b[73]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T074",
+      "index": 74,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_74",
+      "function_symbol": "theta_74(t)",
+      "first_derivative": "d/dt theta_74(t)",
+      "second_derivative": "d^2/dt^2 theta_74(t)",
+      "power_sum_term": "theta_74(t)^k",
+      "diagonal_gram": "integral_a^b theta_74(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[74,l]*theta_basis[l](t)",
+      "residual": "G[74,74]-b[74]^T*inverse(G_basis)*b[74]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T075",
+      "index": 75,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_75",
+      "function_symbol": "theta_75(t)",
+      "first_derivative": "d/dt theta_75(t)",
+      "second_derivative": "d^2/dt^2 theta_75(t)",
+      "power_sum_term": "theta_75(t)^k",
+      "diagonal_gram": "integral_a^b theta_75(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[75,l]*theta_basis[l](t)",
+      "residual": "G[75,75]-b[75]^T*inverse(G_basis)*b[75]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T076",
+      "index": 76,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_76",
+      "function_symbol": "theta_76(t)",
+      "first_derivative": "d/dt theta_76(t)",
+      "second_derivative": "d^2/dt^2 theta_76(t)",
+      "power_sum_term": "theta_76(t)^k",
+      "diagonal_gram": "integral_a^b theta_76(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[76,l]*theta_basis[l](t)",
+      "residual": "G[76,76]-b[76]^T*inverse(G_basis)*b[76]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T077",
+      "index": 77,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_77",
+      "function_symbol": "theta_77(t)",
+      "first_derivative": "d/dt theta_77(t)",
+      "second_derivative": "d^2/dt^2 theta_77(t)",
+      "power_sum_term": "theta_77(t)^k",
+      "diagonal_gram": "integral_a^b theta_77(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[77,l]*theta_basis[l](t)",
+      "residual": "G[77,77]-b[77]^T*inverse(G_basis)*b[77]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T078",
+      "index": 78,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_78",
+      "function_symbol": "theta_78(t)",
+      "first_derivative": "d/dt theta_78(t)",
+      "second_derivative": "d^2/dt^2 theta_78(t)",
+      "power_sum_term": "theta_78(t)^k",
+      "diagonal_gram": "integral_a^b theta_78(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[78,l]*theta_basis[l](t)",
+      "residual": "G[78,78]-b[78]^T*inverse(G_basis)*b[78]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T079",
+      "index": 79,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_79",
+      "function_symbol": "theta_79(t)",
+      "first_derivative": "d/dt theta_79(t)",
+      "second_derivative": "d^2/dt^2 theta_79(t)",
+      "power_sum_term": "theta_79(t)^k",
+      "diagonal_gram": "integral_a^b theta_79(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[79,l]*theta_basis[l](t)",
+      "residual": "G[79,79]-b[79]^T*inverse(G_basis)*b[79]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T080",
+      "index": 80,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_80",
+      "function_symbol": "theta_80(t)",
+      "first_derivative": "d/dt theta_80(t)",
+      "second_derivative": "d^2/dt^2 theta_80(t)",
+      "power_sum_term": "theta_80(t)^k",
+      "diagonal_gram": "integral_a^b theta_80(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[80,l]*theta_basis[l](t)",
+      "residual": "G[80,80]-b[80]^T*inverse(G_basis)*b[80]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T081",
+      "index": 81,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_81",
+      "function_symbol": "theta_81(t)",
+      "first_derivative": "d/dt theta_81(t)",
+      "second_derivative": "d^2/dt^2 theta_81(t)",
+      "power_sum_term": "theta_81(t)^k",
+      "diagonal_gram": "integral_a^b theta_81(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[81,l]*theta_basis[l](t)",
+      "residual": "G[81,81]-b[81]^T*inverse(G_basis)*b[81]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T082",
+      "index": 82,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_82",
+      "function_symbol": "theta_82(t)",
+      "first_derivative": "d/dt theta_82(t)",
+      "second_derivative": "d^2/dt^2 theta_82(t)",
+      "power_sum_term": "theta_82(t)^k",
+      "diagonal_gram": "integral_a^b theta_82(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[82,l]*theta_basis[l](t)",
+      "residual": "G[82,82]-b[82]^T*inverse(G_basis)*b[82]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T083",
+      "index": 83,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_83",
+      "function_symbol": "theta_83(t)",
+      "first_derivative": "d/dt theta_83(t)",
+      "second_derivative": "d^2/dt^2 theta_83(t)",
+      "power_sum_term": "theta_83(t)^k",
+      "diagonal_gram": "integral_a^b theta_83(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[83,l]*theta_basis[l](t)",
+      "residual": "G[83,83]-b[83]^T*inverse(G_basis)*b[83]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T084",
+      "index": 84,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_84",
+      "function_symbol": "theta_84(t)",
+      "first_derivative": "d/dt theta_84(t)",
+      "second_derivative": "d^2/dt^2 theta_84(t)",
+      "power_sum_term": "theta_84(t)^k",
+      "diagonal_gram": "integral_a^b theta_84(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[84,l]*theta_basis[l](t)",
+      "residual": "G[84,84]-b[84]^T*inverse(G_basis)*b[84]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T085",
+      "index": 85,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_85",
+      "function_symbol": "theta_85(t)",
+      "first_derivative": "d/dt theta_85(t)",
+      "second_derivative": "d^2/dt^2 theta_85(t)",
+      "power_sum_term": "theta_85(t)^k",
+      "diagonal_gram": "integral_a^b theta_85(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[85,l]*theta_basis[l](t)",
+      "residual": "G[85,85]-b[85]^T*inverse(G_basis)*b[85]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T086",
+      "index": 86,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_86",
+      "function_symbol": "theta_86(t)",
+      "first_derivative": "d/dt theta_86(t)",
+      "second_derivative": "d^2/dt^2 theta_86(t)",
+      "power_sum_term": "theta_86(t)^k",
+      "diagonal_gram": "integral_a^b theta_86(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[86,l]*theta_basis[l](t)",
+      "residual": "G[86,86]-b[86]^T*inverse(G_basis)*b[86]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T087",
+      "index": 87,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_87",
+      "function_symbol": "theta_87(t)",
+      "first_derivative": "d/dt theta_87(t)",
+      "second_derivative": "d^2/dt^2 theta_87(t)",
+      "power_sum_term": "theta_87(t)^k",
+      "diagonal_gram": "integral_a^b theta_87(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[87,l]*theta_basis[l](t)",
+      "residual": "G[87,87]-b[87]^T*inverse(G_basis)*b[87]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T088",
+      "index": 88,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_88",
+      "function_symbol": "theta_88(t)",
+      "first_derivative": "d/dt theta_88(t)",
+      "second_derivative": "d^2/dt^2 theta_88(t)",
+      "power_sum_term": "theta_88(t)^k",
+      "diagonal_gram": "integral_a^b theta_88(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[88,l]*theta_basis[l](t)",
+      "residual": "G[88,88]-b[88]^T*inverse(G_basis)*b[88]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T089",
+      "index": 89,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_89",
+      "function_symbol": "theta_89(t)",
+      "first_derivative": "d/dt theta_89(t)",
+      "second_derivative": "d^2/dt^2 theta_89(t)",
+      "power_sum_term": "theta_89(t)^k",
+      "diagonal_gram": "integral_a^b theta_89(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[89,l]*theta_basis[l](t)",
+      "residual": "G[89,89]-b[89]^T*inverse(G_basis)*b[89]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T090",
+      "index": 90,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_90",
+      "function_symbol": "theta_90(t)",
+      "first_derivative": "d/dt theta_90(t)",
+      "second_derivative": "d^2/dt^2 theta_90(t)",
+      "power_sum_term": "theta_90(t)^k",
+      "diagonal_gram": "integral_a^b theta_90(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[90,l]*theta_basis[l](t)",
+      "residual": "G[90,90]-b[90]^T*inverse(G_basis)*b[90]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T091",
+      "index": 91,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_91",
+      "function_symbol": "theta_91(t)",
+      "first_derivative": "d/dt theta_91(t)",
+      "second_derivative": "d^2/dt^2 theta_91(t)",
+      "power_sum_term": "theta_91(t)^k",
+      "diagonal_gram": "integral_a^b theta_91(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[91,l]*theta_basis[l](t)",
+      "residual": "G[91,91]-b[91]^T*inverse(G_basis)*b[91]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T092",
+      "index": 92,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_92",
+      "function_symbol": "theta_92(t)",
+      "first_derivative": "d/dt theta_92(t)",
+      "second_derivative": "d^2/dt^2 theta_92(t)",
+      "power_sum_term": "theta_92(t)^k",
+      "diagonal_gram": "integral_a^b theta_92(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[92,l]*theta_basis[l](t)",
+      "residual": "G[92,92]-b[92]^T*inverse(G_basis)*b[92]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T093",
+      "index": 93,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_93",
+      "function_symbol": "theta_93(t)",
+      "first_derivative": "d/dt theta_93(t)",
+      "second_derivative": "d^2/dt^2 theta_93(t)",
+      "power_sum_term": "theta_93(t)^k",
+      "diagonal_gram": "integral_a^b theta_93(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[93,l]*theta_basis[l](t)",
+      "residual": "G[93,93]-b[93]^T*inverse(G_basis)*b[93]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T094",
+      "index": 94,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_94",
+      "function_symbol": "theta_94(t)",
+      "first_derivative": "d/dt theta_94(t)",
+      "second_derivative": "d^2/dt^2 theta_94(t)",
+      "power_sum_term": "theta_94(t)^k",
+      "diagonal_gram": "integral_a^b theta_94(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[94,l]*theta_basis[l](t)",
+      "residual": "G[94,94]-b[94]^T*inverse(G_basis)*b[94]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T095",
+      "index": 95,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_95",
+      "function_symbol": "theta_95(t)",
+      "first_derivative": "d/dt theta_95(t)",
+      "second_derivative": "d^2/dt^2 theta_95(t)",
+      "power_sum_term": "theta_95(t)^k",
+      "diagonal_gram": "integral_a^b theta_95(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[95,l]*theta_basis[l](t)",
+      "residual": "G[95,95]-b[95]^T*inverse(G_basis)*b[95]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T096",
+      "index": 96,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_96",
+      "function_symbol": "theta_96(t)",
+      "first_derivative": "d/dt theta_96(t)",
+      "second_derivative": "d^2/dt^2 theta_96(t)",
+      "power_sum_term": "theta_96(t)^k",
+      "diagonal_gram": "integral_a^b theta_96(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[96,l]*theta_basis[l](t)",
+      "residual": "G[96,96]-b[96]^T*inverse(G_basis)*b[96]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T097",
+      "index": 97,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_97",
+      "function_symbol": "theta_97(t)",
+      "first_derivative": "d/dt theta_97(t)",
+      "second_derivative": "d^2/dt^2 theta_97(t)",
+      "power_sum_term": "theta_97(t)^k",
+      "diagonal_gram": "integral_a^b theta_97(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[97,l]*theta_basis[l](t)",
+      "residual": "G[97,97]-b[97]^T*inverse(G_basis)*b[97]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T098",
+      "index": 98,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_98",
+      "function_symbol": "theta_98(t)",
+      "first_derivative": "d/dt theta_98(t)",
+      "second_derivative": "d^2/dt^2 theta_98(t)",
+      "power_sum_term": "theta_98(t)^k",
+      "diagonal_gram": "integral_a^b theta_98(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[98,l]*theta_basis[l](t)",
+      "residual": "G[98,98]-b[98]^T*inverse(G_basis)*b[98]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T099",
+      "index": 99,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_99",
+      "function_symbol": "theta_99(t)",
+      "first_derivative": "d/dt theta_99(t)",
+      "second_derivative": "d^2/dt^2 theta_99(t)",
+      "power_sum_term": "theta_99(t)^k",
+      "diagonal_gram": "integral_a^b theta_99(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[99,l]*theta_basis[l](t)",
+      "residual": "G[99,99]-b[99]^T*inverse(G_basis)*b[99]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T100",
+      "index": 100,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_100",
+      "function_symbol": "theta_100(t)",
+      "first_derivative": "d/dt theta_100(t)",
+      "second_derivative": "d^2/dt^2 theta_100(t)",
+      "power_sum_term": "theta_100(t)^k",
+      "diagonal_gram": "integral_a^b theta_100(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[100,l]*theta_basis[l](t)",
+      "residual": "G[100,100]-b[100]^T*inverse(G_basis)*b[100]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T101",
+      "index": 101,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_101",
+      "function_symbol": "theta_101(t)",
+      "first_derivative": "d/dt theta_101(t)",
+      "second_derivative": "d^2/dt^2 theta_101(t)",
+      "power_sum_term": "theta_101(t)^k",
+      "diagonal_gram": "integral_a^b theta_101(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[101,l]*theta_basis[l](t)",
+      "residual": "G[101,101]-b[101]^T*inverse(G_basis)*b[101]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T102",
+      "index": 102,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_102",
+      "function_symbol": "theta_102(t)",
+      "first_derivative": "d/dt theta_102(t)",
+      "second_derivative": "d^2/dt^2 theta_102(t)",
+      "power_sum_term": "theta_102(t)^k",
+      "diagonal_gram": "integral_a^b theta_102(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[102,l]*theta_basis[l](t)",
+      "residual": "G[102,102]-b[102]^T*inverse(G_basis)*b[102]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T103",
+      "index": 103,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_103",
+      "function_symbol": "theta_103(t)",
+      "first_derivative": "d/dt theta_103(t)",
+      "second_derivative": "d^2/dt^2 theta_103(t)",
+      "power_sum_term": "theta_103(t)^k",
+      "diagonal_gram": "integral_a^b theta_103(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[103,l]*theta_basis[l](t)",
+      "residual": "G[103,103]-b[103]^T*inverse(G_basis)*b[103]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T104",
+      "index": 104,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_104",
+      "function_symbol": "theta_104(t)",
+      "first_derivative": "d/dt theta_104(t)",
+      "second_derivative": "d^2/dt^2 theta_104(t)",
+      "power_sum_term": "theta_104(t)^k",
+      "diagonal_gram": "integral_a^b theta_104(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[104,l]*theta_basis[l](t)",
+      "residual": "G[104,104]-b[104]^T*inverse(G_basis)*b[104]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T105",
+      "index": 105,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_105",
+      "function_symbol": "theta_105(t)",
+      "first_derivative": "d/dt theta_105(t)",
+      "second_derivative": "d^2/dt^2 theta_105(t)",
+      "power_sum_term": "theta_105(t)^k",
+      "diagonal_gram": "integral_a^b theta_105(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[105,l]*theta_basis[l](t)",
+      "residual": "G[105,105]-b[105]^T*inverse(G_basis)*b[105]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T106",
+      "index": 106,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_106",
+      "function_symbol": "theta_106(t)",
+      "first_derivative": "d/dt theta_106(t)",
+      "second_derivative": "d^2/dt^2 theta_106(t)",
+      "power_sum_term": "theta_106(t)^k",
+      "diagonal_gram": "integral_a^b theta_106(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[106,l]*theta_basis[l](t)",
+      "residual": "G[106,106]-b[106]^T*inverse(G_basis)*b[106]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T107",
+      "index": 107,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_107",
+      "function_symbol": "theta_107(t)",
+      "first_derivative": "d/dt theta_107(t)",
+      "second_derivative": "d^2/dt^2 theta_107(t)",
+      "power_sum_term": "theta_107(t)^k",
+      "diagonal_gram": "integral_a^b theta_107(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[107,l]*theta_basis[l](t)",
+      "residual": "G[107,107]-b[107]^T*inverse(G_basis)*b[107]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T108",
+      "index": 108,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_108",
+      "function_symbol": "theta_108(t)",
+      "first_derivative": "d/dt theta_108(t)",
+      "second_derivative": "d^2/dt^2 theta_108(t)",
+      "power_sum_term": "theta_108(t)^k",
+      "diagonal_gram": "integral_a^b theta_108(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[108,l]*theta_basis[l](t)",
+      "residual": "G[108,108]-b[108]^T*inverse(G_basis)*b[108]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T109",
+      "index": 109,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_109",
+      "function_symbol": "theta_109(t)",
+      "first_derivative": "d/dt theta_109(t)",
+      "second_derivative": "d^2/dt^2 theta_109(t)",
+      "power_sum_term": "theta_109(t)^k",
+      "diagonal_gram": "integral_a^b theta_109(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[109,l]*theta_basis[l](t)",
+      "residual": "G[109,109]-b[109]^T*inverse(G_basis)*b[109]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T110",
+      "index": 110,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_110",
+      "function_symbol": "theta_110(t)",
+      "first_derivative": "d/dt theta_110(t)",
+      "second_derivative": "d^2/dt^2 theta_110(t)",
+      "power_sum_term": "theta_110(t)^k",
+      "diagonal_gram": "integral_a^b theta_110(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[110,l]*theta_basis[l](t)",
+      "residual": "G[110,110]-b[110]^T*inverse(G_basis)*b[110]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T111",
+      "index": 111,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_111",
+      "function_symbol": "theta_111(t)",
+      "first_derivative": "d/dt theta_111(t)",
+      "second_derivative": "d^2/dt^2 theta_111(t)",
+      "power_sum_term": "theta_111(t)^k",
+      "diagonal_gram": "integral_a^b theta_111(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[111,l]*theta_basis[l](t)",
+      "residual": "G[111,111]-b[111]^T*inverse(G_basis)*b[111]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T112",
+      "index": 112,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_112",
+      "function_symbol": "theta_112(t)",
+      "first_derivative": "d/dt theta_112(t)",
+      "second_derivative": "d^2/dt^2 theta_112(t)",
+      "power_sum_term": "theta_112(t)^k",
+      "diagonal_gram": "integral_a^b theta_112(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[112,l]*theta_basis[l](t)",
+      "residual": "G[112,112]-b[112]^T*inverse(G_basis)*b[112]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T113",
+      "index": 113,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_113",
+      "function_symbol": "theta_113(t)",
+      "first_derivative": "d/dt theta_113(t)",
+      "second_derivative": "d^2/dt^2 theta_113(t)",
+      "power_sum_term": "theta_113(t)^k",
+      "diagonal_gram": "integral_a^b theta_113(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[113,l]*theta_basis[l](t)",
+      "residual": "G[113,113]-b[113]^T*inverse(G_basis)*b[113]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T114",
+      "index": 114,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_114",
+      "function_symbol": "theta_114(t)",
+      "first_derivative": "d/dt theta_114(t)",
+      "second_derivative": "d^2/dt^2 theta_114(t)",
+      "power_sum_term": "theta_114(t)^k",
+      "diagonal_gram": "integral_a^b theta_114(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[114,l]*theta_basis[l](t)",
+      "residual": "G[114,114]-b[114]^T*inverse(G_basis)*b[114]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T115",
+      "index": 115,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_115",
+      "function_symbol": "theta_115(t)",
+      "first_derivative": "d/dt theta_115(t)",
+      "second_derivative": "d^2/dt^2 theta_115(t)",
+      "power_sum_term": "theta_115(t)^k",
+      "diagonal_gram": "integral_a^b theta_115(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[115,l]*theta_basis[l](t)",
+      "residual": "G[115,115]-b[115]^T*inverse(G_basis)*b[115]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T116",
+      "index": 116,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_116",
+      "function_symbol": "theta_116(t)",
+      "first_derivative": "d/dt theta_116(t)",
+      "second_derivative": "d^2/dt^2 theta_116(t)",
+      "power_sum_term": "theta_116(t)^k",
+      "diagonal_gram": "integral_a^b theta_116(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[116,l]*theta_basis[l](t)",
+      "residual": "G[116,116]-b[116]^T*inverse(G_basis)*b[116]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T117",
+      "index": 117,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_117",
+      "function_symbol": "theta_117(t)",
+      "first_derivative": "d/dt theta_117(t)",
+      "second_derivative": "d^2/dt^2 theta_117(t)",
+      "power_sum_term": "theta_117(t)^k",
+      "diagonal_gram": "integral_a^b theta_117(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[117,l]*theta_basis[l](t)",
+      "residual": "G[117,117]-b[117]^T*inverse(G_basis)*b[117]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T118",
+      "index": 118,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_118",
+      "function_symbol": "theta_118(t)",
+      "first_derivative": "d/dt theta_118(t)",
+      "second_derivative": "d^2/dt^2 theta_118(t)",
+      "power_sum_term": "theta_118(t)^k",
+      "diagonal_gram": "integral_a^b theta_118(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[118,l]*theta_basis[l](t)",
+      "residual": "G[118,118]-b[118]^T*inverse(G_basis)*b[118]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T119",
+      "index": 119,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_119",
+      "function_symbol": "theta_119(t)",
+      "first_derivative": "d/dt theta_119(t)",
+      "second_derivative": "d^2/dt^2 theta_119(t)",
+      "power_sum_term": "theta_119(t)^k",
+      "diagonal_gram": "integral_a^b theta_119(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[119,l]*theta_basis[l](t)",
+      "residual": "G[119,119]-b[119]^T*inverse(G_basis)*b[119]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T120",
+      "index": 120,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_120",
+      "function_symbol": "theta_120(t)",
+      "first_derivative": "d/dt theta_120(t)",
+      "second_derivative": "d^2/dt^2 theta_120(t)",
+      "power_sum_term": "theta_120(t)^k",
+      "diagonal_gram": "integral_a^b theta_120(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[120,l]*theta_basis[l](t)",
+      "residual": "G[120,120]-b[120]^T*inverse(G_basis)*b[120]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T121",
+      "index": 121,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_121",
+      "function_symbol": "theta_121(t)",
+      "first_derivative": "d/dt theta_121(t)",
+      "second_derivative": "d^2/dt^2 theta_121(t)",
+      "power_sum_term": "theta_121(t)^k",
+      "diagonal_gram": "integral_a^b theta_121(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[121,l]*theta_basis[l](t)",
+      "residual": "G[121,121]-b[121]^T*inverse(G_basis)*b[121]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T122",
+      "index": 122,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_122",
+      "function_symbol": "theta_122(t)",
+      "first_derivative": "d/dt theta_122(t)",
+      "second_derivative": "d^2/dt^2 theta_122(t)",
+      "power_sum_term": "theta_122(t)^k",
+      "diagonal_gram": "integral_a^b theta_122(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[122,l]*theta_basis[l](t)",
+      "residual": "G[122,122]-b[122]^T*inverse(G_basis)*b[122]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T123",
+      "index": 123,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_123",
+      "function_symbol": "theta_123(t)",
+      "first_derivative": "d/dt theta_123(t)",
+      "second_derivative": "d^2/dt^2 theta_123(t)",
+      "power_sum_term": "theta_123(t)^k",
+      "diagonal_gram": "integral_a^b theta_123(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[123,l]*theta_basis[l](t)",
+      "residual": "G[123,123]-b[123]^T*inverse(G_basis)*b[123]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T124",
+      "index": 124,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_124",
+      "function_symbol": "theta_124(t)",
+      "first_derivative": "d/dt theta_124(t)",
+      "second_derivative": "d^2/dt^2 theta_124(t)",
+      "power_sum_term": "theta_124(t)^k",
+      "diagonal_gram": "integral_a^b theta_124(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[124,l]*theta_basis[l](t)",
+      "residual": "G[124,124]-b[124]^T*inverse(G_basis)*b[124]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T125",
+      "index": 125,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_125",
+      "function_symbol": "theta_125(t)",
+      "first_derivative": "d/dt theta_125(t)",
+      "second_derivative": "d^2/dt^2 theta_125(t)",
+      "power_sum_term": "theta_125(t)^k",
+      "diagonal_gram": "integral_a^b theta_125(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[125,l]*theta_basis[l](t)",
+      "residual": "G[125,125]-b[125]^T*inverse(G_basis)*b[125]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T126",
+      "index": 126,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_126",
+      "function_symbol": "theta_126(t)",
+      "first_derivative": "d/dt theta_126(t)",
+      "second_derivative": "d^2/dt^2 theta_126(t)",
+      "power_sum_term": "theta_126(t)^k",
+      "diagonal_gram": "integral_a^b theta_126(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[126,l]*theta_basis[l](t)",
+      "residual": "G[126,126]-b[126]^T*inverse(G_basis)*b[126]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T127",
+      "index": 127,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_127",
+      "function_symbol": "theta_127(t)",
+      "first_derivative": "d/dt theta_127(t)",
+      "second_derivative": "d^2/dt^2 theta_127(t)",
+      "power_sum_term": "theta_127(t)^k",
+      "diagonal_gram": "integral_a^b theta_127(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[127,l]*theta_basis[l](t)",
+      "residual": "G[127,127]-b[127]^T*inverse(G_basis)*b[127]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T128",
+      "index": 128,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_128",
+      "function_symbol": "theta_128(t)",
+      "first_derivative": "d/dt theta_128(t)",
+      "second_derivative": "d^2/dt^2 theta_128(t)",
+      "power_sum_term": "theta_128(t)^k",
+      "diagonal_gram": "integral_a^b theta_128(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[128,l]*theta_basis[l](t)",
+      "residual": "G[128,128]-b[128]^T*inverse(G_basis)*b[128]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T129",
+      "index": 129,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_129",
+      "function_symbol": "theta_129(t)",
+      "first_derivative": "d/dt theta_129(t)",
+      "second_derivative": "d^2/dt^2 theta_129(t)",
+      "power_sum_term": "theta_129(t)^k",
+      "diagonal_gram": "integral_a^b theta_129(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[129,l]*theta_basis[l](t)",
+      "residual": "G[129,129]-b[129]^T*inverse(G_basis)*b[129]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T130",
+      "index": 130,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_130",
+      "function_symbol": "theta_130(t)",
+      "first_derivative": "d/dt theta_130(t)",
+      "second_derivative": "d^2/dt^2 theta_130(t)",
+      "power_sum_term": "theta_130(t)^k",
+      "diagonal_gram": "integral_a^b theta_130(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[130,l]*theta_basis[l](t)",
+      "residual": "G[130,130]-b[130]^T*inverse(G_basis)*b[130]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T131",
+      "index": 131,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_131",
+      "function_symbol": "theta_131(t)",
+      "first_derivative": "d/dt theta_131(t)",
+      "second_derivative": "d^2/dt^2 theta_131(t)",
+      "power_sum_term": "theta_131(t)^k",
+      "diagonal_gram": "integral_a^b theta_131(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[131,l]*theta_basis[l](t)",
+      "residual": "G[131,131]-b[131]^T*inverse(G_basis)*b[131]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T132",
+      "index": 132,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_132",
+      "function_symbol": "theta_132(t)",
+      "first_derivative": "d/dt theta_132(t)",
+      "second_derivative": "d^2/dt^2 theta_132(t)",
+      "power_sum_term": "theta_132(t)^k",
+      "diagonal_gram": "integral_a^b theta_132(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[132,l]*theta_basis[l](t)",
+      "residual": "G[132,132]-b[132]^T*inverse(G_basis)*b[132]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T133",
+      "index": 133,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_133",
+      "function_symbol": "theta_133(t)",
+      "first_derivative": "d/dt theta_133(t)",
+      "second_derivative": "d^2/dt^2 theta_133(t)",
+      "power_sum_term": "theta_133(t)^k",
+      "diagonal_gram": "integral_a^b theta_133(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[133,l]*theta_basis[l](t)",
+      "residual": "G[133,133]-b[133]^T*inverse(G_basis)*b[133]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T134",
+      "index": 134,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_134",
+      "function_symbol": "theta_134(t)",
+      "first_derivative": "d/dt theta_134(t)",
+      "second_derivative": "d^2/dt^2 theta_134(t)",
+      "power_sum_term": "theta_134(t)^k",
+      "diagonal_gram": "integral_a^b theta_134(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[134,l]*theta_basis[l](t)",
+      "residual": "G[134,134]-b[134]^T*inverse(G_basis)*b[134]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T135",
+      "index": 135,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_135",
+      "function_symbol": "theta_135(t)",
+      "first_derivative": "d/dt theta_135(t)",
+      "second_derivative": "d^2/dt^2 theta_135(t)",
+      "power_sum_term": "theta_135(t)^k",
+      "diagonal_gram": "integral_a^b theta_135(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[135,l]*theta_basis[l](t)",
+      "residual": "G[135,135]-b[135]^T*inverse(G_basis)*b[135]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T136",
+      "index": 136,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_136",
+      "function_symbol": "theta_136(t)",
+      "first_derivative": "d/dt theta_136(t)",
+      "second_derivative": "d^2/dt^2 theta_136(t)",
+      "power_sum_term": "theta_136(t)^k",
+      "diagonal_gram": "integral_a^b theta_136(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[136,l]*theta_basis[l](t)",
+      "residual": "G[136,136]-b[136]^T*inverse(G_basis)*b[136]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T137",
+      "index": 137,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_137",
+      "function_symbol": "theta_137(t)",
+      "first_derivative": "d/dt theta_137(t)",
+      "second_derivative": "d^2/dt^2 theta_137(t)",
+      "power_sum_term": "theta_137(t)^k",
+      "diagonal_gram": "integral_a^b theta_137(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[137,l]*theta_basis[l](t)",
+      "residual": "G[137,137]-b[137]^T*inverse(G_basis)*b[137]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T138",
+      "index": 138,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_138",
+      "function_symbol": "theta_138(t)",
+      "first_derivative": "d/dt theta_138(t)",
+      "second_derivative": "d^2/dt^2 theta_138(t)",
+      "power_sum_term": "theta_138(t)^k",
+      "diagonal_gram": "integral_a^b theta_138(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[138,l]*theta_basis[l](t)",
+      "residual": "G[138,138]-b[138]^T*inverse(G_basis)*b[138]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T139",
+      "index": 139,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_139",
+      "function_symbol": "theta_139(t)",
+      "first_derivative": "d/dt theta_139(t)",
+      "second_derivative": "d^2/dt^2 theta_139(t)",
+      "power_sum_term": "theta_139(t)^k",
+      "diagonal_gram": "integral_a^b theta_139(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[139,l]*theta_basis[l](t)",
+      "residual": "G[139,139]-b[139]^T*inverse(G_basis)*b[139]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T140",
+      "index": 140,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_140",
+      "function_symbol": "theta_140(t)",
+      "first_derivative": "d/dt theta_140(t)",
+      "second_derivative": "d^2/dt^2 theta_140(t)",
+      "power_sum_term": "theta_140(t)^k",
+      "diagonal_gram": "integral_a^b theta_140(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[140,l]*theta_basis[l](t)",
+      "residual": "G[140,140]-b[140]^T*inverse(G_basis)*b[140]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T141",
+      "index": 141,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_141",
+      "function_symbol": "theta_141(t)",
+      "first_derivative": "d/dt theta_141(t)",
+      "second_derivative": "d^2/dt^2 theta_141(t)",
+      "power_sum_term": "theta_141(t)^k",
+      "diagonal_gram": "integral_a^b theta_141(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[141,l]*theta_basis[l](t)",
+      "residual": "G[141,141]-b[141]^T*inverse(G_basis)*b[141]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T142",
+      "index": 142,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_142",
+      "function_symbol": "theta_142(t)",
+      "first_derivative": "d/dt theta_142(t)",
+      "second_derivative": "d^2/dt^2 theta_142(t)",
+      "power_sum_term": "theta_142(t)^k",
+      "diagonal_gram": "integral_a^b theta_142(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[142,l]*theta_basis[l](t)",
+      "residual": "G[142,142]-b[142]^T*inverse(G_basis)*b[142]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T143",
+      "index": 143,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_143",
+      "function_symbol": "theta_143(t)",
+      "first_derivative": "d/dt theta_143(t)",
+      "second_derivative": "d^2/dt^2 theta_143(t)",
+      "power_sum_term": "theta_143(t)^k",
+      "diagonal_gram": "integral_a^b theta_143(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[143,l]*theta_basis[l](t)",
+      "residual": "G[143,143]-b[143]^T*inverse(G_basis)*b[143]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T144",
+      "index": 144,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_144",
+      "function_symbol": "theta_144(t)",
+      "first_derivative": "d/dt theta_144(t)",
+      "second_derivative": "d^2/dt^2 theta_144(t)",
+      "power_sum_term": "theta_144(t)^k",
+      "diagonal_gram": "integral_a^b theta_144(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[144,l]*theta_basis[l](t)",
+      "residual": "G[144,144]-b[144]^T*inverse(G_basis)*b[144]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T145",
+      "index": 145,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_145",
+      "function_symbol": "theta_145(t)",
+      "first_derivative": "d/dt theta_145(t)",
+      "second_derivative": "d^2/dt^2 theta_145(t)",
+      "power_sum_term": "theta_145(t)^k",
+      "diagonal_gram": "integral_a^b theta_145(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[145,l]*theta_basis[l](t)",
+      "residual": "G[145,145]-b[145]^T*inverse(G_basis)*b[145]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T146",
+      "index": 146,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_146",
+      "function_symbol": "theta_146(t)",
+      "first_derivative": "d/dt theta_146(t)",
+      "second_derivative": "d^2/dt^2 theta_146(t)",
+      "power_sum_term": "theta_146(t)^k",
+      "diagonal_gram": "integral_a^b theta_146(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[146,l]*theta_basis[l](t)",
+      "residual": "G[146,146]-b[146]^T*inverse(G_basis)*b[146]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T147",
+      "index": 147,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_147",
+      "function_symbol": "theta_147(t)",
+      "first_derivative": "d/dt theta_147(t)",
+      "second_derivative": "d^2/dt^2 theta_147(t)",
+      "power_sum_term": "theta_147(t)^k",
+      "diagonal_gram": "integral_a^b theta_147(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[147,l]*theta_basis[l](t)",
+      "residual": "G[147,147]-b[147]^T*inverse(G_basis)*b[147]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T148",
+      "index": 148,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_148",
+      "function_symbol": "theta_148(t)",
+      "first_derivative": "d/dt theta_148(t)",
+      "second_derivative": "d^2/dt^2 theta_148(t)",
+      "power_sum_term": "theta_148(t)^k",
+      "diagonal_gram": "integral_a^b theta_148(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[148,l]*theta_basis[l](t)",
+      "residual": "G[148,148]-b[148]^T*inverse(G_basis)*b[148]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T149",
+      "index": 149,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_149",
+      "function_symbol": "theta_149(t)",
+      "first_derivative": "d/dt theta_149(t)",
+      "second_derivative": "d^2/dt^2 theta_149(t)",
+      "power_sum_term": "theta_149(t)^k",
+      "diagonal_gram": "integral_a^b theta_149(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[149,l]*theta_basis[l](t)",
+      "residual": "G[149,149]-b[149]^T*inverse(G_basis)*b[149]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T150",
+      "index": 150,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_150",
+      "function_symbol": "theta_150(t)",
+      "first_derivative": "d/dt theta_150(t)",
+      "second_derivative": "d^2/dt^2 theta_150(t)",
+      "power_sum_term": "theta_150(t)^k",
+      "diagonal_gram": "integral_a^b theta_150(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[150,l]*theta_basis[l](t)",
+      "residual": "G[150,150]-b[150]^T*inverse(G_basis)*b[150]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T151",
+      "index": 151,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_151",
+      "function_symbol": "theta_151(t)",
+      "first_derivative": "d/dt theta_151(t)",
+      "second_derivative": "d^2/dt^2 theta_151(t)",
+      "power_sum_term": "theta_151(t)^k",
+      "diagonal_gram": "integral_a^b theta_151(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[151,l]*theta_basis[l](t)",
+      "residual": "G[151,151]-b[151]^T*inverse(G_basis)*b[151]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T152",
+      "index": 152,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_152",
+      "function_symbol": "theta_152(t)",
+      "first_derivative": "d/dt theta_152(t)",
+      "second_derivative": "d^2/dt^2 theta_152(t)",
+      "power_sum_term": "theta_152(t)^k",
+      "diagonal_gram": "integral_a^b theta_152(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[152,l]*theta_basis[l](t)",
+      "residual": "G[152,152]-b[152]^T*inverse(G_basis)*b[152]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T153",
+      "index": 153,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_153",
+      "function_symbol": "theta_153(t)",
+      "first_derivative": "d/dt theta_153(t)",
+      "second_derivative": "d^2/dt^2 theta_153(t)",
+      "power_sum_term": "theta_153(t)^k",
+      "diagonal_gram": "integral_a^b theta_153(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[153,l]*theta_basis[l](t)",
+      "residual": "G[153,153]-b[153]^T*inverse(G_basis)*b[153]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T154",
+      "index": 154,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_154",
+      "function_symbol": "theta_154(t)",
+      "first_derivative": "d/dt theta_154(t)",
+      "second_derivative": "d^2/dt^2 theta_154(t)",
+      "power_sum_term": "theta_154(t)^k",
+      "diagonal_gram": "integral_a^b theta_154(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[154,l]*theta_basis[l](t)",
+      "residual": "G[154,154]-b[154]^T*inverse(G_basis)*b[154]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T155",
+      "index": 155,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_155",
+      "function_symbol": "theta_155(t)",
+      "first_derivative": "d/dt theta_155(t)",
+      "second_derivative": "d^2/dt^2 theta_155(t)",
+      "power_sum_term": "theta_155(t)^k",
+      "diagonal_gram": "integral_a^b theta_155(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[155,l]*theta_basis[l](t)",
+      "residual": "G[155,155]-b[155]^T*inverse(G_basis)*b[155]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T156",
+      "index": 156,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_156",
+      "function_symbol": "theta_156(t)",
+      "first_derivative": "d/dt theta_156(t)",
+      "second_derivative": "d^2/dt^2 theta_156(t)",
+      "power_sum_term": "theta_156(t)^k",
+      "diagonal_gram": "integral_a^b theta_156(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[156,l]*theta_basis[l](t)",
+      "residual": "G[156,156]-b[156]^T*inverse(G_basis)*b[156]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T157",
+      "index": 157,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_157",
+      "function_symbol": "theta_157(t)",
+      "first_derivative": "d/dt theta_157(t)",
+      "second_derivative": "d^2/dt^2 theta_157(t)",
+      "power_sum_term": "theta_157(t)^k",
+      "diagonal_gram": "integral_a^b theta_157(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[157,l]*theta_basis[l](t)",
+      "residual": "G[157,157]-b[157]^T*inverse(G_basis)*b[157]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T158",
+      "index": 158,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_158",
+      "function_symbol": "theta_158(t)",
+      "first_derivative": "d/dt theta_158(t)",
+      "second_derivative": "d^2/dt^2 theta_158(t)",
+      "power_sum_term": "theta_158(t)^k",
+      "diagonal_gram": "integral_a^b theta_158(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[158,l]*theta_basis[l](t)",
+      "residual": "G[158,158]-b[158]^T*inverse(G_basis)*b[158]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T159",
+      "index": 159,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_159",
+      "function_symbol": "theta_159(t)",
+      "first_derivative": "d/dt theta_159(t)",
+      "second_derivative": "d^2/dt^2 theta_159(t)",
+      "power_sum_term": "theta_159(t)^k",
+      "diagonal_gram": "integral_a^b theta_159(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[159,l]*theta_basis[l](t)",
+      "residual": "G[159,159]-b[159]^T*inverse(G_basis)*b[159]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T160",
+      "index": 160,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_160",
+      "function_symbol": "theta_160(t)",
+      "first_derivative": "d/dt theta_160(t)",
+      "second_derivative": "d^2/dt^2 theta_160(t)",
+      "power_sum_term": "theta_160(t)^k",
+      "diagonal_gram": "integral_a^b theta_160(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[160,l]*theta_basis[l](t)",
+      "residual": "G[160,160]-b[160]^T*inverse(G_basis)*b[160]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T161",
+      "index": 161,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_161",
+      "function_symbol": "theta_161(t)",
+      "first_derivative": "d/dt theta_161(t)",
+      "second_derivative": "d^2/dt^2 theta_161(t)",
+      "power_sum_term": "theta_161(t)^k",
+      "diagonal_gram": "integral_a^b theta_161(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[161,l]*theta_basis[l](t)",
+      "residual": "G[161,161]-b[161]^T*inverse(G_basis)*b[161]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T162",
+      "index": 162,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_162",
+      "function_symbol": "theta_162(t)",
+      "first_derivative": "d/dt theta_162(t)",
+      "second_derivative": "d^2/dt^2 theta_162(t)",
+      "power_sum_term": "theta_162(t)^k",
+      "diagonal_gram": "integral_a^b theta_162(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[162,l]*theta_basis[l](t)",
+      "residual": "G[162,162]-b[162]^T*inverse(G_basis)*b[162]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T163",
+      "index": 163,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_163",
+      "function_symbol": "theta_163(t)",
+      "first_derivative": "d/dt theta_163(t)",
+      "second_derivative": "d^2/dt^2 theta_163(t)",
+      "power_sum_term": "theta_163(t)^k",
+      "diagonal_gram": "integral_a^b theta_163(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[163,l]*theta_basis[l](t)",
+      "residual": "G[163,163]-b[163]^T*inverse(G_basis)*b[163]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T164",
+      "index": 164,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_164",
+      "function_symbol": "theta_164(t)",
+      "first_derivative": "d/dt theta_164(t)",
+      "second_derivative": "d^2/dt^2 theta_164(t)",
+      "power_sum_term": "theta_164(t)^k",
+      "diagonal_gram": "integral_a^b theta_164(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[164,l]*theta_basis[l](t)",
+      "residual": "G[164,164]-b[164]^T*inverse(G_basis)*b[164]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T165",
+      "index": 165,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_165",
+      "function_symbol": "theta_165(t)",
+      "first_derivative": "d/dt theta_165(t)",
+      "second_derivative": "d^2/dt^2 theta_165(t)",
+      "power_sum_term": "theta_165(t)^k",
+      "diagonal_gram": "integral_a^b theta_165(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[165,l]*theta_basis[l](t)",
+      "residual": "G[165,165]-b[165]^T*inverse(G_basis)*b[165]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T166",
+      "index": 166,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_166",
+      "function_symbol": "theta_166(t)",
+      "first_derivative": "d/dt theta_166(t)",
+      "second_derivative": "d^2/dt^2 theta_166(t)",
+      "power_sum_term": "theta_166(t)^k",
+      "diagonal_gram": "integral_a^b theta_166(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[166,l]*theta_basis[l](t)",
+      "residual": "G[166,166]-b[166]^T*inverse(G_basis)*b[166]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T167",
+      "index": 167,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_167",
+      "function_symbol": "theta_167(t)",
+      "first_derivative": "d/dt theta_167(t)",
+      "second_derivative": "d^2/dt^2 theta_167(t)",
+      "power_sum_term": "theta_167(t)^k",
+      "diagonal_gram": "integral_a^b theta_167(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[167,l]*theta_basis[l](t)",
+      "residual": "G[167,167]-b[167]^T*inverse(G_basis)*b[167]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T168",
+      "index": 168,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_168",
+      "function_symbol": "theta_168(t)",
+      "first_derivative": "d/dt theta_168(t)",
+      "second_derivative": "d^2/dt^2 theta_168(t)",
+      "power_sum_term": "theta_168(t)^k",
+      "diagonal_gram": "integral_a^b theta_168(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[168,l]*theta_basis[l](t)",
+      "residual": "G[168,168]-b[168]^T*inverse(G_basis)*b[168]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T169",
+      "index": 169,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_169",
+      "function_symbol": "theta_169(t)",
+      "first_derivative": "d/dt theta_169(t)",
+      "second_derivative": "d^2/dt^2 theta_169(t)",
+      "power_sum_term": "theta_169(t)^k",
+      "diagonal_gram": "integral_a^b theta_169(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[169,l]*theta_basis[l](t)",
+      "residual": "G[169,169]-b[169]^T*inverse(G_basis)*b[169]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T170",
+      "index": 170,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_170",
+      "function_symbol": "theta_170(t)",
+      "first_derivative": "d/dt theta_170(t)",
+      "second_derivative": "d^2/dt^2 theta_170(t)",
+      "power_sum_term": "theta_170(t)^k",
+      "diagonal_gram": "integral_a^b theta_170(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[170,l]*theta_basis[l](t)",
+      "residual": "G[170,170]-b[170]^T*inverse(G_basis)*b[170]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T171",
+      "index": 171,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_171",
+      "function_symbol": "theta_171(t)",
+      "first_derivative": "d/dt theta_171(t)",
+      "second_derivative": "d^2/dt^2 theta_171(t)",
+      "power_sum_term": "theta_171(t)^k",
+      "diagonal_gram": "integral_a^b theta_171(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[171,l]*theta_basis[l](t)",
+      "residual": "G[171,171]-b[171]^T*inverse(G_basis)*b[171]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T172",
+      "index": 172,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_172",
+      "function_symbol": "theta_172(t)",
+      "first_derivative": "d/dt theta_172(t)",
+      "second_derivative": "d^2/dt^2 theta_172(t)",
+      "power_sum_term": "theta_172(t)^k",
+      "diagonal_gram": "integral_a^b theta_172(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[172,l]*theta_basis[l](t)",
+      "residual": "G[172,172]-b[172]^T*inverse(G_basis)*b[172]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T173",
+      "index": 173,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_173",
+      "function_symbol": "theta_173(t)",
+      "first_derivative": "d/dt theta_173(t)",
+      "second_derivative": "d^2/dt^2 theta_173(t)",
+      "power_sum_term": "theta_173(t)^k",
+      "diagonal_gram": "integral_a^b theta_173(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[173,l]*theta_basis[l](t)",
+      "residual": "G[173,173]-b[173]^T*inverse(G_basis)*b[173]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T174",
+      "index": 174,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_174",
+      "function_symbol": "theta_174(t)",
+      "first_derivative": "d/dt theta_174(t)",
+      "second_derivative": "d^2/dt^2 theta_174(t)",
+      "power_sum_term": "theta_174(t)^k",
+      "diagonal_gram": "integral_a^b theta_174(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[174,l]*theta_basis[l](t)",
+      "residual": "G[174,174]-b[174]^T*inverse(G_basis)*b[174]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T175",
+      "index": 175,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_175",
+      "function_symbol": "theta_175(t)",
+      "first_derivative": "d/dt theta_175(t)",
+      "second_derivative": "d^2/dt^2 theta_175(t)",
+      "power_sum_term": "theta_175(t)^k",
+      "diagonal_gram": "integral_a^b theta_175(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[175,l]*theta_basis[l](t)",
+      "residual": "G[175,175]-b[175]^T*inverse(G_basis)*b[175]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T176",
+      "index": 176,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_176",
+      "function_symbol": "theta_176(t)",
+      "first_derivative": "d/dt theta_176(t)",
+      "second_derivative": "d^2/dt^2 theta_176(t)",
+      "power_sum_term": "theta_176(t)^k",
+      "diagonal_gram": "integral_a^b theta_176(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[176,l]*theta_basis[l](t)",
+      "residual": "G[176,176]-b[176]^T*inverse(G_basis)*b[176]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T177",
+      "index": 177,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_177",
+      "function_symbol": "theta_177(t)",
+      "first_derivative": "d/dt theta_177(t)",
+      "second_derivative": "d^2/dt^2 theta_177(t)",
+      "power_sum_term": "theta_177(t)^k",
+      "diagonal_gram": "integral_a^b theta_177(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[177,l]*theta_basis[l](t)",
+      "residual": "G[177,177]-b[177]^T*inverse(G_basis)*b[177]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T178",
+      "index": 178,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_178",
+      "function_symbol": "theta_178(t)",
+      "first_derivative": "d/dt theta_178(t)",
+      "second_derivative": "d^2/dt^2 theta_178(t)",
+      "power_sum_term": "theta_178(t)^k",
+      "diagonal_gram": "integral_a^b theta_178(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[178,l]*theta_basis[l](t)",
+      "residual": "G[178,178]-b[178]^T*inverse(G_basis)*b[178]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T179",
+      "index": 179,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_179",
+      "function_symbol": "theta_179(t)",
+      "first_derivative": "d/dt theta_179(t)",
+      "second_derivative": "d^2/dt^2 theta_179(t)",
+      "power_sum_term": "theta_179(t)^k",
+      "diagonal_gram": "integral_a^b theta_179(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[179,l]*theta_basis[l](t)",
+      "residual": "G[179,179]-b[179]^T*inverse(G_basis)*b[179]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T180",
+      "index": 180,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_180",
+      "function_symbol": "theta_180(t)",
+      "first_derivative": "d/dt theta_180(t)",
+      "second_derivative": "d^2/dt^2 theta_180(t)",
+      "power_sum_term": "theta_180(t)^k",
+      "diagonal_gram": "integral_a^b theta_180(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[180,l]*theta_basis[l](t)",
+      "residual": "G[180,180]-b[180]^T*inverse(G_basis)*b[180]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T181",
+      "index": 181,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_181",
+      "function_symbol": "theta_181(t)",
+      "first_derivative": "d/dt theta_181(t)",
+      "second_derivative": "d^2/dt^2 theta_181(t)",
+      "power_sum_term": "theta_181(t)^k",
+      "diagonal_gram": "integral_a^b theta_181(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[181,l]*theta_basis[l](t)",
+      "residual": "G[181,181]-b[181]^T*inverse(G_basis)*b[181]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T182",
+      "index": 182,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_182",
+      "function_symbol": "theta_182(t)",
+      "first_derivative": "d/dt theta_182(t)",
+      "second_derivative": "d^2/dt^2 theta_182(t)",
+      "power_sum_term": "theta_182(t)^k",
+      "diagonal_gram": "integral_a^b theta_182(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[182,l]*theta_basis[l](t)",
+      "residual": "G[182,182]-b[182]^T*inverse(G_basis)*b[182]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T183",
+      "index": 183,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_183",
+      "function_symbol": "theta_183(t)",
+      "first_derivative": "d/dt theta_183(t)",
+      "second_derivative": "d^2/dt^2 theta_183(t)",
+      "power_sum_term": "theta_183(t)^k",
+      "diagonal_gram": "integral_a^b theta_183(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[183,l]*theta_basis[l](t)",
+      "residual": "G[183,183]-b[183]^T*inverse(G_basis)*b[183]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T184",
+      "index": 184,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_184",
+      "function_symbol": "theta_184(t)",
+      "first_derivative": "d/dt theta_184(t)",
+      "second_derivative": "d^2/dt^2 theta_184(t)",
+      "power_sum_term": "theta_184(t)^k",
+      "diagonal_gram": "integral_a^b theta_184(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[184,l]*theta_basis[l](t)",
+      "residual": "G[184,184]-b[184]^T*inverse(G_basis)*b[184]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T185",
+      "index": 185,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_185",
+      "function_symbol": "theta_185(t)",
+      "first_derivative": "d/dt theta_185(t)",
+      "second_derivative": "d^2/dt^2 theta_185(t)",
+      "power_sum_term": "theta_185(t)^k",
+      "diagonal_gram": "integral_a^b theta_185(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[185,l]*theta_basis[l](t)",
+      "residual": "G[185,185]-b[185]^T*inverse(G_basis)*b[185]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    },
+    {
+      "id": "T186",
+      "index": 186,
+      "absolute_value": {
+        "kind": "UNDETERMINED",
+        "reason": "no independent equations have supplied numerical data"
+      },
+      "scalar_symbol": "theta_186",
+      "function_symbol": "theta_186(t)",
+      "first_derivative": "d/dt theta_186(t)",
+      "second_derivative": "d^2/dt^2 theta_186(t)",
+      "power_sum_term": "theta_186(t)^k",
+      "diagonal_gram": "integral_a^b theta_186(t)^2*w(t) dt",
+      "basis_reconstruction": "sum_(l=1)^r c[186,l]*theta_basis[l](t)",
+      "residual": "G[186,186]-b[186]^T*inverse(G_basis)*b[186]",
+      "conditional_reconstruction": "G_basis invertible and exact residual zero; positive weight and continuity on a<b"
+    }
+  ]
+}

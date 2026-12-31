@@ -838,3 +838,162 @@ theorem zero_mul_infinity_positive_value (c : ℝ) (hc : 0<c) :
     field_simp
 
 end ATK.Indeterminacy
+
+#print axioms ATK.Indeterminacy.Ponto.germe_mul
+#print axioms ATK.Indeterminacy.Ponto.germe_div
+#print axioms ATK.Indeterminacy.Ponto.germe_inv
+#print axioms ATK.Indeterminacy.Ponto.mul_inv_eq_um
+#print axioms ATK.Indeterminacy.Ponto.estado_div_zero_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_div_finito_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_div_infinito_iff
+#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_zero_iff
+#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_finito_iff
+#print axioms ATK.Indeterminacy.Ponto.estadoOrdem_infinito_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_inv_infinito_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_inv_zero_iff
+#print axioms ATK.Indeterminacy.Ponto.estado_inv_finito_iff
+#print axioms ATK.Indeterminacy.Ponto.medida_finita
+#print axioms ATK.Indeterminacy.Ponto.estado_zero_tendsto
+#print axioms ATK.Indeterminacy.Ponto.estado_infinito_tendsto
+#print axioms ATK.Indeterminacy.zero_div_zero_tres_estados
+#print axioms ATK.Indeterminacy.inf_div_inf_tres_estados
+#print axioms ATK.Indeterminacy.zero_div_zero_qualquer_valor
+#print axioms ATK.Indeterminacy.limite_perde_ordem
+#print axioms ATK.Indeterminacy.lhopital_mede
+#print axioms ATK.Indeterminacy.exp_sub_one_div_mede
+#print axioms ATK.Indeterminacy.zero_pow_zero_mede
+#print axioms ATK.Indeterminacy.zero_pow_zero_tendsto
+#print axioms ATK.Indeterminacy.zero_divI_zero
+#print axioms ATK.Indeterminacy.divI_of_ne
+#print axioms ATK.Indeterminacy.ι_injective
+#print axioms ATK.Indeterminacy.I_ne_ι
+#print axioms ATK.Indeterminacy.ι_add
+#print axioms ATK.Indeterminacy.ι_mul
+#print axioms ATK.Indeterminacy.mulI_I
+#print axioms ATK.Indeterminacy.addI_I
+#print axioms ATK.Indeterminacy.sem_cancelamento
+#print axioms ATK.Indeterminacy.nao_anel
+#print axioms ATK.Indeterminacy.RH_I_iff
+#print axioms ATK.Indeterminacy.Quatro.nao_B
+#print axioms ATK.Indeterminacy.Quatro.nao_N
+#print axioms ATK.Indeterminacy.Quatro.nao_T
+#print axioms ATK.Indeterminacy.Quatro.nao_nao
+#print axioms ATK.Indeterminacy.Quatro.junta_comm
+#print axioms ATK.Indeterminacy.Quatro.junta_assoc
+#print axioms ATK.Indeterminacy.Quatro.junta_idem
+#print axioms ATK.Indeterminacy.Quatro.nao_explode
+#print axioms ATK.Indeterminacy.closedMath_iff
+#print axioms ATK.Indeterminacy.closed_e_refutado_impossivel
+#print axioms ATK.Indeterminacy.flag_nao_e_prova
+#print axioms ATK.Indeterminacy.um_gerador_quadrado
+#print axioms ATK.Indeterminacy.um_gerador_otimo
+#print axioms ATK.Indeterminacy.log_majorante_tendsto
+#print axioms ATK.Indeterminacy.monotona_nao_basta
+
+
+
+
+/-! Compatibility-preserving recovery from the earlier experimental branch. Historical zero tags do not manufacture witnesses. -/
+namespace ATK.Indeterminacy
+section OrderedExtension
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- Positive infinitesimal relative to the embedded natural numbers. -/
+def PositiveInfinitesimal (e : K) : Prop :=
+  0 < e ∧ ∀ n : ℕ, (n : K) * e < 1
+
+/-- Positive unlimited element. -/
+def PositiveUnlimited (h : K) : Prop :=
+  0 < h ∧ ∀ n : ℕ, (n : K) < h
+
+theorem infinitesimal_inverse_iff (e : K) (he : 0 < e) :
+    PositiveInfinitesimal e ↔ PositiveUnlimited e⁻¹ := by
+  constructor
+  · intro h
+    refine ⟨inv_pos.mpr he, fun n => ?_⟩
+    rw [← one_div]
+    exact (lt_div_iff₀ he).2 (h.2 n)
+  · intro h
+    refine ⟨he, fun n => ?_⟩
+    have hn := h.2 n
+    rw [← one_div] at hn
+    exact (lt_div_iff₀ he).1 hn
+
+theorem infinitesimal_inverse_product (e : K) (he : PositiveInfinitesimal e) :
+    e * e⁻¹ = 1 := mul_inv_cancel₀ (ne_of_gt he.1)
+
+end OrderedExtension
+end ATK.Indeterminacy
+#print axioms ATK.Indeterminacy.infinitesimal_inverse_iff
+#print axioms ATK.Indeterminacy.infinitesimal_inverse_product
+
+
+namespace ATK.Indeterminacy
+section SignedExtension
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+def NegativeInfinitesimal (e : K) : Prop := PositiveInfinitesimal (-e)
+def NegativeUnlimited (h : K) : Prop := PositiveUnlimited (-h)
+
+theorem negative_infinitesimal_inverse_iff (e : K) (he : e < 0) :
+    NegativeInfinitesimal e ↔ NegativeUnlimited e⁻¹ := by
+  unfold NegativeInfinitesimal NegativeUnlimited
+  simpa only [inv_neg] using
+    (infinitesimal_inverse_iff (-e) (neg_pos.mpr he))
+
+theorem signed_infinitesimal_disjoint (e : K) :
+    ¬ (PositiveInfinitesimal e ∧ NegativeInfinitesimal e) := by
+  rintro ⟨hp, hn⟩
+  exact (not_lt_of_ge (neg_nonpos.mpr (le_of_lt hp.1))) hn.1
+
+theorem negative_infinitesimal_nonzero (e : K) (he : NegativeInfinitesimal e) :
+    e ≠ 0 := by
+  intro h
+  have hp := he.1
+  rw [h, neg_zero] at hp
+  exact (lt_irrefl 0) hp
+
+end SignedExtension
+end ATK.Indeterminacy
+#print axioms ATK.Indeterminacy.negative_infinitesimal_inverse_iff
+#print axioms ATK.Indeterminacy.signed_infinitesimal_disjoint
+#print axioms ATK.Indeterminacy.negative_infinitesimal_nonzero
+
+
+namespace ATK.Indeterminacy
+section InfinitesimalArithmetic
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem infinitesimal_lt_one {e : K} (he : PositiveInfinitesimal e) :
+    e < 1 := by
+  simpa using he.2 1
+
+theorem infinitesimal_mul {e f : K}
+    (he : PositiveInfinitesimal e) (hf : PositiveInfinitesimal f) :
+    PositiveInfinitesimal (e * f) := by
+  refine ⟨mul_pos he.1 hf.1, fun n => ?_⟩
+  rw [← mul_assoc]
+  calc
+    (n : K) * e * f < 1 * f := mul_lt_mul_of_pos_right (he.2 n) hf.1
+    _ < 1 := by simpa using infinitesimal_lt_one hf
+
+theorem infinitesimal_mul_strict {e f : K}
+    (he : PositiveInfinitesimal e) (hf : PositiveInfinitesimal f) :
+    e * f < e ∧ e * f < f := by
+  constructor
+  · simpa using mul_lt_mul_of_pos_left (infinitesimal_lt_one hf) he.1
+  · simpa using mul_lt_mul_of_pos_right (infinitesimal_lt_one he) hf.1
+
+theorem infinitesimal_pow_succ {e : K} (he : PositiveInfinitesimal e) (n : ℕ) :
+    PositiveInfinitesimal (e ^ (n + 1)) := by
+  induction n with
+  | zero => simpa using he
+  | succ n ih =>
+    rw [pow_succ]
+    exact infinitesimal_mul ih he
+
+end InfinitesimalArithmetic
+end ATK.Indeterminacy
+#print axioms ATK.Indeterminacy.infinitesimal_mul
+#print axioms ATK.Indeterminacy.infinitesimal_mul_strict
+#print axioms ATK.Indeterminacy.infinitesimal_pow_succ

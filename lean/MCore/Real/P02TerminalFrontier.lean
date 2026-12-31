@@ -1,3 +1,4 @@
+import MCore.Real.P01RawTotalizationProducer
 import MCore.Real.CanonicalSATBoundary
 import MCore.Real.CanonicalCircuitBits
 import MCore.Real.FailProofAllGaps
@@ -53,3 +54,18 @@ theorem pnp_final_pair_closes
 end P02TerminalFrontier
 end Real
 end MCore
+
+namespace MCore.Real.P02TerminalFrontier
+open CanonicalFinalProof CanonicalCircuitBits CanonicalSATBoundary
+
+/-- Exact P01 parameter for the historical compiler-semantics consumer.
+The independent P02 lower-bound parameter continues to be required. -/
+theorem satInNP_parameter_closed : SATInNPGap circuitBitEncoding :=
+  P01FinalCertificate.construction_closes_p01 P01RawTotalizationProducer.p01ConstructionGap_closed
+
+theorem p02_closes_internal_with_proved_P01 (hP02 : P02Target) : PneqNP :=
+  p01_p02_close_internal_separation satInNP_parameter_closed hP02
+
+#print axioms satInNP_parameter_closed
+#print axioms p02_closes_internal_with_proved_P01
+end MCore.Real.P02TerminalFrontier

@@ -27,6 +27,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "mcnf"))
+import vetor_estrutural  # noqa: E402
+
 PKG = Path(__file__).resolve().parent.parent          # atk-kernel/FINAL_ROOT
 KERNEL = PKG.parent                                    # atk-kernel
 REPO = KERNEL.parent
@@ -107,6 +110,8 @@ def anterior(nome):
 
 
 def dump(nome, obj):
+    # Lei de Integridade Vetorial: cada lacuna mantém a projeção escalar e ganha o vetor ao lado.
+    obj = vetor_estrutural.vetorizar(vetor_estrutural.remover_vetores(obj), f"atk-kernel/FINAL_ROOT/{nome}")
     (PKG / nome).write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

@@ -1,0 +1,118 @@
+{
+  "scope": "Same legacy target set, Python incremental recomputation; neither typed transport assumes/proves RH; source-level graph is not globally typechecked.",
+  "base_hash": "195ca7a6b40d1056acdc75a8185bdae907f2d81b44d2949a4caf562259c8b456",
+  "recovery_added": [
+    {
+      "conclusion": "ATK.DInfinito.dInf = 0",
+      "premises": [
+        "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)"
+      ],
+      "reference": "atk-kernel/ATK/DInfinito.lean:36 ATK.DInfinito.dInf_eq_zero_iff"
+    },
+    {
+      "conclusion": "Filter.Tendsto ATK.Conditional.Riemann.DN Filter.atTop (nhds 0)",
+      "premises": [
+        "ATK.DInfinito.dInf = 0"
+      ],
+      "reference": "atk-kernel/ATK/DInfinito.lean:36 ATK.DInfinito.dInf_eq_zero_iff"
+    },
+    {
+      "conclusion": "RiemannHypothesis",
+      "premises": [
+        "ATK.DInfinito.dInf = 0"
+      ],
+      "reference": "atk-kernel/ATK/DInfinito.lean:50 ATK.DInfinito.rh_of_dInf_eq_zero"
+    },
+    {
+      "conclusion": "ATK.DarmonMerelReducao.DMSq 6 ∧ ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p",
+      "premises": [
+        "ATK.BealDarmonMerel.DarmonMerelSq"
+      ],
+      "reference": "atk-kernel/ATK/DarmonMerelReducao.lean:137 ATK.DarmonMerelReducao.darmonMerelSq_iff"
+    },
+    {
+      "conclusion": "ATK.BealDarmonMerel.DarmonMerelSq",
+      "premises": [
+        "ATK.DarmonMerelReducao.DMSq 6 ∧ ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p"
+      ],
+      "reference": "atk-kernel/ATK/DarmonMerelReducao.lean:137 ATK.DarmonMerelReducao.darmonMerelSq_iff"
+    },
+    {
+      "conclusion": "ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p",
+      "premises": [
+        "ATK.BealDarmonMerel.DarmonMerelCube"
+      ],
+      "reference": "atk-kernel/ATK/DarmonMerelReducao.lean:151 ATK.DarmonMerelReducao.darmonMerelCube_iff"
+    },
+    {
+      "conclusion": "ATK.BealDarmonMerel.DarmonMerelCube",
+      "premises": [
+        "ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p"
+      ],
+      "reference": "atk-kernel/ATK/DarmonMerelReducao.lean:151 ATK.DarmonMerelReducao.darmonMerelCube_iff"
+    },
+    {
+      "conclusion": "(ATK.DarmonMerelReducao.DMSq 6 ∧ ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)",
+      "premises": [
+        "ATK.BealDarmonMerel.DarmonMerel"
+      ],
+      "reference": "atk-kernel/ATK/DarmonMerelReducao.lean:164 ATK.DarmonMerelReducao.darmonMerel_iff"
+    },
+    {
+      "conclusion": "ATK.BealDarmonMerel.DarmonMerel",
+      "premises": [
+        "(ATK.DarmonMerelReducao.DMSq 6 ∧ ATK.DarmonMerelReducao.DMSq 9 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMSq p) ∧ (ATK.DarmonMerelReducao.DMCube 4 ∧ ∀ p, p.Prime → 5 ≤ p → ATK.DarmonMerelReducao.DMCube p)"
+      ],
+      "reference": "atk-kernel/ATK/DarmonMerelReducao.lean:164 ATK.DarmonMerelReducao.darmonMerel_iff"
+    },
+    {
+      "conclusion": "RiemannHypothesis",
+      "premises": [
+        "ATK.FechamentoO1.RotaO1 → RiemannHypothesis | .semZeroFora h => riemann_iff_vazio.mpr h | .baezDuarte h => baezDuarteCriterion h | .entradas h => ATK.NecessidadeBD.rh_of_entradas h /-- **Toda rota tem exatamente a força de RH**: não existe produtor de O1 mais fraco que RH. -/ theorem ATK.FechamentoO1.rotaO1_iff_rh : ATK.FechamentoO1.RotaO1"
+      ],
+      "reference": "atk-kernel/ATK/FechamentoO1.lean:191 ATK.FechamentoO1.fecha_O1"
+    },
+    {
+      "conclusion": "ATK.FechamentoO1.RotaO1 → RiemannHypothesis | .semZeroFora h => riemann_iff_vazio.mpr h | .baezDuarte h => baezDuarteCriterion h | .entradas h => ATK.NecessidadeBD.rh_of_entradas h /-- **Toda rota tem exatamente a força de RH**: não existe produtor de O1 mais fraco que RH. -/ theorem ATK.FechamentoO1.rotaO1_iff_rh : ATK.FechamentoO1.RotaO1",
+      "premises": [
+        "RiemannHypothesis"
+      ],
+      "reference": "atk-kernel/ATK/FechamentoO1.lean:191 ATK.FechamentoO1.fecha_O1"
+    },
+    {
+      "conclusion": "¬ ATK.FechamentoO1.RotaO1",
+      "premises": [
+        "¬ RiemannHypothesis"
+      ],
+      "reference": "atk-kernel/ATK/FechamentoO1.lean:201 ATK.FechamentoO1.sem_rota_se_refutado"
+    },
+    {
+      "conclusion": "ATK.ZeroClasses.PureReal f 0 ∧ ¬ ATK.ZeroClasses.PureImaginary f 0 ∧ ¬ ATK.ZeroClasses.Mixed f 0",
+      "premises": [
+        "ATK.ZeroClasses.IsZero f 0"
+      ],
+      "reference": "atk-kernel/ATK/ZeroClasses/Basic.lean:168 ATK.ZeroClasses.origem_real"
+    }
+  ],
+  "new_typed_rules": [
+    {
+      "premises": [
+        "RiemannHypothesis"
+      ],
+      "conclusion": "ATK.RiemannConcrete.CompressionUnbounded",
+      "reference": "atk-kernel/ATK/Oraculo/RHCompressionTransport20261230.lean:6 ATK.Oraculo.RHCompressionTransport.compression_from_rh"
+    },
+    {
+      "premises": [
+        "ATK.RiemannConcrete.CompressionUnbounded"
+      ],
+      "conclusion": "RiemannHypothesis",
+      "reference": "atk-kernel/ATK/Oraculo/RHCompressionTransport20261230.lean:10 ATK.Oraculo.RHCompressionTransport.rh_from_compression"
+    }
+  ],
+  "total_rules": 1179,
+  "legacy_minimum": 15,
+  "legacy_winners": 4,
+  "RH_conditional_new_atoms": 136,
+  "CompressionUnbounded_reached": true
+}

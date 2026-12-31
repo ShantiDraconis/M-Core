@@ -1,0 +1,263 @@
+{
+  "round": 59,
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "audits": 26,
+  "scope": "reconstructed exact intended source slices, explicit real/topological types, not full original modules or terminal solutions",
+  "rows": [
+    {
+      "row": 1785,
+      "hypothesis": "∀ ρ : ℂ, ρ ∈ NonTrivialZeros → ρ.re ∈ GlobalMinima T",
+      "consumer": "RF1_MinimumOffCriticalLine",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        142,
+        157
+      ],
+      "excerpt": "theorem RF1_MinimumOffCriticalLine \n  (h_regularity : ∀ σ, 0 < σ → σ < 1 → EnergyFunctional T σ = EnergyFunctional T (1 - σ))\n  (h_displaced : ∃ σ₀ : ℝ, 0 < σ₀ ∧ σ₀ < 1 ∧ σ₀ ≠ 1/2 ∧ \n                 EnergyFunctional T σ₀ ≤ EnergyFunctional T (1/2))\n  (h_link : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → ρ.re ∈ GlobalMinima T) :\n  ¬RiemannHypothesis := by\n  -- If minimum is not exclusively at 1/2, and zeros follow minima,\n  -- then there exist zeros with Re(ρ) ≠ 1/2\n  intro hRH\n  obtain ⟨σ₀, hσ₀_pos, hσ₀_lt1, hσ₀_neq, hσ₀_min⟩ := h_displaced\n  -- σ₀ is in GlobalMinima (since it achieves minimum or below 1/2)\n  -- By h_link, zeros have real part in GlobalMinima\n  -- Since σ₀ ∈ GlobalMinima and σ₀ ≠ 1/2, GlobalMinima ⊈ {1/2}\n  -- This contradicts RH\n  sorry\n",
+      "status": "UNVERIFIED",
+      "term": "RFEnergy59.RF1_route_countermodel",
+      "scope": "Forward bridge zero→minimum is insufficient to derive existence of another zero; not refuted as a standalone proposition, remains open for genuine ξ."
+    },
+    {
+      "row": 1800,
+      "hypothesis": "∀ t, I t ≠ 1",
+      "consumer": "collapse_contrapositive",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/millennium-navier-stokes-I/src/formalization/NS_collapse.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "f2740aa2a5fa6b0109a792cae8e0581ac24c3dd7",
+      "source_lines": [
+        158,
+        173
+      ],
+      "excerpt": "theorem collapse_contrapositive (sol : NS_solution) :\n  (∀ t, I t ≠ 1) → no_blowup sol := by\n  intro h_coherent\n  by_contra h_blowup\n  -- h_blowup : ∃ T, blowup_enstrophy sol T\n  obtain ⟨T, hT⟩ := h_blowup\n  -- By NS_collapse_axiom, for any ε > 0, ∃ t < T with |I(t) - 1| < ε\n  have h_I_limit := NS_collapse_axiom sol T hT\n  -- Taking ε = 1/2, we get some t with I(t) arbitrarily close to 1\n  have := h_I_limit 0.5 (by linarith)\n  -- This contradicts h_coherent\n  sorry  -- Complete proof requires more infrastructure\n\n-- ===========================================================================\n-- SECTION 7: Main Theorem\n-- ===========================================================================",
+      "status": "KERNEL_REFUTED_EXACT_CONSUMER_ROUTE",
+      "term": "NSCoexistence59.collapse_contrapositive_route_refuted",
+      "scope": "Literal abstract collapse relation and pointwise I≠1 coexist with an abstract blowup predicate B(T) iff T=1. This refutes only the listed inference, not the PDE or premise alone."
+    },
+    {
+      "row": 2044,
+      "hypothesis": "(∀ (a b : ℝ), real a ⊕ real b = real (a + b)) ∧ (∀ (r : ℝ), real r ⊘ zero = I) ∧ ¬(∃ (τ : TopologicalSpace ExtendedReal), Continuous (fun p : ExtendedReal × ExtendedReal => p.1 ⊘ p.2))",
+      "consumer": "ContinuityAnalysis.fundamental_question",
+      "source": {
+        "repo": "The-Algebra-of-Ideterminate-I",
+        "path": "lean/ContinuityAnalysis.lean",
+        "commit": "cf9d19521a",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "cf9d19521a26430450ca92a194b260137ea6746d"
+      },
+      "source_blob": "788037811aaa24a015a5d7b2785d65ff3ccef2e4",
+      "source_lines": [
+        210,
+        225
+      ],
+      "excerpt": "theorem fundamental_question :\n  -- We have algebraic consistency\n  (∀ (a b : ℝ), real a ⊕ real b = real (a + b)) ∧\n  (∀ (r : ℝ), real r ⊘ zero = I) ∧\n  -- But lack topological continuity\n  ¬(∃ (τ : TopologicalSpace ExtendedReal),\n      Continuous (fun p : ExtendedReal × ExtendedReal => p.1 ⊘ p.2)) →\n  -- Question: Is this a valid mathematical structure?\n  True := by\n  intro _\n  trivial\n\n/-- Answer: Yes, it's valid as an algebraic structure, but not a topological field -/\ntheorem answer_valid_algebraic_structure :\n  ∃ (K : Type), \n    -- K has algebraic operations",
+      "status": "SOURCE_CLASSIFICATION_CORRECTED_NOT_DISCHARGED",
+      "term": "ContinuityAnalysis59.no_topology_claim_refuted",
+      "scope": "Original τ binder does not instantiate Continuous; intended unrestricted common topology claim is false, since indiscrete topology gives continuity of any operator. No proof of T₂/standard topology; original absence of instances remains source defect."
+    },
+    {
+      "row": 2321,
+      "hypothesis": "∀ σ, 0 < σ → σ < 1 → EnergyFunctional T σ = EnergyFunctional T (1 - σ)",
+      "consumer": "RF1_MinimumOffCriticalLine",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        142,
+        157
+      ],
+      "excerpt": "theorem RF1_MinimumOffCriticalLine \n  (h_regularity : ∀ σ, 0 < σ → σ < 1 → EnergyFunctional T σ = EnergyFunctional T (1 - σ))\n  (h_displaced : ∃ σ₀ : ℝ, 0 < σ₀ ∧ σ₀ < 1 ∧ σ₀ ≠ 1/2 ∧ \n                 EnergyFunctional T σ₀ ≤ EnergyFunctional T (1/2))\n  (h_link : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → ρ.re ∈ GlobalMinima T) :\n  ¬RiemannHypothesis := by\n  -- If minimum is not exclusively at 1/2, and zeros follow minima,\n  -- then there exist zeros with Re(ρ) ≠ 1/2\n  intro hRH\n  obtain ⟨σ₀, hσ₀_pos, hσ₀_lt1, hσ₀_neq, hσ₀_min⟩ := h_displaced\n  -- σ₀ is in GlobalMinima (since it achieves minimum or below 1/2)\n  -- By h_link, zeros have real part in GlobalMinima\n  -- Since σ₀ ∈ GlobalMinima and σ₀ ≠ 1/2, GlobalMinima ⊈ {1/2}\n  -- This contradicts RH\n  sorry\n",
+      "status": "UNVERIFIED",
+      "term": "RFEnergy59.RF1_route_countermodel",
+      "scope": "Energy symmetry holds in abstract model with a nonempty zero set and constant actual Lebesgue integral; does not fill symmetry for actual ξ."
+    },
+    {
+      "row": 2322,
+      "hypothesis": "∃ σ₀ : ℝ, 0 < σ₀ ∧ σ₀ < 1 ∧ σ₀ ≠ 1/2 ∧ EnergyFunctional T σ₀ ≤ EnergyFunctional T (1/2)",
+      "consumer": "RF1_MinimumOffCriticalLine",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        142,
+        157
+      ],
+      "excerpt": "theorem RF1_MinimumOffCriticalLine \n  (h_regularity : ∀ σ, 0 < σ → σ < 1 → EnergyFunctional T σ = EnergyFunctional T (1 - σ))\n  (h_displaced : ∃ σ₀ : ℝ, 0 < σ₀ ∧ σ₀ < 1 ∧ σ₀ ≠ 1/2 ∧ \n                 EnergyFunctional T σ₀ ≤ EnergyFunctional T (1/2))\n  (h_link : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → ρ.re ∈ GlobalMinima T) :\n  ¬RiemannHypothesis := by\n  -- If minimum is not exclusively at 1/2, and zeros follow minima,\n  -- then there exist zeros with Re(ρ) ≠ 1/2\n  intro hRH\n  obtain ⟨σ₀, hσ₀_pos, hσ₀_lt1, hσ₀_neq, hσ₀_min⟩ := h_displaced\n  -- σ₀ is in GlobalMinima (since it achieves minimum or below 1/2)\n  -- By h_link, zeros have real part in GlobalMinima\n  -- Since σ₀ ∈ GlobalMinima and σ₀ ≠ 1/2, GlobalMinima ⊈ {1/2}\n  -- This contradicts RH\n  sorry\n",
+      "status": "KERNEL_REFUTED_EXACT_CONSUMER_ROUTE",
+      "term": "RFEnergy59.RF1_route_countermodel",
+      "scope": "Actual historical energy integral for abstract ξ=0 at s=1/2 and 1 elsewhere satisfies listed symmetry, displaced non-strict energy and forward link with nonempty zero set, yet modeled RH holds. Refutes RF1 inference, not the actual Riemann Xi conjecture; additional unrelated global axioms such as Morse not assumed by this countermodel."
+    },
+    {
+      "row": 2323,
+      "hypothesis": "∀ σ t, 0 < σ → σ < 1 → (deriv (fun σ' => LocalPotential T σ' t) σ = 0 → deriv (deriv (fun σ' => LocalPotential T σ' t)) σ ≠ 0)",
+      "consumer": "RF2_NonPositiveCurvature",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        159,
+        174
+      ],
+      "excerpt": "theorem RF2_NonPositiveCurvature\n  (h_morse : ∀ σ t, 0 < σ → σ < 1 → \n    (deriv (fun σ' => LocalPotential T σ' t) σ = 0 → \n     deriv (deriv (fun σ' => LocalPotential T σ' t)) σ ≠ 0))\n  (h_curvature : deriv (deriv (EnergyFunctional T)) (1/2) ≤ 0)\n  (h_zeros_stable : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → \n    deriv (deriv (EnergyFunctional T)) ρ.re > 0) :\n  ¬RiemannHypothesis := by\n  -- If E''(1/2) ≤ 0, then 1/2 is not a stable minimum\n  -- But zeros require stable minima (E'' > 0)\n  -- Hence zeros cannot be at 1/2\n  intro hRH\n  -- Contradiction: any zero ρ in CriticalLine has Re(ρ) = 1/2\n  -- But h_zeros_stable requires E''(1/2) > 0\n  -- While h_curvature gives E''(1/2) ≤ 0\n  sorry",
+      "status": "UNVERIFIED",
+      "term": "RFEnergy59.curvature_refutation_of_existing_zero",
+      "scope": "Morse input is not needed for corrected curvature criterion if the zero set is independently nonempty and stable curvature given."
+    },
+    {
+      "row": 2324,
+      "hypothesis": "deriv (deriv (EnergyFunctional T)) (1/2) ≤ 0",
+      "consumer": "RF2_NonPositiveCurvature",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        159,
+        174
+      ],
+      "excerpt": "theorem RF2_NonPositiveCurvature\n  (h_morse : ∀ σ t, 0 < σ → σ < 1 → \n    (deriv (fun σ' => LocalPotential T σ' t) σ = 0 → \n     deriv (deriv (fun σ' => LocalPotential T σ' t)) σ ≠ 0))\n  (h_curvature : deriv (deriv (EnergyFunctional T)) (1/2) ≤ 0)\n  (h_zeros_stable : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → \n    deriv (deriv (EnergyFunctional T)) ρ.re > 0) :\n  ¬RiemannHypothesis := by\n  -- If E''(1/2) ≤ 0, then 1/2 is not a stable minimum\n  -- But zeros require stable minima (E'' > 0)\n  -- Hence zeros cannot be at 1/2\n  intro hRH\n  -- Contradiction: any zero ρ in CriticalLine has Re(ρ) = 1/2\n  -- But h_zeros_stable requires E''(1/2) > 0\n  -- While h_curvature gives E''(1/2) ≤ 0\n  sorry",
+      "status": "UNVERIFIED",
+      "term": "RFEnergy59.curvature_refutation_of_existing_zero",
+      "scope": "Curvature remains open; repaired conditional needs nonempty zeros and opposing signs."
+    },
+    {
+      "row": 2325,
+      "hypothesis": "∀ ρ : ℂ, ρ ∈ NonTrivialZeros → deriv (deriv (EnergyFunctional T)) ρ.re > 0",
+      "consumer": "RF2_NonPositiveCurvature",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        159,
+        174
+      ],
+      "excerpt": "theorem RF2_NonPositiveCurvature\n  (h_morse : ∀ σ t, 0 < σ → σ < 1 → \n    (deriv (fun σ' => LocalPotential T σ' t) σ = 0 → \n     deriv (deriv (fun σ' => LocalPotential T σ' t)) σ ≠ 0))\n  (h_curvature : deriv (deriv (EnergyFunctional T)) (1/2) ≤ 0)\n  (h_zeros_stable : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → \n    deriv (deriv (EnergyFunctional T)) ρ.re > 0) :\n  ¬RiemannHypothesis := by\n  -- If E''(1/2) ≤ 0, then 1/2 is not a stable minimum\n  -- But zeros require stable minima (E'' > 0)\n  -- Hence zeros cannot be at 1/2\n  intro hRH\n  -- Contradiction: any zero ρ in CriticalLine has Re(ρ) = 1/2\n  -- But h_zeros_stable requires E''(1/2) > 0\n  -- While h_curvature gives E''(1/2) ≤ 0\n  sorry",
+      "status": "UNVERIFIED",
+      "term": "RFEnergy59.curvature_refutation_of_existing_zero",
+      "scope": "Positive curvature at all zeros remains open, corrected conditional term available."
+    },
+    {
+      "row": 2326,
+      "hypothesis": "∃ σ₀ : ℝ, 0 < σ₀ ∧ σ₀ < 1 ∧ σ₀ ≠ 1/2 ∧ EnergyFunctional T σ₀ < EnergyFunctional T (1/2)",
+      "consumer": "MostPlausibleRefutation",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        206,
+        221
+      ],
+      "excerpt": "theorem MostPlausibleRefutation\n  (h_strict : ∃ σ₀ : ℝ, 0 < σ₀ ∧ σ₀ < 1 ∧ σ₀ ≠ 1/2 ∧ \n              EnergyFunctional T σ₀ < EnergyFunctional T (1/2))\n  (h_link : ∀ ρ : ℂ, ρ ∈ NonTrivialZeros → \n            EnergyFunctional T ρ.re = MinEnergy T) :\n  ¬RiemannHypothesis := by\n  intro hRH\n  obtain ⟨σ₀, hσ₀_pos, hσ₀_lt1, hσ₀_neq, hσ₀_strict⟩ := h_strict\n  -- σ₀ achieves strictly lower energy than 1/2\n  -- Hence MinEnergy T < E(1/2)\n  -- By h_link, all zeros have E(Re(ρ)) = MinEnergy\n  -- So Re(ρ) ≠ 1/2 for all zeros\n  -- This contradicts RH\n  sorry\n\n/-! # 8. Key Dependency: Law 4 -/",
+      "status": "UNVERIFIED",
+      "term": "RFEnergy59.strict_refutation_of_existing_zero",
+      "scope": "Strict energy route proven with actual integral nonnegativity, zero existence and link; no unconditional strict displacement bound."
+    },
+    {
+      "row": 2328,
+      "hypothesis": "GlobalMinima T ≠ {1/2}",
+      "consumer": "Framework_Depends_On_Law4",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "branches/Millennium-rh-energy-torus-quantum/copilot_add-refutation-scheme-riemann/RiemannRefutation.lean",
+        "commit": "0134d4e0f6",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "0134d4e0f6de1a7f3772a8c8e04a78760ab9bc6a"
+      },
+      "source_blob": "d68c1fb1dc9c0905f65a71da094d3b15a77ad447",
+      "source_lines": [
+        224,
+        237
+      ],
+      "excerpt": "theorem Framework_Depends_On_Law4 :\n  (∀ ρ : ℂ, ρ ∈ NonTrivialZeros → ρ.re ∈ GlobalMinima T) → \n  (GlobalMinima T ≠ {1/2}) → \n  ¬RiemannHypothesis := by\n  intro h_law4 h_not_half\n  intro hRH\n  -- There exists σ ∈ GlobalMinima with σ ≠ 1/2\n  -- By h_law4, zeros have real part in GlobalMinima\n  -- Hence some zero has real part ≠ 1/2\n  -- Contradiction with RH\n  sorry\n\nend\n",
+      "status": "KERNEL_REFUTED_EXACT_CONSUMER_ROUTE",
+      "term": "RFEnergy59.Law4_route_countermodel",
+      "scope": "Same abstract xi model, GlobalMinima is entire (0,1), forward inclusion holds, all model zeros central. A reverse realization bridge suffices when an exterior minimizer exists; actual Riemann hypothesis untouched."
+    },
+    {
+      "row": 2434,
+      "hypothesis": "∀ t, t ≥ 0 → I t ≠ 1",
+      "consumer": "NS_no_blowup_if_I_ne_1",
+      "source": {
+        "repo": "mvei-formal-public",
+        "path": "imports/millennium-navier-stokes-I/src/formalization/NS_collapse.lean",
+        "commit": "ff238f5acf",
+        "at_tip": true,
+        "versions": 1,
+        "commit_sha": "ff238f5acfdb7fb6a0467aa73025b7805a9f39fa"
+      },
+      "source_blob": "f2740aa2a5fa6b0109a792cae8e0581ac24c3dd7",
+      "source_lines": [
+        177,
+        192
+      ],
+      "excerpt": "theorem NS_no_blowup_if_I_ne_1 (sol : NS_solution) :\n  (∀ t, t ≥ 0 → I t ≠ 1) → no_blowup sol := by\n  intro h_coherent\n  exact collapse_contrapositive sol (fun t => h_coherent t (by linarith))\n\n-- ===========================================================================\n-- SECTION 8: Two-Phase Picture\n-- ===========================================================================\n\n/-- Phase classification -/\ninductive PhaseType where\n  | Coherent : PhaseType    -- I(t) ≠ 1 for all t\n  | Collapsed : PhaseType   -- I(t) → 1 as t → T⁻\n  | Unknown : PhaseType\n\n/-- Corollary (Two-phase picture):",
+      "status": "KERNEL_REFUTED_EXACT_CONSUMER_ROUTE",
+      "term": "NSCoexistence59.NS_no_blowup_if_I_ne_1_route_refuted",
+      "scope": "Pointwise noncollision even on all nonnegative times is compatible with finite-time proximity in the abstract source relation. Corrected uniform gap is sufficient but remains an independent condition on genuine dynamics."
+    }
+  ],
+  "auxiliary": [
+    "ContinuityAnalysis59.extended_division_piecewise_continuous_refuted",
+    "ContinuityAnalysis59.limits_dont_determine_point_value",
+    "NSCoexistence59.corrected_collapse_contrapositive",
+    "RFEnergy59.corrected_reverse_bridge",
+    "RFEnergy59.strict_refutation_of_existing_zero",
+    "RFEnergy59.curvature_refutation_of_existing_zero"
+  ],
+  "debits": 5,
+  "refutations": 4,
+  "structural": 1,
+  "terminal": 0
+}

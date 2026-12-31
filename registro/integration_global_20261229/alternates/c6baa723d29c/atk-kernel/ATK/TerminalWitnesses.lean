@@ -1,0 +1,397 @@
+import ATK.NecessidadeRH
+import Mathlib.Basic.ENNReal.Basic
+import Mathlib.SetTheory.Cardinal.Finite
+import ATK.CadeiaCompleta
+
+/-! Terminal witness interface. No existence claim is made. -/
+open scoped ENNReal
+
+namespace ATK.TerminalWitnesses
+
+open ATK.CadeiaCompleta
+
+structure Witnesses (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop where
+  rh : IsEmpty ATK.ForaDaLinha.ZeroFora
+  beal : ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z
+  ns : ¬ ObstrucaoNS
+  pnp : ¬ ObstrucaoPNP
+  bsd : ¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto
+  hodge : ¬ ATK.Obstrucoes.ObstrucaoHodge H
+  ym : ¬ ATK.Obstrucoes.ObstrucaoYM Y
+
+theorem assemble {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (w : Witnesses H Y) : SemObstrucoes H Y :=
+  ⟨⟨w.rh, w.beal, w.ns, w.pnp, w.bsd⟩, w.hodge, w.ym⟩
+
+theorem terminal {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y) (w : Witnesses H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  (final_root_iff_sem_obstrucoes hE hC c f pr e).mpr
+    ⟨hc, hf, hp, he, p, assemble w⟩
+
+end ATK.TerminalWitnesses
+
+#print axioms ATK.TerminalWitnesses.assemble
+#print axioms ATK.TerminalWitnesses.terminal
+
+/-! Exact boundary encoding of the original propositions. This is not an
+    independent producer: the reverse bridge requires the zero equality. -/
+namespace ATK.TerminalWitnesses
+open ATK.CadeiaCompleta
+
+
+/-- The original terminal zero now requires actual signed-limit or exact-zero
+    evidence. No bare pair of tags can manufacture a zero value. -/
+abbrev StructuredZero := ATK.OrientedZero.OrientedRealZero
+
+noncomputable def StructuredZero.value (z : StructuredZero) : ℝ := z.scalar
+
+theorem StructuredZero.value_zero (z : StructuredZero) : z.value = 0 :=
+  ATK.OrientedZero.OrientedRealZero.scalar_vanishes z
+
+#print axioms StructuredZero.value_zero
+
+/-- Legacy logical projection solely for compatibility; it is not used by
+    ExactTerminalBounds and does not represent an unknown numeric residual. -/
+noncomputable def exactResidual (P : Prop) : ℝ≥0∞ := by
+  classical
+  exact if P then 0 else ⊤
+
+theorem exactResidual_bounds (P : Prop) :
+    0 ≤ exactResidual P ∧ exactResidual P ≤ ⊤ :=
+  ⟨bot_le, le_top⟩
+
+theorem exactResidual_zero (P : Prop) : exactResidual P = 0 ↔ P := by
+  classical
+  by_cases h : P <;> simp [exactResidual, h]
+
+theorem exactResidual_infinity (P : Prop) : exactResidual P = ⊤ ↔ ¬ P := by
+  classical
+  by_cases h : P <;> simp [exactResidual, h]
+
+theorem exactResidual_dual (P : Prop) :
+    (exactResidual P)⁻¹ = exactResidual (¬ P) := by
+  classical
+  by_cases h : P <;> simp [exactResidual, h]
+
+
+/-- Genuine Navier–Stokes failure data on the original classical model. -/
+structure NSFailure where
+  ν : ℝ
+  viscosity : 0 < ν
+  u₀ : SchwartzMap ATK.LigacaoNS.E3 ATK.LigacaoNS.E3
+  divergenceFree : ∀ x, ATK.LigacaoNS.div u₀ x = 0
+  failure : ¬ ∃ U P, ATK.LigacaoNS.SolucaoGlobal ν u₀ U P
+
+theorem nsFailure_empty_iff : IsEmpty NSFailure ↔ ¬ ObstrucaoNS := by
+  constructor
+  · rintro h ⟨ν,hν,u,hdiv,hfail⟩
+    exact h.false ⟨ν,hν,u,hdiv,hfail⟩
+  · intro h
+    exact ⟨fun w => h ⟨w.ν,w.viscosity,w.u₀,w.divergenceFree,w.failure⟩⟩
+
+/-- Direct witnesses for the actual seven domains: the five zero
+    residuals carry their own origin and equality, P≠NP and Yang–Mills
+    require their own positive margins, not an arbitrary proof indicator. -/
+def ExactTerminalBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) : Prop :=
+  ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) ∧
+  ATK.OrientedZero.QualifiedZero .diofantine (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ∧
+  ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ∧
+  0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ∧
+  ATK.OrientedZero.QualifiedZero .arithmeticRank
+    (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ∧
+  ATK.OrientedZero.QualifiedZero .algebraicCycle (ATK.Conditional.Hodge.hodgeDefect H) ∧
+  ATK.Conditional.YangMills.ClayYM Y
+
+theorem exactResidual_le_zero (P : Prop) : exactResidual P ≤ 0 ↔ P := by
+  constructor
+  · intro h
+    exact (exactResidual_zero P).mp (le_antisymm h bot_le)
+  · intro h
+    exact ((exactResidual_zero P).mpr h).le
+
+theorem witnesses_iff_exactBounds
+    (H : ATK.Conditional.Hodge.HodgeModel.{0, 0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}) :
+    Witnesses H Y ↔ ExactTerminalBounds H Y := by
+
+  unfold ExactTerminalBounds
+  have hRH : ATK.OrientedZero.QualifiedZero .cardinal (ENat.card ATK.ForaDaLinha.ZeroFora) ↔
+      IsEmpty ATK.ForaDaLinha.ZeroFora := by
+    rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty]
+  have hBeal : ATK.OrientedZero.QualifiedZero .diofantine
+      (ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness) ↔
+      ∀ a b c x y z, ¬ ATK.Obstrucoes.ObstrucaoBeal a b c x y z :=
+    (ATK.OrientedZero.qualified_iff _ _).trans
+      (ATK.Obstrucoes.beal_count_zero.symm.trans ATK.Obstrucoes.beal_iff_sem_obstrucao)
+  have hNS : ATK.OrientedZero.QualifiedZero .energetic (ENat.card NSFailure) ↔ ¬ ObstrucaoNS := by
+    rw [ATK.OrientedZero.qualified_iff,ENat.card_eq_zero_iff_empty,nsFailure_empty_iff]
+  have hPNP : 0 < ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ↔ ¬ ObstrucaoPNP :=
+    (ATK.Obstrucoes.pnpResidualCard_positive_iff _).trans
+      ((ATK.Termos.PNP.exato ATK.CookLevinNP.cookLevin).symm)
+  have hBSD : ATK.OrientedZero.QualifiedZero .arithmeticRank
+      (ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto)) ↔
+      ¬ ATK.Obstrucoes.ObstrucaoBSD ATK.BSDRefinada.modeloCompleto :=
+    (ATK.OrientedZero.qualified_iff _ _).trans
+      ((ATK.Obstrucoes.bsd_count_zero _).symm.trans (ATK.Obstrucoes.bsd_iff_sem_obstrucao _))
+  have hHodge : ATK.OrientedZero.QualifiedZero .algebraicCycle
+      (ATK.Conditional.Hodge.hodgeDefect H) ↔ ¬ ATK.Obstrucoes.ObstrucaoHodge H :=
+    ATK.Obstrucoes.hodge_iff_sem_obstrucao H
+  have hYM : ATK.Conditional.YangMills.ClayYM Y ↔ ¬ ATK.Obstrucoes.ObstrucaoYM Y :=
+    ATK.Obstrucoes.ym_iff_sem_obstrucao Y
+  rw [hRH,hBeal,hNS,hPNP,hBSD,hHodge,hYM]
+  constructor
+  · intro w
+    exact ⟨w.rh,w.beal,w.ns,w.pnp,w.bsd,w.hodge,w.ym⟩
+  · rintro ⟨rh,beal,ns,pnp,bsd,hodge,ym⟩
+    exact ⟨rh,beal,ns,pnp,bsd,hodge,ym⟩
+
+theorem terminalExact {H : ATK.Conditional.Hodge.HodgeModel.{0, 0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : Pontes H Y) (w : ExactTerminalBounds H Y) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminal hE hC hc hf hp he p ((witnesses_iff_exactBounds H Y).mpr w)
+
+end ATK.TerminalWitnesses
+
+#print axioms ATK.TerminalWitnesses.exactResidual_dual
+#print axioms ATK.TerminalWitnesses.witnesses_iff_exactBounds
+#print axioms ATK.TerminalWitnesses.terminalExact
+open Filter Topology
+namespace ATK.TerminalWitnesses
+
+/-- Preserve the actual trajectory when passing a structured zero to the
+    hyperreal domain. An exact tag becomes its constant value. -/
+noncomputable def StructuredZero.traceHyperreal : StructuredZero → ℝ*
+  | .exact z => Hyperreal.ofSeq (fun _ => z.value)
+  | .fromPositive p => Hyperreal.ofSeq p.trace
+  | .fromNegative n => Hyperreal.ofSeq n.trace
+
+theorem StructuredZero.traceHyperreal_infinitesimal (z : StructuredZero) :
+    z.traceHyperreal.Tendsto (𝓝 (0:ℝ)) := by
+  cases z with
+  | exact a =>
+    change (Hyperreal.ofSeq fun _ => a.value).Tendsto (𝓝 (0:ℝ))
+    rw [a.vanishes]
+    exact Hyperreal.tendsto_ofSeq.mpr tendsto_const_nhds
+  | fromPositive p =>
+    exact ATK.OrientedZero.positive_hyperreal_infinitesimal p
+  | fromNegative n =>
+    exact ATK.OrientedZero.negative_hyperreal_infinitesimal n
+
+theorem structured_positive_hyperreal (p : ATK.OrientedZero.PositiveApproach) :
+    (0:ℝ*) < (StructuredZero.traceHyperreal (.fromPositive p)) ∧
+    ((StructuredZero.traceHyperreal (.fromPositive p))⁻¹).Tendsto (atTop : Filter ℝ) :=
+  ⟨ATK.OrientedZero.positive_hyperreal_strict p,
+    ATK.OrientedZero.positive_hyperreal_inverse_actual_atTop p⟩
+
+theorem structured_negative_hyperreal (n : ATK.OrientedZero.NegativeApproach) :
+    StructuredZero.traceHyperreal (.fromNegative n) < (0:ℝ*) ∧
+    ((StructuredZero.traceHyperreal (.fromNegative n))⁻¹).Tendsto (atBot : Filter ℝ) :=
+  ⟨ATK.OrientedZero.negative_hyperreal_strict n,
+    ATK.OrientedZero.negative_hyperreal_inverse_actual_atBot n⟩
+
+#print axioms StructuredZero.traceHyperreal_infinitesimal
+#print axioms structured_positive_hyperreal
+#print axioms structured_negative_hyperreal
+end ATK.TerminalWitnesses
+
+
+namespace ATK.TerminalWitnesses
+
+theorem structured_exact_hyperreal (a : ATK.OrientedZero.TaggedZero) :
+    StructuredZero.traceHyperreal (.exact a) = (0 : ℝ*) := by
+  change Hyperreal.ofSeq (fun _ => a.value) = (0 : ℝ*)
+  rw [a.vanishes]
+  rfl
+
+theorem structured_positive_hyperreal_ne_zero (p : ATK.OrientedZero.PositiveApproach) :
+    StructuredZero.traceHyperreal (.fromPositive p) ≠ (0 : ℝ*) :=
+  ne_of_gt (structured_positive_hyperreal p).1
+
+theorem structured_negative_hyperreal_ne_zero (n : ATK.OrientedZero.NegativeApproach) :
+    StructuredZero.traceHyperreal (.fromNegative n) ≠ (0 : ℝ*) :=
+  ne_of_lt (structured_negative_hyperreal n).1
+
+theorem structured_hyperreal_zero_iff (z : StructuredZero) :
+    z.traceHyperreal = (0 : ℝ*) ↔ ∃ a : ATK.OrientedZero.TaggedZero, z = .exact a := by
+  cases z with
+  | exact a =>
+    exact ⟨fun _ => ⟨a, rfl⟩, fun _ => structured_exact_hyperreal a⟩
+  | fromPositive p =>
+    constructor
+    · intro h
+      exact (structured_positive_hyperreal_ne_zero p h).elim
+    · rintro ⟨a, h⟩
+      cases h
+  | fromNegative n =>
+    constructor
+    · intro h
+      exact (structured_negative_hyperreal_ne_zero n h).elim
+    · rintro ⟨a, h⟩
+      cases h
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.structured_hyperreal_zero_iff
+
+
+namespace ATK.TerminalWitnesses
+
+theorem structured_positive_reciprocal_product (p : ATK.OrientedZero.PositiveApproach) :
+    let e := StructuredZero.traceHyperreal (.fromPositive p)
+    e * e⁻¹ = 1 := by
+  dsimp only
+  exact mul_inv_cancel₀ (structured_positive_hyperreal_ne_zero p)
+
+theorem structured_negative_reciprocal_product (n : ATK.OrientedZero.NegativeApproach) :
+    let e := StructuredZero.traceHyperreal (.fromNegative n)
+    e * e⁻¹ = 1 := by
+  dsimp only
+  exact mul_inv_cancel₀ (structured_negative_hyperreal_ne_zero n)
+
+theorem structured_opposite_sides_distinct (p : ATK.OrientedZero.PositiveApproach)
+    (n : ATK.OrientedZero.NegativeApproach) :
+    StructuredZero.traceHyperreal (.fromNegative n) <
+      StructuredZero.traceHyperreal (.fromPositive p) :=
+  lt_trans (structured_negative_hyperreal n).1 (structured_positive_hyperreal p).1
+
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.structured_positive_reciprocal_product
+#print axioms ATK.TerminalWitnesses.structured_negative_reciprocal_product
+#print axioms ATK.TerminalWitnesses.structured_opposite_sides_distinct
+
+
+
+open scoped ENNReal
+namespace ATK.TerminalWitnesses
+
+/-- Discrete exact-zero boundary, valid even when the obstruction count is infinite. -/
+theorem qualified_cardinal_threshold (q : ATK.OrientedZero.ZeroQuality) (n : ENat) :
+    ATK.OrientedZero.QualifiedZero q n ↔ n < 1 :=
+  (ATK.OrientedZero.qualified_iff q n).trans Order.lt_one_iff.symm
+
+theorem positive_cardinal_threshold (n : ENat) : 0 < n ↔ 1 ≤ n := by
+  rw [Order.one_le_iff_ne_zero,pos_iff_ne_zero]
+
+/-- The exact original counts and physical margin, without any guessed
+    scalar value. The closed discrete zero is expressed by a strict
+    cardinal threshold, and the two separation margins retain positivity. -/
+theorem exactBounds_iff_cardinal_margins
+    (H : ATK.Conditional.Hodge.HodgeModel.{0,0})
+    (Y : ATK.Conditional.YangMills.YMModel.{0,0,0}) :
+    ExactTerminalBounds H Y ↔
+      ENat.card ATK.ForaDaLinha.ZeroFora < 1 ∧
+      ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness < 1 ∧
+      ENat.card NSFailure < 1 ∧
+      1 ≤ ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP ∧
+      ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto) < 1 ∧
+      ATK.Conditional.Hodge.hodgeDefect H < 1 ∧
+      (∀ G, Y.CompactSimple G → 0 < ATK.Conditional.YangMills.physicalGapMargin Y G) := by
+  unfold ExactTerminalBounds ATK.Conditional.YangMills.ClayYM
+  simp only [qualified_cardinal_threshold,positive_cardinal_threshold]
+
+/-- Transport these exact boundaries directly to the existing terminal
+    consumer. No equality is required as an additional premise. -/
+theorem terminal_of_cardinal_margins
+    {H : ATK.Conditional.Hodge.HodgeModel.{0,0}}
+    {Y : ATK.Conditional.YangMills.YMModel.{0,0,0}}
+    (hE : ATK.PonteNS.EnstrofiaGlobal) (hC : ATK.ResiduoYM.OSConverse Y)
+    {c f pr e : Prop} (hc : c) (hf : f) (hp : pr) (he : e)
+    (p : ATK.CadeiaCompleta.Pontes H Y)
+    (rh : ENat.card ATK.ForaDaLinha.ZeroFora < 1)
+    (beal : ATK.Obstrucoes.witnessCount ATK.Obstrucoes.BealWitness < 1)
+    (ns : ENat.card NSFailure < 1)
+    (pnp : 1 ≤ ATK.Obstrucoes.pnpResidualCard ATK.ModeloPNP.modeloPNP)
+    (bsd : ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness ATK.BSDRefinada.modeloCompleto) < 1)
+    (hodge : ATK.Conditional.Hodge.hodgeDefect H < 1)
+    (ym : ∀ G, Y.CompactSimple G → 0 < ATK.Conditional.YangMills.physicalGapMargin Y G) :
+    Nonempty (ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) :=
+  terminalExact hE hC hc hf hp he p
+    ((exactBounds_iff_cardinal_margins H Y).mpr ⟨rh,beal,ns,pnp,bsd,hodge,ym⟩)
+
+#print axioms qualified_cardinal_threshold
+#print axioms positive_cardinal_threshold
+#print axioms exactBounds_iff_cardinal_margins
+#print axioms terminal_of_cardinal_margins
+
+/-- The actual variational infimum and cardinal obstruction share the exact
+    terminal boundary; nonnegativity is already an unconditional theorem. -/
+theorem rh_cardinal_iff_variational_boundary :
+    ENat.card ATK.ForaDaLinha.ZeroFora < 1 ↔
+      (⨅ N, ATK.Conditional.Riemann.DN N) ≤ 0 := by
+  rw [Order.lt_one_iff,ENat.card_eq_zero_iff_empty,
+    ← ATK.ForaDaLinha.riemann_iff_vazio,ATK.NecessidadeRH.rh_iff_iInf_DN]
+  exact ⟨fun h => h.le,fun h => le_antisymm h (le_ciInf ATK.Conditional.Riemann.DN_nonneg)⟩
+
+/-- BSD's count boundary splits into the exact integer distance and
+    the distinct refined-formula obligation, on every actual model curve. -/
+theorem bsd_cardinal_iff_rank_and_formula
+    (M : ATK.Conditional.BSD.BSDModel.{0}) :
+    ATK.Obstrucoes.witnessCount (ATK.Obstrucoes.BSDWitness M) < 1 ↔
+      ∀ E, ATK.Obstrucoes.rankDistance (M.analyticRank E) (M.rank E) < 1 ∧ M.RefinedFormula E := by
+  rw [Order.lt_one_iff, ← ATK.Obstrucoes.bsd_count_zero,
+    ATK.Obstrucoes.bsd_iff_sem_obstrucao]
+  unfold ATK.Obstrucoes.ObstrucaoBSD
+  constructor
+  · intro h E
+    constructor
+    · by_contra hn
+      exact h ⟨E,Or.inl (by omega)⟩
+    · by_contra hn
+      exact h ⟨E,Or.inr hn⟩
+  · rintro h ⟨E,hE|hE⟩
+    · have hh := (h E).1
+      omega
+    · exact hE (h E).2
+
+#print axioms rh_cardinal_iff_variational_boundary
+#print axioms bsd_cardinal_iff_rank_and_formula
+end ATK.TerminalWitnesses
+#print axioms ATK.TerminalWitnesses.structured_exact_hyperreal
+#print axioms ATK.TerminalWitnesses.structured_positive_hyperreal_ne_zero
+#print axioms ATK.TerminalWitnesses.structured_negative_hyperreal_ne_zero
+open Filter Topology
+namespace ATK.TerminalWitnesses
+
+/-- A discrete extended-natural residual has an exact one-unit gap.
+    Unlike a real-valued oriented infinitesimal, convergence to zero
+    forces every sufficiently late cardinal value to be exactly zero.
+    The infinite cardinal is not coerced to zero. -/
+theorem discrete_cardinal_trace_tendsto_iff_eventually_exact (r : ℕ → ENat) :
+    Tendsto r atTop (𝓝 (0 : ENat)) ↔ ∀ᶠ n in atTop, r n = 0 := by
+  constructor
+  · intro h
+    have hsmall := h.eventually (Iio_mem_nhds (show (0:ENat)<1 by norm_num))
+    filter_upwards [hsmall] with n hn
+    exact Order.lt_one_iff.mp hn
+  · intro h
+    exact tendsto_const_nhds.congr' (by filter_upwards [h] with n hn; exact hn.symm)
+
+#print axioms discrete_cardinal_trace_tendsto_iff_eventually_exact
+
+/-- For increasing obstruction counts (for example a finite exhaustion),
+    no earlier nonzero cardinal can disappear into a limiting infinitesimal. -/
+theorem monotone_cardinal_trace_tendsto_iff_all_exact (r : ℕ → ENat) (hr : Monotone r) :
+    Tendsto r atTop (𝓝 (0 : ENat)) ↔ ∀ n, r n = 0 := by
+  constructor
+  · intro h n
+    obtain ⟨N,hN⟩ := eventually_atTop.1
+      ((discrete_cardinal_trace_tendsto_iff_eventually_exact r).mp h)
+    have hh := hr (le_max_left n N)
+    rw [hN (max n N) (le_max_right n N)] at hh
+    exact le_antisymm hh bot_le
+  · intro h
+    rw [show r = (fun _ => 0) from funext h]
+    exact tendsto_const_nhds
+
+#print axioms monotone_cardinal_trace_tendsto_iff_all_exact
+end ATK.TerminalWitnesses

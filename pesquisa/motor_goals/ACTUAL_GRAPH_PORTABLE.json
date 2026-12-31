@@ -1,0 +1,157 @@
+{
+  "pin": {
+    "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "ordered_roots": [
+      "WORKSPACE/root_round16",
+      "WORKSPACE/modern16/mathlib435/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/Qq/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/aesop/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/batteries/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/importGraph/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/plausible/.lake/build/lib/lean",
+      "WORKSPACE/modern16/mathlib435/.lake/packages/proofwidgets/.lake/build/lib/lean",
+      "WORKSPACE/modern16/lean-4.35.0-linux/lib/lean"
+    ],
+    "artifact_count": 36411,
+    "artifact_manifest_sha256": "b63394d1f15e9e097f0844ab2ba0fb61a4661364d0171c4f07b72657fea3b00d",
+    "fingerprint": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb"
+  },
+  "nodes": [
+    {
+      "id": "hardy804",
+      "pin": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb",
+      "target": "ATK.AtaqueRH.TrocasInfinitas",
+      "imports": [
+        "ATK.AtaqueRH",
+        "ATK.Round15.HardyDischarge"
+      ],
+      "dependencies": [],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "ATK.Round15.row804_exact"
+        }
+      ],
+      "source": {
+        "path": "WORKSPACE/root_round16/ATK/AtaqueRH.lean",
+        "git_blob": "eeae0b1744d0a12f023b74b2a96ae9b79ebd50e3",
+        "module": "ATK.AtaqueRH",
+        "artifact_sha256": "3b742bb5f9c24b62fa2820e2b272d69f12da3ab1556dfc2d759470afa588f243",
+        "reference": "Historical blob eeae0b1744d0a12f023b74b2a96ae9b79ebd50e3"
+      },
+      "consumer": {
+        "name": "ATK.AtaqueRH.hardy_of_trocas",
+        "target": "ATK.AtaqueRH.Hardy",
+        "application": "ATK.AtaqueRH.hardy_of_trocas {proof}"
+      }
+    },
+    {
+      "id": "sign805",
+      "pin": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb",
+      "target": "ATK.AtaqueRH.SinalNegativo",
+      "imports": [
+        "ATK.AtaqueRH"
+      ],
+      "dependencies": [
+        "hardy804"
+      ],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "by\n  obtain ⟨a, b, ha, hab, hs⟩ := {{hardy804}} 1\n  rcases (mul_neg_iff.mp hs) with h | h\n  · exact ⟨b, lt_of_lt_of_le zero_lt_one (ha.trans hab), h.2⟩\n  · exact ⟨a, lt_of_lt_of_le zero_lt_one ha, h.1⟩"
+        }
+      ],
+      "source": {
+        "path": "WORKSPACE/root_round16/ATK/AtaqueRH.lean",
+        "git_blob": "eeae0b1744d0a12f023b74b2a96ae9b79ebd50e3",
+        "module": "ATK.AtaqueRH",
+        "artifact_sha256": "3b742bb5f9c24b62fa2820e2b272d69f12da3ab1556dfc2d759470afa588f243",
+        "reference": "Historical blob eeae0b1744d0a12f023b74b2a96ae9b79ebd50e3"
+      },
+      "consumer": {
+        "name": "ATK.AtaqueRH.zero_de_sinalNegativo",
+        "target": "ATK.AtaqueRH.zerosReta.Nonempty",
+        "application": "ATK.AtaqueRH.zero_de_sinalNegativo {proof}"
+      }
+    },
+    {
+      "id": "right_density",
+      "pin": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb",
+      "target": "∀ δ : ℝ, 0 < δ → Filter.Tendsto (fun T : ℝ => ATK.Round17.weightedRight (1/2 + δ) T / (ATK.FechamentoO1.N T : ℝ)) Filter.atTop (nhds 0)",
+      "imports": [
+        "ATK.Round17.WeightedBohrLandau"
+      ],
+      "dependencies": [],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "ATK.Round17.weighted_right_density"
+        }
+      ]
+    },
+    {
+      "id": "reflection",
+      "pin": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb",
+      "target": "∀ δ T : ℝ, ATK.Round17.weightedRight (1/2 + δ) T = ATK.Round17.weightedLeft (1/2 - δ) T",
+      "imports": [
+        "ATK.Round17.WeightedReflection"
+      ],
+      "dependencies": [],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "ATK.Round17.weighted_reflection"
+        }
+      ]
+    },
+    {
+      "id": "bilateral",
+      "pin": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb",
+      "target": "∀ δ : ℝ, 0 < δ → Filter.Tendsto (fun T : ℝ => (ATK.Round17.weightedRight (1/2 + δ) T + ATK.Round17.weightedLeft (1/2 - δ) T) / (ATK.FechamentoO1.N T : ℝ)) Filter.atTop (nhds 0)",
+      "imports": [],
+      "dependencies": [
+        "right_density",
+        "reflection"
+      ],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "by\n  intro δ hδ\n  have h := {{right_density}} δ hδ\n  convert h.add h using 1\n  · ext T\n    rw [← {{reflection}} δ T, add_div]\n  · simp"
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "pin": "91258d170fe6b6d534dbbe71bf915f1b553edefab4a7a01bbc687a233b2318bb",
+      "target": "True",
+      "imports": [],
+      "dependencies": [
+        "not_present"
+      ],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "by trivial"
+        }
+      ]
+    },
+    {
+      "id": "wrong_pin",
+      "pin": "wrong",
+      "target": "True",
+      "imports": [],
+      "dependencies": [],
+      "attempts": [
+        {
+          "polarity": "prove",
+          "proof": "by trivial"
+        }
+      ]
+    }
+  ],
+  "scope": "replay existing certified mathematical outputs; no new ledger closes",
+  "original_json_sha256": "42d806ad5b0b4b9edf4243bdcc344dfdfa809739a88df89c694174f73f8d2035",
+  "path_normalization": "Original workspace root replaced with WORKSPACE; all content/artifact hashes retained."
+}

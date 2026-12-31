@@ -1,0 +1,925 @@
+{
+  "schema": "mcore.registro.v1/folhas-reconciliadas",
+  "data_utc": "2026-12-30T19:33:17.835Z",
+  "escopo": "Reconciliacao documental dos tipos e resultados certificados; nenhuma prova terminal produzida nesta auditoria. Nao substitui extração kernel histórica. Todas as formulações preservam o problema original por transporte demonstrado.",
+  "pin_main": "6034c3bc7e56dbbb9d5965555008e859e2ca9009",
+  "pin_integracao": "d4636fcccfe3136cf300b043f18a61ba2c1eb83b",
+  "folhas_main_blob": "688971b47dda0d44a1a36d667627470fbce8ef10",
+  "folhas_integracao_blob": "b3c0471e9396d66b1ce7733e1d913a71f492a56d",
+  "certificado_folhas": {
+    "repo": "ShantiDraconis/M-Core",
+    "pr": 475,
+    "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+    "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+    "merged": true,
+    "evidence": [
+      {
+        "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+        "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+      }
+    ],
+    "scope": "source exact, reused; no new compile",
+    "module": {
+      "path": "atk-kernel/ATK/Oraculo/Folhas20261229.lean",
+      "base_blob": "946873ce57d51f5bfc123c4dfb029ca7ac35460f",
+      "new_blob": "b3c0471e9396d66b1ce7733e1d913a71f492a56d",
+      "source_sha256": "e8768bf2f97fdbe775990cce9dde2e66ea01e49f1835f07da709c379c5c2d0f2",
+      "olean_sha256": "de6ed084b622b8dd36d83db9d8a659e746b1a92284408c28d65ac19bdcedc9a3",
+      "build_exit": 0,
+      "leanchecker_exit": 0,
+      "audits": 44,
+      "new_audits": 5,
+      "log_sha256": "9242be5c46dae72075c4b65e9e0ac0e2a9e2acbe9e2d0d4497f35ea57958c961",
+      "checker_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "log_blob": "231771d54cd646214b4b830c28e27b8ee762de2e"
+  },
+  "lacunas_integracao_blob": "7d4bd4d927cfb754668db02f2a30dd8ab09edf2b",
+  "count": {
+    "folhas_abertas": 11,
+    "terminais_certificadas": 0,
+    "tipos_atualizados": 5,
+    "tipos_preservados": 6,
+    "final_root_classico": "0/7",
+    "lacunas_atuais_campos": 12,
+    "accessors_sem_hipotese": 2,
+    "modularidade_condicional": 1
+  },
+  "gate": {
+    "equivalencia": "Nonempty (FINAL_ROOT (SReal H Y c f pr e)) ↔ c ∧ f ∧ pr ∧ e ∧ FolhasAbertas H Y",
+    "metadados": [
+      "complete",
+      "faithful",
+      "provenance",
+      "empiricalValidation"
+    ],
+    "nsB3": {
+      "estado": "PROVED",
+      "termo": "ATK.NSCriterio.criterio",
+      "source_blob": "730764191193aca616d8a06f2d16e4752c1a8d6a"
+    },
+    "mordellWeil": {
+      "estado": "PROVED",
+      "termo": "ATK.MordellWeilGeral.mordellWeil",
+      "source_blob": "37e28d65b0af82ce0272fd4dc9afdbac467cd12c"
+    },
+    "modularidade": {
+      "estado": "DERIVED_NOT_INDEPENDENT",
+      "termo": "ATK.BSDContinuationBound.modularidade_of_refined",
+      "depende_de": "bsdO7",
+      "tipo": "∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∃ F, Continuacao E F ∧ analyticOrderAt F 1 ≠ ⊤",
+      "nota": "continuação analítica e ordem finita no modelo; não modularidade completa incondicional."
+    },
+    "prioridade": "B6, B5 e B7 são pontes publicadas, com fidelidade e porte pendentes. B6/B5 podem ser dispensadas apenas se um produtor maior provar BSD/Hodge completos; não contar isso como prova independente."
+  },
+  "classes_grafo": {
+    "integracao_atual": 17,
+    "pr494_proposta": 15,
+    "estado": "PR #494 aberta; não integrada e não reexecutada nesta consulta; classes do grafo distintas das 11 folhas e 448 pendências",
+    "pr": {
+      "repo": "ShantiDraconis/M-Core",
+      "pr": 494,
+      "url": "https://github.com/ShantiDraconis/M-Core/pull/494",
+      "commit": "d4db49339d47feef19509969cf68f8694853f03c",
+      "merged": false,
+      "evidence": [],
+      "scope": "Before: o fecho de equivalência global tinha 17 classes mínimas abertas, e as leis que forçam o valor 1/2 e os casos de Darmon–Merel cobertos pela Mathlib não estavam no kernel."
+    }
+  },
+  "folhas": [
+    {
+      "campo": "rh",
+      "tipo_main": "RH.produtor",
+      "tipo_integracao": "ATK.RiemannConcrete.CompressionUnbounded",
+      "tipo_alterado": true,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Oraculo.rh_iff_native_compression; rh_iff_native_dual_balance; ATK.GramSchur.rh_iff_dyadic_relative_capture",
+      "fronteira_matematica": "∀ B : ℝ, ∃ N : ℕ, B < Σ_{n<N} exactCompression n; exactCompression n = 1−DN(n+1)/DN(n) se DN(n)≠0, senão 1. Alternativa diádica: ∀ B,∃ J, B<Σ_{j<J}(1−DN(2^(j+1))/DN(2^j)).",
+      "progresso": "Região DLVP c/log(|t|+3) com c>0 existencial; D_N=det Γ_N/det G_N, positividade dos determinantes; G_{h,k}=(log 2π−γ+T_h+T_k+U_{h,k})/(hk), U=Σ(n mod h)(n mod k)(1/n−1/(n+1)), cauda ≤(h−1)(k−1)/(N+1); DN(5)≥1/7322; equivalência diádica e balanço dual; eta/zeta com caudas e derivadas; infimum/supremum com caso vazio explícito; exclusão retangular EM4 em [9/16,15/16]×[14,15] certificada aritmeticamente, transporte analítico ainda não todo no kernel; Liouville unilateral tem equivalências no kernel. Contramodelos refutam simetria isolada, não RH.",
+      "obrigacao_restante": "Demonstrar divergência do orçamento concreto de compressão (ou encontrar zero ζ genuíno fora da reta). Nenhuma aproximação ou normalização substitui o defeito real.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 446,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/446",
+          "commit": "b401a8bdc30f2e995ea13a27dac3467779aff97a",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/oraculo/dlvp/axiomas_regiao_pino435.log",
+              "blob": "37b7ffd6e68925b0f5307ca20f009203da1cc38a"
+            }
+          ],
+          "scope": "Before: o ATK só tinha a faixa sem zeros de largura 1/(256·A(T)), com A(T) polinomial em T."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 450,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/450",
+          "commit": "85cb703dbced42cb3f8772e47d743e8656989318",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/oraculo/dlvp/axiomas_oraculo_regiao_pino435.log",
+              "blob": "6501718d4bddeb0fbe3260a0fd016d6353541c4b"
+            }
+          ],
+          "scope": "Before: a peça de RH em altura T usava a largura 1/(256·A(T)) e o resíduo era a faixa 1/2 < σ₀ < 1 − 1/(256·A(T))."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 468,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/468",
+          "commit": "b7c08c9c141e5da54b81d00b9bfdc3ad94a30219",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/rh_factorial_positive_frontier_20261230/CERTIFICATE.json",
+              "blob": "d0233afc174fa9c3c4210acf6b9052e881b703b7"
+            }
+          ],
+          "scope": "12 new theorems in original ATK/GramSchur.lean, 7 modules compiled and leanchecker PASS, 166 unique axiom audits, standard axioms only. No imports added. Exact finite floor 1/(4 N!(N!+1)), strict Schur gain; positive approach of actual D_N iff RH; uniform positive floor iff not RH. No terminal proof, no paid deployment, no main merge. Evidence: registro/rh_factorial_positive_frontier_20261230."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 472,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/472",
+          "commit": "f3e22eecf5d9c16469208873ae67d25fb3a68587",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/rh_cofinal_lcm_20261230/CERTIFICATE.json",
+              "blob": "032c5b0bccb8fbe2a9a423a7c3c0602d36755f6f"
+            }
+          ],
+          "scope": "Proofs directly in existing public ATK/GramSchur.lean. Lean 4.35 compilation and leanchecker exit 0, 57 axiom audits (31 new), only standard axioms; imports unchanged. True common-multiple / least-common-multiple floor, exact finite bound DN(5) ≥ 1/7322, arbitrary cofinal relative and logarithmic capture iff RH, dyadic specialization, original CompressionUnbounded equivalence. The tower of auxiliary premises is not needed for this criterion. No claim of unbounded capture, RH closure, or ledger debit. No paid CI/deployment; not main."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 473,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/473",
+          "commit": "40cdd3fc78d0bb520b8dd0a68650ebf53ce93a22",
+          "merged": true,
+          "evidence": [],
+          "scope": "Before: o kernel tinha D_N = 1 − bᵀG⁻¹b, mas não a forma clássica por determinantes, nem det G_N > 0."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 474,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/474",
+          "commit": "3586f76e620c1a8d451816bba72ddae7c0306402",
+          "merged": true,
+          "evidence": [],
+          "scope": "Antes: o kernel só tinha as entradas de Gram G_kk, G_12 e a escala G_{dh,dk} = G_{h,k}/d; a primeira linha G_{1,k} não tinha forma fechada."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 477,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/477",
+          "commit": "eea004144e2dac44dbaa6e24bdd7aa2d4e5b41ab",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/eta_energy_hodge_coordinates_20261230/CERTIFICATE.json",
+              "blob": "8cfc5956af160f10c2e32afb22868fba36bc42cf"
+            }
+          ],
+          "scope": "Original public Lean sources: BLEulerMaclaurin, ForaDaLinha, HodgeOfficialResidual. 3 fresh builds + 3 leanchecker, 91 axiom audits, 37 new audited declarations, standard axioms only. Exact parity tail and full complex estimate ‖η(s)−η₂N(s)‖≤‖s‖(2N+1)^(-Re s)/Re s, two components, finite tests at all cutoffs iff original zeta zero, exact energy limit and parameterized off-line class. Hodge: actual rational PointResidual coordinates, B5/O5 replay, no artificial metric; conditional on existing Coerente. No RH/Hodge closure, no extra spend or ledger debit. No main merge."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 485,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/485",
+          "commit": "654a4980b68f07ad076a5042c63bb375296fc13b",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/eta_derivative_bounds_20261230/CERTIFICATE.json",
+              "blob": "9a466a165f6648a22caee8abd7d73233637ce038"
+            }
+          ],
+          "scope": "Three modules, 12 standard-axiom audits, three leanchecker PASS. Exact finite derivative and full Gram double sum; Cauchy integral error bound for actual eta and zeta derivative over a disk contained in any compact open substrip. Independent A/B and height, no RH input, no terminal debit. No spend or main merge."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 487,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/487",
+          "commit": "aa985302488ca2e94f23de973b1e818a4e19accc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dm_prime_theta_frontier_20261230/CERTIFICATE.json",
+              "blob": "fa43bb23a7df69f3039923998daa69ae8691051f"
+            }
+          ],
+          "scope": "Two exact gate sources independently replayed; all 20 transitive ATK source blobs and Mathlib/toolchain pins matched both revisions. Four modules, 27 axiom audits, four leanchecker exits 0. Square frontier n=6,9 or primes >=5; cube frontier n=4 or primes >=5; exact original B8 consumer replay. Original Beal equivalent to primitive exponents 4 or odd prime; theta and weight need one scale only; padded supremum explicitly handles empty set and yields faithful RH iff equality. No terminal proof and no artificial ledger debit."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 489,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/489",
+          "commit": "00f084e5dba85b940f9ab2912e1d919e49f2c27e",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/reflective_reciprocal_moments_20261230/CERTIFICATE.json",
+              "blob": "480d638318b0a0057080b8376a5eea9205f42d5f"
+            }
+          ],
+          "scope": "Exact delta on 7678288e. Lean 4.35 / Mathlib 56a00585, 26 audited declarations, leanchecker exit 0, seven native dependency source blobs verified. Source, logs, certificate, classical analytic derivation isolated. The finite model refutes symmetry and the first coefficient test as sufficient; the Hausdorff equivalence is a classical analytical proof, not yet a Lean theorem of the complete xi. Universal positivity of the genuine xi coefficients remains open. No terminal debit, no deployment or main merge."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 490,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/490",
+          "commit": "e78ddc66a12d246fd220f6cd8a83a71dede37ae8",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/zeta_compact_em4_20261230/KERNEL_CERTIFICATE.json",
+              "blob": "fd5ee9d53b60ee2e7a4ea746897125d17c16e0c8"
+            }
+          ],
+          "scope": "Classical Euler–Maclaurin order 4 and exact integer interval arithmetic certify |ζ| > 1/100 on 9/16 ≤ Re(s) ≤ 15/16, 14 ≤ Im(s) ≤ 15: 2432 closed boxes tile the entire compact, all positive margins, reread/recomputed. Uniform integral remainder 323/983040 proved in Lean. Stored coordinate margins all checked in 38 batches using kernel decide. Two Lean 4.35 modules, 49 axiom audits, two leanchecker passes. The EM4 identity and transcendental interval arithmetic remain classical/computational rather than automatically kernel-internal; no claim of formal complete exclusion in Lean, no conjecture proof or ledger debit. No paid execution or main deployment. The compressed full certificate and exact source are published; reproduce using source archive layout."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 492,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/492",
+          "commit": "6034c3bc7e56dbbb9d5965555008e859e2ca9009",
+          "merged": true,
+          "evidence": [],
+          "scope": "Antes: das entradas de Gram, o kernel tinha só G_kk, G_{1,k} e a escala G_{dh,dk} = G_{h,k}/d. Uma entrada geral G_{h,k} não tinha fórmula."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 493,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/493",
+          "commit": "d4636fcccfe3136cf300b043f18a61ba2c1eb83b",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/typed_zero_coexistence_20261230/axioms.log",
+              "blob": "9d5db85b2cc8f28b2e00dcf867621f354946fdc9"
+            }
+          ],
+          "scope": "32 classification labels, dependent codomains, exact partition, finite signatures, seven mathematical transports and countermodels. The historical OffLineZero consumer is reproduced against native BaezDuarteBridge. The candidate 2−√2+it has off-critical real part, but no zeta zero is asserted. Lean 4.35 and leanchecker passed; 22 axiom audits, only standard axioms. Exact module delta only; no main merge, no paid build."
+        }
+      ],
+      "source_modules": [
+        "GramSchur",
+        "RiemannConcrete",
+        "ForaDaLinha",
+        "ATK.Oraculo.Folhas20261229"
+      ]
+    },
+    {
+      "campo": "beal",
+      "tipo_main": "Beal.produtor",
+      "tipo_integracao": "ATK.BealFermatDescent.ExclusaoResidualDescidaQ4ExactEvenLift",
+      "tipo_alterado": true,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Oraculo.beal_iff_exact_even_lift; cadeia nonresidue → fourth → factor → eighth → second → third → bothThird → oddCubic → primeFive → evenLift",
+      "fronteira_matematica": "∀ a,b,c,x,y,z>0, x,y,z>2, coprimos e guardas residuais/Q4, a^x+b^y≠c^z. Assinaturas reduzidas: expoentes 4 ou primo ímpar.",
+      "progresso": "Descidas 3 e 4 e três famílias (4,4,2); filtros de primo, quarta potência, separações coprimas, 41, produto 17·41·137, primo 5, levantamentos pares e mod 7, todas orientações certificadas; Darmon–Merel: quadrado 6,9/primos≥5; cubo 4/primos≥5.",
+      "obrigacao_restante": "Excluir integralmente o domínio residual filtrado. Q4–Q7 e FLT/B8 nas rotas que os usam permanecem sem produtor terminal geral.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 469,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/469",
+          "commit": "bc38a296718b4f0d423aae60f263c98ecf590ab7",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/six_family_producers_20261230/CERTIFICATE.json",
+              "blob": "e6fae121e9d99e49e2608f25a5c027a11ff23b41"
+            }
+          ],
+          "scope": "Native delta on existing public M-Core sources: 10 modules compiled, 10 leanchecker, 123 distinct axiom audits (including replayed declarations), 1493-module import graph with zero cycles. Exact RH window/tail; Beal odd cubic restriction; NS closed angular Picard and exact variance window; BSD invariant rank and reflection parity; finite Wilson budget/rate. Original Folhas Beal/NS consumers replayed. Main not targeted, no full ATKExtra build, no terminal discharge. No paid execution."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 471,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/471",
+          "commit": "119b3e0e6608d885292d81866a3bda047d6d5bc1",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/beal_prime_five_even_lift_20261230/CERTIFICATE.json",
+              "blob": "688287e8278750db70d67f48e44a1e243d6215d9"
+            }
+          ],
+          "scope": "Primitive quartic/cubic restrictions modulo 5 and even lifts, transported to both summand orientations and original FolhasAbertas. Exact original global negative target disjunction and consumer replay, no refutation manufactured. 4 modules compiled and leanchecker PASS, 50 axiom audits, no terminal discharge. No paid execution or main merge."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 486,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/486",
+          "commit": "c9fdf82b152b4ceb0ec2b6fd547792ff572b4066",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/exact_eta_seven_20261230/CERTIFICATE.json",
+              "blob": "6e229afec2d0ff21d9e45cf4597624636924d62d"
+            }
+          ],
+          "scope": "Lean 4.35: two new native modules, 14 audited declarations, two independent leanchecker exits 0. Actual derivative and oriented residual coordinate budgets; even fourth/cubic signature modulo seven from existing certified fourth nonresidue support, with original exponent and both orientations. Exact integer residual dichotomy. Three scoped parameter records filled. No terminal theorem, no paid execution, no main merge."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 487,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/487",
+          "commit": "aa985302488ca2e94f23de973b1e818a4e19accc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dm_prime_theta_frontier_20261230/CERTIFICATE.json",
+              "blob": "fa43bb23a7df69f3039923998daa69ae8691051f"
+            }
+          ],
+          "scope": "Two exact gate sources independently replayed; all 20 transitive ATK source blobs and Mathlib/toolchain pins matched both revisions. Four modules, 27 axiom audits, four leanchecker exits 0. Square frontier n=6,9 or primes >=5; cube frontier n=4 or primes >=5; exact original B8 consumer replay. Original Beal equivalent to primitive exponents 4 or odd prime; theta and weight need one scale only; padded supremum explicitly handles empty set and yields faithful RH iff equality. No terminal proof and no artificial ledger debit."
+        }
+      ],
+      "source_modules": [
+        "BealQ4EvenLifts",
+        "BealFermatDescent"
+      ]
+    },
+    {
+      "campo": "nsO3",
+      "tipo_main": "NS.produtorO3 ATK.LigacaoNS.modeloNS",
+      "tipo_integracao": "ATK.NSSpectralEnergyWindow.MinimalAngularResidual",
+      "tipo_alterado": true,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Oraculo.ns_iff_minimal_angular_residual; ns_iff_oriented_angular_residual",
+      "fronteira_matematica": "Para ν>0, S Schwartz div S=0, se ¬PicardAngularCertificate ν hν S e angularCap(4π²ν)<momentPower 1(v0S S), existe solução Fourier genuína em [0,T] e t<T com momentPower 1(v(t))≤angularCap(4π²ν)=8ν²/π.",
+      "progresso": "B3 e ligação A certificadas; janela de energia substitui sobreviver até T_seguro fixo; κ=c²/((337/12)π²(I₁+1)), safeTime=A²/(4cκ²); faixa espectral, piso integrado, variância radial, Picard angular, face de igualdade e dados pequenos removidos onde as hipóteses valem. Dois guardas independentes em #470. C forçada externa #463 certificada, NÃO A. ",
+      "obrigacao_restante": "Provar entrada angular para todos os dados genuínos ainda supercríticos que não têm certificado Picard; ou outra continuação global suficiente para A.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 41,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/41",
+          "commit": "6826211f69f54a31a36abbecdee47e7b27a79540",
+          "merged": false,
+          "evidence": [],
+          "scope": "## Ponte B3 — `EnstrophyBlowupCriterion modeloNS` provada no kernel"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 59,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/59",
+          "commit": "4bc8573cf31d358a86a9d2fccf9c71e11e63b16e",
+          "merged": true,
+          "evidence": [],
+          "scope": "## O que entra no main"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 463,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/463",
+          "commit": "55bce0f6341507a660a0ea9d59c067a781e1c4df",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/KERNEL_DELTA.json",
+              "blob": "7760b0e98d6b5b7700bbf3cb77ec1f87b0cae5f4"
+            }
+          ],
+          "scope": "Before: ATK.NSBridge.clayC_of_fc levava o enunciado (C) do Comparator a ATK.Exact.ClayC, mas a prova externa (openai/NavierStokesAndEuler, Lean 4.34.0-rc2) não tinha sido verificada no pino."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 469,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/469",
+          "commit": "bc38a296718b4f0d423aae60f263c98ecf590ab7",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/six_family_producers_20261230/CERTIFICATE.json",
+              "blob": "e6fae121e9d99e49e2608f25a5c027a11ff23b41"
+            }
+          ],
+          "scope": "Native delta on existing public M-Core sources: 10 modules compiled, 10 leanchecker, 123 distinct axiom audits (including replayed declarations), 1493-module import graph with zero cycles. Exact RH window/tail; Beal odd cubic restriction; NS closed angular Picard and exact variance window; BSD invariant rank and reflection parity; finite Wilson budget/rate. Original Folhas Beal/NS consumers replayed. Main not targeted, no full ATKExtra build, no terminal discharge. No paid execution."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 470,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/470",
+          "commit": "9058a3ef68a151942071278a3fcd12545f577557",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/ns_minimal_angular_20261230/CERTIFICATE.json",
+              "blob": "08d6f255ba8c92b0c2e0c1effcfef5bc65d0b94a"
+            }
+          ],
+          "scope": "Derive nonzero and not scaled-small from strict supercritical angular mass. Derive time constraint from failure of closed Picard certificate. Exact O3 equivalence and original FolhasAbertas consumer replay. 2 fresh native modules, 2 leanchecker PASS, 37 audits (incl existing consumer). No global NS proof, no terminal debit."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        }
+      ],
+      "source_modules": [
+        "NSEnergySafeEntry",
+        "NSClosedAngularProducer",
+        "NSMinimalAngularResidual",
+        "NSSpectralEnergyWindow"
+      ]
+    },
+    {
+      "campo": "pnp",
+      "tipo_main": "PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT",
+      "tipo_integracao": "SATLengthRecordDivergence",
+      "tipo_alterado": true,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Oraculo.pnp_iff_native_length_record; pnp_iff_north_pole",
+      "fronteira_matematica": "∀ A : TM2Computable cod encodeBool SATCharacteristic, Tendsto (MCore.Accumulated.lengthRecord A) atTop atTop. Equivalentemente ∀ A,K,N, ∃ w, N≤|w| ∧ (|w|+2)^K<1+runtime A w.",
+      "progresso": "Cook–Levin e modelo fiel certificados; característica SAT única; recorde finito monotônico e testemunha atingida; pole Norte da dominância é equivalente ao recorde, não um limite medido por uma máquina. D3, colisão e recorrência permanecem abertos.",
+      "obrigacao_restante": "Provar a divergência universal do recorde para toda máquina correta; ou, na rota de refutação, exibir algoritmo polinomial correto. Os bloqueios de D3/G21 não estão habitados.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 59,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/59",
+          "commit": "4bc8573cf31d358a86a9d2fccf9c71e11e63b16e",
+          "merged": true,
+          "evidence": [],
+          "scope": "## O que entra no main"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        }
+      ],
+      "source_modules": [
+        "AccumulatedTolerance",
+        "ATK.Oraculo.Folhas20261229"
+      ]
+    },
+    {
+      "campo": "bsdB6",
+      "tipo_main": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "tipo_integracao": "BSD.ponteB6 ATK.BSDRefinada.modeloCompleto",
+      "tipo_alterado": false,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Termos.BSD.decomposicao; ATK.BSDReflectionParity.b6_of_functional_sign (condicional)",
+      "fronteira_matematica": "∀ E : modeloCompleto.Curve, analyticRank E≤1 → rank E=analyticRank E.",
+      "progresso": "Caso E32 e modelos locais conservados; transporte de pontos racionais como subespaço fixo de extensão quadrática, sem impor rank 1 em toda extensão no teorema de espaço fixo; sinal funcional determina paridade da ordem analítica; consumidor B6 para linha racional com sinal e dados auxiliares explícitos. #466 recupera B6 de BSD completo (não é prova independente).",
+      "obrigacao_restante": "Formalizar Gross–Zagier–Kolyvagin universal no domínio genuíno: existência dos dados quadráticos/Heegner, não torção, estimativa de posto e correspondência analítica. Não basta a paridade.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 24,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/24",
+          "commit": "20ab5e43124c2ac17b046fa4828ced9271efe483",
+          "merged": true,
+          "evidence": [],
+          "scope": "## Summary"
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 466,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/466",
+          "commit": "bd1142ba8b8e19059c62ecff444f2971a27050e8",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/terminal_bridge_reduction_20261230/CERTIFICATE.json",
+              "blob": "983d6bef30cf85a449a87b3b90e1fa21bfc26d64"
+            }
+          ],
+          "scope": "Native original CadeiaCompleta and TerminalWitnesses, base fbc7f987. Modularity from refined O7; B6 from full BSD residual; B5 from full Hodge residual. Same original FINAL_ROOT with hE, hC, YM B7 and full witness data retained. Direct mathematical target without metadata or reverse bridge. 10 new theorems; three affected modules rebuilt, 93 distinct standard-axiom audits, three leanchecker passes, import DAG 1484/3226/0. No new terminal witness, no ledger debit, no main merge, no paid deployment."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 469,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/469",
+          "commit": "bc38a296718b4f0d423aae60f263c98ecf590ab7",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/six_family_producers_20261230/CERTIFICATE.json",
+              "blob": "e6fae121e9d99e49e2608f25a5c027a11ff23b41"
+            }
+          ],
+          "scope": "Native delta on existing public M-Core sources: 10 modules compiled, 10 leanchecker, 123 distinct axiom audits (including replayed declarations), 1493-module import graph with zero cycles. Exact RH window/tail; Beal odd cubic restriction; NS closed angular Picard and exact variance window; BSD invariant rank and reflection parity; finite Wilson budget/rate. Original Folhas Beal/NS consumers replayed. Main not targeted, no full ATKExtra build, no terminal discharge. No paid execution."
+        }
+      ],
+      "source_modules": [
+        "BSDGZKTrace",
+        "BSDGZKFixedSpace",
+        "BSDReflectionParity"
+      ]
+    },
+    {
+      "campo": "bsdO6",
+      "tipo_main": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "tipo_integracao": "BSD.produtorO6 ATK.BSDRefinada.modeloCompleto",
+      "tipo_alterado": false,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Conditional.BSD.rankOpen_iff_eq; ATK.Termos.BSD.decomposicao",
+      "fronteira_matematica": "∀ E, 2≤analyticRank E → QualifiedZero .arithmeticRank (rank E−analyticRank E) [diferença em ℤ]; equivalente a igualdade de postos.",
+      "progresso": "Diferença de postos inteira e condição |diferença|<1 exatamente equivalente; separação por posto analítico; B6 e O6 podem ser recuperados de um produtor universal de posto. Decomposição negativa BSD e resíduos orientados sem colapsar.",
+      "obrigacao_restante": "Demonstração geral do posto para analyticRank≥2, na família genuína; nenhuma testemunha atual cobre essa região.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 466,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/466",
+          "commit": "bd1142ba8b8e19059c62ecff444f2971a27050e8",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/terminal_bridge_reduction_20261230/CERTIFICATE.json",
+              "blob": "983d6bef30cf85a449a87b3b90e1fa21bfc26d64"
+            }
+          ],
+          "scope": "Native original CadeiaCompleta and TerminalWitnesses, base fbc7f987. Modularity from refined O7; B6 from full BSD residual; B5 from full Hodge residual. Same original FINAL_ROOT with hE, hC, YM B7 and full witness data retained. Direct mathematical target without metadata or reverse bridge. 10 new theorems; three affected modules rebuilt, 93 distinct standard-axiom audits, three leanchecker passes, import DAG 1484/3226/0. No new terminal witness, no ledger debit, no main merge, no paid deployment."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 469,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/469",
+          "commit": "bc38a296718b4f0d423aae60f263c98ecf590ab7",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/six_family_producers_20261230/CERTIFICATE.json",
+              "blob": "e6fae121e9d99e49e2608f25a5c027a11ff23b41"
+            }
+          ],
+          "scope": "Native delta on existing public M-Core sources: 10 modules compiled, 10 leanchecker, 123 distinct axiom audits (including replayed declarations), 1493-module import graph with zero cycles. Exact RH window/tail; Beal odd cubic restriction; NS closed angular Picard and exact variance window; BSD invariant rank and reflection parity; finite Wilson budget/rate. Original Folhas Beal/NS consumers replayed. Main not targeted, no full ATKExtra build, no terminal discharge. No paid execution."
+        }
+      ],
+      "source_modules": [
+        "Conditional/BSD",
+        "BSDRefinada"
+      ]
+    },
+    {
+      "campo": "bsdO7",
+      "tipo_main": "BSD.produtorO7 ATK.BSDRefinada.modeloCompleto",
+      "tipo_integracao": "ATK.BSDRefinedFiniteForced.ExactRealCrossProductGlobal",
+      "tipo_alterado": true,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Oraculo.bsd_refined_iff_real_crossProduct; bsd_refined_iff_oriented_coefficient",
+      "fronteira_matematica": "∀ E/ℚ elíptica, ∃ Lc : LFunctionContinued E, Re(coefLider Lc)·ordemTorsao(E)²=periodo(E)·regulador(E)·tamagawa(E)·Nat.card(sha E).",
+      "progresso": "Finitude de Sha decorre da identidade exata (coeficiente principal não nulo; Nat.card de infinito é zero exato discreto); componente imaginária do coeficiente provada nula por conjugação; produto real mantém todos fatores e quadrado positivo da torção; balanço orientado igual a 1; integral do período controla caudas e reduz integrabilidade a compacto. Modularidade interna segue de O7 (continuação e ordem finita), não certificado independente de Wiles.",
+      "obrigacao_restante": "Identidade do coeficiente e continuação para toda curva. Não é necessário um produtor separado de finitude de Sha nesta rota.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 466,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/466",
+          "commit": "bd1142ba8b8e19059c62ecff444f2971a27050e8",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/terminal_bridge_reduction_20261230/CERTIFICATE.json",
+              "blob": "983d6bef30cf85a449a87b3b90e1fa21bfc26d64"
+            }
+          ],
+          "scope": "Native original CadeiaCompleta and TerminalWitnesses, base fbc7f987. Modularity from refined O7; B6 from full BSD residual; B5 from full Hodge residual. Same original FINAL_ROOT with hE, hC, YM B7 and full witness data retained. Direct mathematical target without metadata or reverse bridge. 10 new theorems; three affected modules rebuilt, 93 distinct standard-axiom audits, three leanchecker passes, import DAG 1484/3226/0. No new terminal witness, no ledger debit, no main merge, no paid deployment."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        }
+      ],
+      "source_modules": [
+        "BSDRefinedFiniteForced",
+        "BSDContinuationBound"
+      ]
+    },
+    {
+      "campo": "hodgeB5",
+      "tipo_main": "Hodge.ponteB5 H",
+      "tipo_integracao": "Hodge.ponteB5 H",
+      "tipo_alterado": false,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.HodgeOfficialResidual.knownCases_iff_oriented_coordinates (sob Coerente C); ATK.Termos.Hodge.decomposicao",
+      "fronteira_matematica": "∀ X suave projetiva,p,α classe racional Hodge, (p≤1 ∨ dim X≤p+1) → α algébrica.",
+      "progresso": " Coordenadas racionais do quociente PointResidual, anulação exata de todas ⇔ caso conhecido com modelo Coerente. #466 B5 é projeção de Hodge completa, não demonstração independente.",
+      "obrigacao_restante": "Construir fidelidade geométrica/cohomológica completa, normalização genuína da classe de ciclo e portar Lefschetz (1,1), Lefschetz difícil e extremos para o modelo H.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 466,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/466",
+          "commit": "bd1142ba8b8e19059c62ecff444f2971a27050e8",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/terminal_bridge_reduction_20261230/CERTIFICATE.json",
+              "blob": "983d6bef30cf85a449a87b3b90e1fa21bfc26d64"
+            }
+          ],
+          "scope": "Native original CadeiaCompleta and TerminalWitnesses, base fbc7f987. Modularity from refined O7; B6 from full BSD residual; B5 from full Hodge residual. Same original FINAL_ROOT with hE, hC, YM B7 and full witness data retained. Direct mathematical target without metadata or reverse bridge. 10 new theorems; three affected modules rebuilt, 93 distinct standard-axiom audits, three leanchecker passes, import DAG 1484/3226/0. No new terminal witness, no ledger debit, no main merge, no paid deployment."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 477,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/477",
+          "commit": "eea004144e2dac44dbaa6e24bdd7aa2d4e5b41ab",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/eta_energy_hodge_coordinates_20261230/CERTIFICATE.json",
+              "blob": "8cfc5956af160f10c2e32afb22868fba36bc42cf"
+            }
+          ],
+          "scope": "Original public Lean sources: BLEulerMaclaurin, ForaDaLinha, HodgeOfficialResidual. 3 fresh builds + 3 leanchecker, 91 axiom audits, 37 new audited declarations, standard axioms only. Exact parity tail and full complex estimate ‖η(s)−η₂N(s)‖≤‖s‖(2N+1)^(-Re s)/Re s, two components, finite tests at all cutoffs iff original zeta zero, exact energy limit and parameterized off-line class. Hodge: actual rational PointResidual coordinates, B5/O5 replay, no artificial metric; conditional on existing Coerente. No RH/Hodge closure, no extra spend or ledger debit. No main merge."
+        }
+      ],
+      "source_modules": [
+        "HodgeOfficialResidual",
+        "Conditional/Hodge"
+      ]
+    },
+    {
+      "campo": "hodgeO5",
+      "tipo_main": "Hodge.produtorO5 H",
+      "tipo_integracao": "Hodge.produtorO5 H",
+      "tipo_alterado": false,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.HodgeOfficialResidual.middleCodimension_iff_oriented_coordinates (sob Coerente C); ATK.Conditional.Hodge.middleClassical_iff",
+      "fronteira_matematica": "∀ X,p,α classe Hodge racional, 2≤p ∧ p+2≤dim X → α algébrica; equivalentemente quociente racional PointResidual nulo, todas coordenadas nulas.",
+      "progresso": "Quociente preserva vetor exato, nenhuma norma artificial; ",
+      "obrigacao_restante": "Realizar algebricamente uma base de todas as classes admissíveis nas codimensões do meio e transportar fielmente para o problema clássico.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 477,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/477",
+          "commit": "eea004144e2dac44dbaa6e24bdd7aa2d4e5b41ab",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/eta_energy_hodge_coordinates_20261230/CERTIFICATE.json",
+              "blob": "8cfc5956af160f10c2e32afb22868fba36bc42cf"
+            }
+          ],
+          "scope": "Original public Lean sources: BLEulerMaclaurin, ForaDaLinha, HodgeOfficialResidual. 3 fresh builds + 3 leanchecker, 91 axiom audits, 37 new audited declarations, standard axioms only. Exact parity tail and full complex estimate ‖η(s)−η₂N(s)‖≤‖s‖(2N+1)^(-Re s)/Re s, two components, finite tests at all cutoffs iff original zeta zero, exact energy limit and parameterized off-line class. Hodge: actual rational PointResidual coordinates, B5/O5 replay, no artificial metric; conditional on existing Coerente. No RH/Hodge closure, no extra spend or ledger debit. No main merge."
+        }
+      ],
+      "source_modules": [
+        "HodgeOfficialResidual",
+        "Conditional/Hodge"
+      ]
+    },
+    {
+      "campo": "ymB7",
+      "tipo_main": "YM.ponteB7 Y",
+      "tipo_integracao": "YM.ponteB7 Y",
+      "tipo_alterado": false,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Conditional.YangMills.clusterRateMargin_le_physicalGapMargin sob OSReconstruction",
+      "fronteira_matematica": "∀ G μ, OSAxioms G μ → IsQuantumYM G (reconstruct μ) ∧ ∀ m, ClusterRate μ m → GapAtLeast (reconstruct μ) m.",
+      "progresso": "Reconstrução funcional e forma de transporte do supremo das taxas ao gap; positividade de transferência e decaimento temporal em lattice finito; reconstrução OS abstrata ainda depende dos predicados livres. ",
+      "obrigacao_restante": "Modelo Y fiel de medida euclidiana/teoria Wightman 4D, axiomas OS comprovados e reconstrução com transferência do gap; não decorre de simetria ou espectro finito.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 469,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/469",
+          "commit": "bc38a296718b4f0d423aae60f263c98ecf590ab7",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/six_family_producers_20261230/CERTIFICATE.json",
+              "blob": "e6fae121e9d99e49e2608f25a5c027a11ff23b41"
+            }
+          ],
+          "scope": "Native delta on existing public M-Core sources: 10 modules compiled, 10 leanchecker, 123 distinct axiom audits (including replayed declarations), 1493-module import graph with zero cycles. Exact RH window/tail; Beal odd cubic restriction; NS closed angular Picard and exact variance window; BSD invariant rank and reflection parity; finite Wilson budget/rate. Original Folhas Beal/NS consumers replayed. Main not targeted, no full ATKExtra build, no terminal discharge. No paid execution."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        }
+      ],
+      "source_modules": [
+        "Conditional/YangMills",
+        "YMOficial",
+        "WilsonUniformBudget"
+      ]
+    },
+    {
+      "campo": "ymO8",
+      "tipo_main": "YM.produtorO8 Y",
+      "tipo_integracao": "YM.produtorO8 Y",
+      "tipo_alterado": false,
+      "estado_terminal": "WITNESS_REQUIRED",
+      "termo_terminal": {
+        "estado": "AUSENTE",
+        "classe": "termo Lean incondicional do tipo exato",
+        "condicao": "preencher o produtor sem hipótese equivalente ao alvo; replay e certificado correspondente"
+      },
+      "equivalencia_certificada": "ATK.Conditional.YangMills.constructiveYM4D_iff_classical; ATK.ResiduoYM.O8_iff_exactClusterEnvelope",
+      "fronteira_matematica": "∀ G compacto simples, ∃ μ, OSAxioms G μ ∧ ∃ m>0, ClusterRate μ m; equivalente a clusterRateMargin M G>0.",
+      "progresso": "Ação Wilson genuína finita SU(N), orçamento Doeblin 2|β|L^d(d+1)^2(1+card N)+log a; a=1/L, β=log L/[32L³(1+card N)] em d=3 espacial produz orçamento 0 e decaimento ‖S_L^n‖≤exp(−n/L). Transferência positiva finita; nenhum limite contínuo construído.",
+      "obrigacao_restante": "Construção de medida 4D não trivial para todo compacto simples e passagem volume/UV ao limite contínuo com clustering positivo uniforme e fidelidade. A família finita forte acoplamento não demonstra o contínuo físico.",
+      "evidencias_publicas": [
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 469,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/469",
+          "commit": "bc38a296718b4f0d423aae60f263c98ecf590ab7",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/six_family_producers_20261230/CERTIFICATE.json",
+              "blob": "e6fae121e9d99e49e2608f25a5c027a11ff23b41"
+            }
+          ],
+          "scope": "Native delta on existing public M-Core sources: 10 modules compiled, 10 leanchecker, 123 distinct axiom audits (including replayed declarations), 1493-module import graph with zero cycles. Exact RH window/tail; Beal odd cubic restriction; NS closed angular Picard and exact variance window; BSD invariant rank and reflection parity; finite Wilson budget/rate. Original Folhas Beal/NS consumers replayed. Main not targeted, no full ATKExtra build, no terminal discharge. No paid execution."
+        },
+        {
+          "repo": "ShantiDraconis/M-Core",
+          "pr": 475,
+          "url": "https://github.com/ShantiDraconis/M-Core/pull/475",
+          "commit": "9add1f7dd8da33bc460f3a3bf2f2cbd37e3e52cc",
+          "merged": true,
+          "evidence": [
+            {
+              "path": "registro/dual_oriented_quartet_20261230/CERTIFICATE.json",
+              "blob": "b3579a23bd9581958798364531c955e6b5e838db"
+            }
+          ],
+          "scope": "8 original public Lean modules compiled on Lean 4.35/Mathlib56a00585, 8 final leanchecker passes (Folhas initially parallel fault, isolated retry passed), 270 audits including 72 new declarations, standard axioms only. Exact C,D sphere and reconstruction, oriented poles, no simultaneous-null domain assumption hidden. Original RH off-line quartet parameterized A/B+i*t, t≠0 derived, exact original negative consumer; RH defect, Beal modular restrictions, NS angular cap, PNP natural record, BSD refined coefficient and finite Wilson operator consumers replayed. Hodge unchanged: no faithful scalar transport demonstrated. Local cached import scope 265 nodes/353 edges/0 cycles, not full kernel build. No unconditioned terminal witness, no official ledger debit, no main merge or paid deployment."
+        }
+      ],
+      "source_modules": [
+        "WilsonUniformBudget",
+        "Conditional/YangMills",
+        "ResiduoYM"
+      ]
+    }
+  ],
+  "source_blob_index": {
+    "ATK/BealFermatDescent": "18d3ebc1e97107ceb06cc329109fb5aa819cb4fb",
+    "ATK/Termos": "aec2ae1d51b1ea94ae1803aa3682ebf3ebccf8a1",
+    "ATK/RiemannConcrete": "37a7d790e9fff3b7a078ccc7cb4b01ad0e077671",
+    "ATK/NSMinimalAngularResidual": "a086b035b5c3e0d20cfaf57d2e32dfb219a990a0",
+    "ATK/GramSchur": "d48fbd256648c5a99f64e9f42a05326487dcf3da",
+    "ATK/ClosedMathReal": "7d4bd4d927cfb754668db02f2a30dd8ab09edf2b",
+    "ATK/FinalRootSpec": "617892b7d48175069b3a256816330c3073bc18ab",
+    "ATK/BealQ4EvenLifts": "00f7cd3ff862f0adf1bac5f2c8f1c7ad66befdae",
+    "ATK/Conditional/YangMills": "3fc10ab3cd60ae39b7cfcafe2f775a073f11a56f",
+    "ATK/NSSpectralEnergyWindow": "895310321700ca4a8941e6e41a1b00b6b4a48286",
+    "ATK/Conditional/Hodge": "3280ca01e72b94943ddeca6237b0fdbb1892dbfa",
+    "ATK/ObligationsClosed": "d10b8a1817f55e7f94970795e6725a7ad292c6c0",
+    "ATK/AccumulatedTolerance": "cc132e97044ffb76ff63c8cf942ce5402849e8bb",
+    "ATK/BSDRefinedFiniteForced": "c52682b2cb7169cfef8c8c76ef27067b19826b93",
+    "ATK/BSDRefinada": "6d617db5927e67eb3699376137c321d2f87a47d3",
+    "NSClosedAngularProducer": "35930d7402224d008a051585493f92c056557433",
+    "HodgeOfficialResidual": "7954ba493da5213d31184315d0921c7c43cf5492",
+    "TerminalWitnesses": "711edd9e4ba4cef6fc27b49fa79865fbe3e52c8c",
+    "NSEnergySafeEntry": "5022ee524fc59410f738a05d49b7ce065a3930e5",
+    "AccumulatedTolerance": "cc132e97044ffb76ff63c8cf942ce5402849e8bb",
+    "YMOficial": "f5314a4ef69ed1c283c648852516bf2b848921d6",
+    "BSDGZKFixedSpace": "5546db71b1289ab83f20a79026156c6f0312583b",
+    "CadeiaCompleta": "0a637a987e7709d705cafec486ef2bec520bb834",
+    "GramSchur": "d48fbd256648c5a99f64e9f42a05326487dcf3da",
+    "PonteNS": "4307a5f3f804fc561998cff8a0079816acfcc6c6",
+    "NSMinimalAngularResidual": "a086b035b5c3e0d20cfaf57d2e32dfb219a990a0",
+    "BealQ4EvenLifts": "00f7cd3ff862f0adf1bac5f2c8f1c7ad66befdae",
+    "TypedZeroCoexistence": "be5f33d8ecd41d01878d7d769920da5b13258d47",
+    "BSDContinuationBound": "db96e0ce0c5914ea9b0ab7bc6c3dd9b33c2f8036",
+    "BSDRefinedFiniteForced": "c52682b2cb7169cfef8c8c76ef27067b19826b93",
+    "BSDReflectionParity": "3d08dce17e3f1d4fff12c0f2222234907c50cb65",
+    "LigacaoBSD": "5a72c4eefc780b4c3d16e67a34a43377537d27ac",
+    "Conditional/BSD": "9c8b55aaca1ab813a1db57ebb4230c9f39e7e69b",
+    "MordellWeilGeral": "37e28d65b0af82ce0272fd4dc9afdbac467cd12c",
+    "NSCriterio": "730764191193aca616d8a06f2d16e4752c1a8d6a",
+    "ResiduoYM": "a6396709dfadd568527c480d46f900a2583aba67",
+    "BaezDuarteBridge": "5753f9307a5c4c2321ab253ccef7908d9c30912b",
+    "BSDGZKTrace": "065fb9afb31d1bedd115b5938391213cbb9851dc",
+    "CookLevinNP": "b5df52c1d599069b66eb3136c670c4737d91b34b",
+    "HodgeOficial": "883e0f6024be3241146e3f520800f392c26c2615",
+    "WilsonUniformBudget": "a37478df75ed67f58a362d9842bd9413465c86ef"
+  },
+  "delta_ledger": 0,
+  "despesa_adicional_usd": 0,
+  "scope_note": "Registro de fontes e evidências públicas. Nenhuma alteração em prova ou terminal."
+}

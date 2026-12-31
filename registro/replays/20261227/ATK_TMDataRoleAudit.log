@@ -1,0 +1,67 @@
+ATK.ComposicaoTM2.run_transf₁ (M₁ M₂ : Turing.FinTM2) (e₁ : M₁.Γ M₁.k₁ → Bool) (e₂ : Bool → M₂.Γ M₂.k₀) (s₁ : M₁.σ)
+  (s₂ : M₂.σ) (L : List.{0} (M₁.Γ M₁.k₁)) (A : List.{0} Bool) (B : List.{0} (M₂.Γ M₂.k₀)) :
+  Eq.{1}
+    (Nat.iterate.{1} (flip.{1, 1, 1} bind.{0, 0} (Turing.TM2.step.{0, 0, 0, 0} (ATK.ComposicaoTM2.progc M₁ M₂ e₁ e₂)))
+      (HAdd.hAdd.{0, 0, 0} (List.length.{0} L) 1)
+      (some.{0} (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₁ M₁ M₂) s₁ s₂ L A B)))
+    (some.{0}
+      (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₂ M₁ M₂) s₁ s₂ List.nil.{0}
+        (HAppend.hAppend.{0, 0, 0} (List.reverse.{0} (List.map.{0, 0} e₁ L)) A) B))
+'ATK.ComposicaoTM2.run_transf₁' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.upd_inl {M₁ M₂ : Turing.FinTM2} (L : List.{0} (M₁.Γ M₁.k₁)) (A : List.{0} Bool)
+  (B : List.{0} (M₂.Γ M₂.k₀)) (L' : List.{0} (ATK.ComposicaoTM2.Γc M₁ M₂ (Sum.inl.{0, 0} M₁.k₁))) :
+  Eq.{1} (Function.update.{1, 1} (ATK.ComposicaoTM2.stkT M₁ M₂ L A B) (Sum.inl.{0, 0} M₁.k₁) L')
+    (ATK.ComposicaoTM2.stkT M₁ M₂ L' A B)
+'ATK.ComposicaoTM2.upd_inl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.upd_aux {M₁ M₂ : Turing.FinTM2} (L : List.{0} (M₁.Γ M₁.k₁)) (A : List.{0} Bool)
+  (B : List.{0} (M₂.Γ M₂.k₀)) (A' : List.{0} (ATK.ComposicaoTM2.Γc M₁ M₂ (ATK.ComposicaoTM2.aux M₁ M₂))) :
+  Eq.{1} (Function.update.{1, 1} (ATK.ComposicaoTM2.stkT M₁ M₂ L A B) (ATK.ComposicaoTM2.aux M₁ M₂) A')
+    (ATK.ComposicaoTM2.stkT M₁ M₂ L A' B)
+'ATK.ComposicaoTM2.upd_aux' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.upd_in₂ {M₁ M₂ : Turing.FinTM2} (L : List.{0} (M₁.Γ M₁.k₁)) (A : List.{0} Bool)
+  (B : List.{0} (M₂.Γ M₂.k₀)) (B' : List.{0} (ATK.ComposicaoTM2.Γc M₁ M₂ (Sum.inr.{0, 0} (Sum.inl.{0, 0} M₂.k₀)))) :
+  Eq.{1} (Function.update.{1, 1} (ATK.ComposicaoTM2.stkT M₁ M₂ L A B) (Sum.inr.{0, 0} (Sum.inl.{0, 0} M₂.k₀)) B')
+    (ATK.ComposicaoTM2.stkT M₁ M₂ L A B')
+'ATK.ComposicaoTM2.upd_in₂' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.transf₁_cons (M₁ M₂ : Turing.FinTM2) (e₁ : M₁.Γ M₁.k₁ → Bool) (e₂ : Bool → M₂.Γ M₂.k₀) (s₁ : M₁.σ)
+  (s₂ : M₂.σ) (a : M₁.Γ M₁.k₁) (L : List.{0} (M₁.Γ M₁.k₁)) (A : List.{0} Bool) (B : List.{0} (M₂.Γ M₂.k₀)) :
+  Eq.{1}
+    (Turing.TM2.step.{0, 0, 0, 0} (ATK.ComposicaoTM2.progc M₁ M₂ e₁ e₂)
+      (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₁ M₁ M₂) s₁ s₂ (List.cons.{0} a L) A B))
+    (some.{0} (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₁ M₁ M₂) s₁ s₂ L (List.cons.{0} (e₁ a) A) B))
+'ATK.ComposicaoTM2.transf₁_cons' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.transf₁_nil (M₁ M₂ : Turing.FinTM2) (e₁ : M₁.Γ M₁.k₁ → Bool) (e₂ : Bool → M₂.Γ M₂.k₀) (s₁ : M₁.σ)
+  (s₂ : M₂.σ) (A : List.{0} Bool) (B : List.{0} (M₂.Γ M₂.k₀)) :
+  Eq.{1}
+    (Turing.TM2.step.{0, 0, 0, 0} (ATK.ComposicaoTM2.progc M₁ M₂ e₁ e₂)
+      (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₁ M₁ M₂) s₁ s₂ List.nil.{0} A B))
+    (some.{0} (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₂ M₁ M₂) s₁ s₂ List.nil.{0} A B))
+'ATK.ComposicaoTM2.transf₁_nil' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.transf₂_cons (M₁ M₂ : Turing.FinTM2) (e₁ : M₁.Γ M₁.k₁ → Bool) (e₂ : Bool → M₂.Γ M₂.k₀) (s₁ : M₁.σ)
+  (s₂ : M₂.σ) (b : Bool) (A : List.{0} Bool) (B : List.{0} (M₂.Γ M₂.k₀)) :
+  Eq.{1}
+    (Turing.TM2.step.{0, 0, 0, 0} (ATK.ComposicaoTM2.progc M₁ M₂ e₁ e₂)
+      (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₂ M₁ M₂) s₁ s₂ List.nil.{0} (List.cons.{0} b A) B))
+    (some.{0} (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₂ M₁ M₂) s₁ s₂ List.nil.{0} A (List.cons.{0} (e₂ b) B)))
+'ATK.ComposicaoTM2.transf₂_cons' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.transf₂_nil (M₁ M₂ : Turing.FinTM2) (e₁ : M₁.Γ M₁.k₁ → Bool) (e₂ : Bool → M₂.Γ M₂.k₀) (s₁ : M₁.σ)
+  (s₂ : M₂.σ) (B : List.{0} (M₂.Γ M₂.k₀)) :
+  Eq.{1}
+    (Turing.TM2.step.{0, 0, 0, 0} (ATK.ComposicaoTM2.progc M₁ M₂ e₁ e₂)
+      (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₂ M₁ M₂) s₁ s₂ List.nil.{0} List.nil.{0} B))
+    (some.{0}
+      (Turing.TM2.Cfg.mk.{0, 0, 0, 0} (some.{0} (Sum.inr.{0, 0} (Sum.inl.{0, 0} M₂.main)))
+        (Prod.mk.{0, 0} s₁ (Prod.mk.{0, 0} s₂ none.{0})) (ATK.ComposicaoTM2.stkT M₁ M₂ List.nil.{0} List.nil.{0} B)))
+'ATK.ComposicaoTM2.transf₂_nil' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+ATK.ComposicaoTM2.run_transf₂ (M₁ M₂ : Turing.FinTM2) (e₁ : M₁.Γ M₁.k₁ → Bool) (e₂ : Bool → M₂.Γ M₂.k₀) (s₁ : M₁.σ)
+  (s₂ : M₂.σ) (A : List.{0} Bool) (B : List.{0} (M₂.Γ M₂.k₀)) :
+  Eq.{1}
+    (Nat.iterate.{1} (flip.{1, 1, 1} bind.{0, 0} (Turing.TM2.step.{0, 0, 0, 0} (ATK.ComposicaoTM2.progc M₁ M₂ e₁ e₂)))
+      (HAdd.hAdd.{0, 0, 0} (List.length.{0} A) 1)
+      (some.{0} (ATK.ComposicaoTM2.cfgT M₁ M₂ (ATK.ComposicaoTM2.t₂ M₁ M₂) s₁ s₂ List.nil.{0} A B)))
+    (some.{0}
+      (Turing.TM2.Cfg.mk.{0, 0, 0, 0} (some.{0} (Sum.inr.{0, 0} (Sum.inl.{0, 0} M₂.main)))
+        (Prod.mk.{0, 0} s₁ (Prod.mk.{0, 0} s₂ none.{0}))
+        (ATK.ComposicaoTM2.stkT M₁ M₂ List.nil.{0} List.nil.{0}
+          (HAppend.hAppend.{0, 0, 0} (List.reverse.{0} (List.map.{0, 0} e₂ A)) B))))
+'ATK.ComposicaoTM2.run_transf₂' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

@@ -1,0 +1,57 @@
+{
+  "status": "KERNEL_OK_LOCAL",
+  "toolchain": "Lean 4.19.0 6caaee842e94",
+  "base_commit": "508c29952c6cd237adce392ec891ccdbc6910213",
+  "source_blob": "cd232739d4dcba328a74f5ae50f0068bd723ff33",
+  "root_blob": "153619c6c91f747da0a1631e4ceff2ae34e8f1d4",
+  "inventory": "M-private@545432b2ba7872b1ad9048856ef1221b30a06f80/universe/out/exact_parameter_worklist_20261225.json",
+  "inventory_blob": "d8bfe1246ad7c057f1a14e94d4d2aebfd5104a94",
+  "rows": [
+    {
+      "hypothesis": "ParserSimulationGap",
+      "consumer": "MCore.Real.CanonicalSATParserNTM.parserSimulationGap_to_ntm_phase",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p01-source-rewind-global-20260928/lean/MCore/Real/CanonicalSATParserNTM.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 13
+      },
+      "uses": 14,
+      "producer": "MCore.Real.P01ExactParameterDischarge.parserGap",
+      "replacement": "parserSimulationGap_to_ntm_phase_proved"
+    },
+    {
+      "hypothesis": "SlotParserMachineSimulationCertificate",
+      "consumer": "MCore.Real.CanonicalSATRecursiveParserSimulation.simulation_correct",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p01-source-rewind-global-20260928/lean/MCore/Real/CanonicalSATRecursiveParserSimulation.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 14
+      },
+      "uses": 7,
+      "producer": "MCore.Real.P01ExactParameterDischarge.parserWitness",
+      "replacement": "simulation_correct_proved"
+    },
+    {
+      "hypothesis": "CanonicalSATRecursiveParserSimulation.ParserSimulationGap",
+      "consumer": "MCore.Real.CanonicalSATRecursiveParserSimulation.parserSimulationGap_closes",
+      "source": {
+        "repo": "atk-p-vs-np-public",
+        "path": "branches/m-core-p-vs-np/atk_p01-source-rewind-global-20260928/lean/MCore/Real/CanonicalSATRecursiveParserSimulation.lean",
+        "commit": "e33a886462",
+        "at_tip": true,
+        "versions": 14
+      },
+      "uses": 3,
+      "producer": "MCore.Real.P01ExactParameterDischarge.parserGap",
+      "replacement": "parserSimulationGap_closes_proved"
+    }
+  ],
+  "diagnostic_before": "../ParameterBefore.lean:6:52: error: type mismatch\n  parserSimulationGap_closes\nhas type\n  ParserSimulationGap → CanonicalRecursiveParserOperationalGap : Prop\nbut is expected to have type\n  CanonicalRecursiveParserOperationalGap : Prop\n../ParameterBefore.lean:7:48: error: type mismatch\n  parserSimulationGap_to_ntm_phase\nhas type\n  ParserSimulationGap → Nonempty ParserNTMPhaseCertificate : Prop\nbut is expected to have type\n  Nonempty ParserNTMPhaseCertificate : Prop\n",
+  "verification": "'MCore.Real.P01ExactParameterDischarge.parserWitness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ExactParameterDischarge.parserGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MCore.Real.P01ExactParameterDischarge.simulation_correct_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01ExactParameterDischarge.parserSimulationGap_closes_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.Real.P01ExactParameterDischarge.parserSimulationGap_to_ntm_phase_proved' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "integration": "'MCore.FinalFail.RecoveredClosedFragments.physical_read_witness_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.physical_source_end_preserved' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.integrated_phase_bridge' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.witness_guess_phase_polynomial' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.verifier_correct' depends on axioms: [propext]\n'MCore.FinalFail.RecoveredClosedFragments.decode_verify_iff_satBits' depends on axioms: [propext, Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.no_semanticMismatch_iff_match' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'MCore.FinalFail.RecoveredClosedFragments.declaredSATCorrect_iff_no_semanticMismatch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "limitations": "3 exact indexed consumer slots; not 24 independent proofs; historical duplicate sites not edited; not P≠NP, not terminal root."
+}

@@ -1,0 +1,105 @@
+{
+  "source": "atk-kernel/ATK/ZeroClasses/PontesRH.lean",
+  "namespace": "ATK.ZeroClasses.PontesRH",
+  "status": "DRAFT_BLUEPRINT_NOT_ARTICLE_TRANSCRIPTION",
+  "nodes": [
+    {
+      "id": "N1",
+      "deps": [],
+      "goal": "∀ u : ℝ, 0 ≤ u → Summable (fun n : ℕ => (2 * Real.pi ^ 2 * ((n : ℝ) + 1) ^ 4 * Real.exp (9 * u) - 3 * Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (5 * u)) * Real.exp (-(Real.pi * ((n : ℝ) + 1) ^ 2 * Real.exp (4 * u))))",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N2",
+      "deps": [
+        "N1"
+      ],
+      "goal": "∀ t : ℝ, ∀ z : ℂ, MeasureTheory.IntegrableOn (fun u : ℝ => ((Real.exp (t * u ^ 2) * Φ u : ℝ) : ℂ) * Complex.cos (z * u)) (Set.Ioi 0)",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N3",
+      "deps": [
+        "N2"
+      ],
+      "goal": "∀ t : ℝ, Differentiable ℂ (H t)",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N4",
+      "deps": [
+        "N2"
+      ],
+      "goal": "ZerosReais 0 ↔ RiemannHypothesis",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N5",
+      "deps": [
+        "N3"
+      ],
+      "goal": "∀ t s : ℝ, t ≤ s → ZerosReais t → ZerosReais s",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N6",
+      "deps": [
+        "N3"
+      ],
+      "goal": "ZerosReais (1 / 2)",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N7",
+      "deps": [
+        "N3"
+      ],
+      "goal": "BddBelow {t : ℝ | ZerosReais t}",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N8",
+      "deps": [
+        "N3"
+      ],
+      "goal": "IsClosed {t : ℝ | ZerosReais t}",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N9",
+      "deps": [
+        "N5",
+        "N6",
+        "N7",
+        "N8"
+      ],
+      "goal": "∀ t : ℝ, ZerosReais t ↔ ΛdBN ≤ t",
+      "status": "OPEN",
+      "proof": null
+    },
+    {
+      "id": "N10",
+      "deps": [
+        "N4",
+        "N9"
+      ],
+      "goal": "PonteDeBruijnNewman",
+      "status": "OPEN",
+      "proof": null
+    }
+  ],
+  "notes": [
+    "Dependency graph provisional; article-level fidelity and exact Lean elaboration pending.",
+    "N8 requires nonzero entire functions and locally uniform convergence; N7 is substantive Newman theorem.",
+    "N4 requires exact Fourier normalization.",
+    "No RH assumption permitted."
+  ]
+}
