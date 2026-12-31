@@ -1,0 +1,170 @@
+{
+ "schema": "mcore.auditoria-fidelidade.v1",
+ "data": "2026-12-30",
+ "escopo": "11 folhas, 14 campos de ATK.ClosedMathReal.Lacunas, 4 metadados de ATK.FinalRootSpec.SReal",
+ "lean": {
+  "arquivos": [
+   "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean"
+  ],
+  "compilacao_integral": "NAO_EXECUTADA: CI do M-Core com startup_failure em todos os workflows desde 2026-12-27 (último sucesso 2026-11-25); cache da Mathlib bloqueado na sessão",
+  "checagem_parcial": "réplica sem Mathlib (ℝ↦ℤ, mesmas definições) checada com Lean 4.35.0 core: 12/12 teoremas; axiomas: propext e os três fechos simulados (que no kernel são teoremas)"
+ },
+ "metadados": {
+  "complete": "PARAMETRO_LIVRE",
+  "faithful": "PARAMETRO_LIVRE",
+  "provenance": "PARAMETRO_LIVRE",
+  "empiricalValidation": "PARAMETRO_LIVRE",
+  "evidencia": [
+   "metadado_falso_esvazia: um metadado False esvazia o FINAL_ROOT",
+   "metadados_verdadeiros: com os quatro True, FINAL_ROOT ↔ Lacunas"
+  ],
+  "correcao": "SRealAuditado: faithful := GateHodge H ∧ GateYM Y; os outros três não têm conteúdo matemático no kernel (ficam True; verificação no registro)"
+ },
+ "campos": [
+  {
+   "campo": "rh",
+   "folha": true,
+   "enunciado": "RH.produtor ↔ RiemannHypothesis da Mathlib (RH.exato)",
+   "fidelidade": "FIEL",
+   "estado": "OPEN_MATH no registro",
+   "estatuto_disponivel": "herancaExterna",
+   "nota": "ATK.Terminal.RH.terminal herda lsernau/grh-lean (Alpöge/Claude, 20/11/2026; Lean FRO 'full confidence'; build atestado no Railway em 2026-12-09 com axiomas padrão, certificates/external/GRH-20261209.json). A regra atual do registro trata grh-lean como 'só referência': decisão do autor, não lacuna matemática."
+  },
+  {
+   "campo": "beal",
+   "folha": true,
+   "enunciado": "Beal.produtor ↔ BealConjecture (a^x+b^y=c^z, x,y,z>2 ⇒ primo comum)",
+   "fidelidade": "FIEL",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "nsB3",
+   "folha": false,
+   "enunciado": "NS.ponteB3 modeloNS (critério de explosão de enstrofia, Leray 1934)",
+   "fidelidade": "FIEL_COM_INTERFACE_PROPRIA (MAPA_FOLHAS §2)",
+   "estado": "FECHADO no kernel (ATK.ObligationsClosed.B3)"
+  },
+  {
+   "campo": "nsO3",
+   "folha": true,
+   "enunciado": "NS.produtorO3 modeloNS ⇒ NSReal (alternativa A: regularidade global sem força)",
+   "fidelidade": "MAIS_FORTE_QUE_O_PROBLEMA",
+   "estado": "OPEN_MATH",
+   "nota": "O problema do Clay é A ∨ B ∨ C ∨ D e já está fechado no kernel por (C) com herança externa (ATK.NSFechamentoC.navierStokes, porte de openai/NavierStokesAndEuler f9e8bc5). O FINAL_ROOT exige A, que segue aberta e é compatível com C."
+  },
+  {
+   "campo": "pnp",
+   "folha": true,
+   "enunciado": "SAT ∉ P sobre as máquinas da Mathlib (PneNP = PneNPClassical por rfl)",
+   "fidelidade": "FIEL (ligação L2 verificada; não reauditada aqui)",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "modularidade",
+   "folha": false,
+   "enunciado": "∀ E, L(E,s) tem continuação inteira com ordem finita em s=1",
+   "fidelidade": "NOME_MAIS_FORTE_QUE_O_ENUNCIADO",
+   "estado": "FECHADO só via bsdO7 (aberta)",
+   "nota": "Não é a modularidade de Wiles (é consequência dela). Sem produtor independente: equivalência/implicação a partir de folha aberta."
+  },
+  {
+   "campo": "mordellWeil",
+   "folha": false,
+   "enunciado": "postoMW E ≠ ⊤ (Module.rank ℤ E(ℚ) finito)",
+   "fidelidade": "FIEL",
+   "estado": "FECHADO no kernel (ATK.MordellWeilGeral.mordellWeil); não recompilado nesta sessão"
+  },
+  {
+   "campo": "bsdB6",
+   "folha": true,
+   "enunciado": "GrossZagierKolyvagin modeloCompleto: posto analítico ≤ 1 ⇒ posto = posto analítico",
+   "fidelidade": "FIEL",
+   "estado": "OPEN_MATH no kernel (matemática publicada)"
+  },
+  {
+   "campo": "bsdO6",
+   "folha": true,
+   "enunciado": "posto analítico ≥ 2 ⇒ igualdade de postos",
+   "fidelidade": "FIEL",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "bsdO7",
+   "folha": true,
+   "enunciado": "fórmula refinada para toda curva",
+   "fidelidade": "FIEL",
+   "estado": "OPEN_MATH"
+  },
+  {
+   "campo": "hodgeB5",
+   "folha": true,
+   "enunciado": "KnownCases H, H livre",
+   "fidelidade": "NAO_DECIDIDA_PELA_ESPECIFICACAO",
+   "estado": "OPEN_MATH",
+   "contramodelos": [
+    "hodgeTudo ⊨ B5",
+    "hodgeNada ⊭ B5"
+   ],
+   "nota": "modelos concretos da Mathlib vivem em HodgeModel.{1,0}; o FINAL_ROOT fixa HodgeModel.{0,0}"
+  },
+  {
+   "campo": "hodgeO5",
+   "folha": true,
+   "enunciado": "MiddleCodimension H, H livre",
+   "fidelidade": "NAO_DECIDIDA_PELA_ESPECIFICACAO",
+   "estado": "OPEN_MATH",
+   "contramodelos": [
+    "hodgeTudo ⊨ O5",
+    "hodgeNada ⊭ O5"
+   ]
+  },
+  {
+   "campo": "ymB7",
+   "folha": true,
+   "enunciado": "OSReconstruction Y, Y livre",
+   "fidelidade": "NAO_DECIDIDA_PELA_ESPECIFICACAO",
+   "estado": "OPEN_MATH",
+   "contramodelos": [
+    "ymTudo ⊨ B7",
+    "ymNada ⊭ B7"
+   ],
+   "nota": "modelo concreto em YMModel.{1,0,1}; o FINAL_ROOT fixa YMModel.{0,0,0}"
+  },
+  {
+   "campo": "ymO8",
+   "folha": true,
+   "enunciado": "ConstructiveYM4D Y, Y livre",
+   "fidelidade": "NAO_DECIDIDA_PELA_ESPECIFICACAO",
+   "estado": "OPEN_MATH",
+   "contramodelos": [
+    "ymTudo ⊨ O8",
+    "ymNada ⊭ O8"
+   ]
+  }
+ ],
+ "brecha_principal": "final_root_trivial_iff: com hodgeTudo, ymTudo e metadados True, o FINAL_ROOT real é exatamente as 7 folhas que não dependem de H e Y",
+ "correcao_implementada": {
+  "Estatuto": [
+   "abstrato",
+   "condicional",
+   "instancia",
+   "modeloFiel",
+   "herancaExterna",
+   "universal",
+   "terminal"
+  ],
+  "GateHodge": "domínio não vazio; algébrica ⇒ Hodge; ∃ classe não Hodge; ∃ classe algébrica (necessário, não suficiente)",
+  "GateYM": "∃ grupo compacto simples; gap e taxa de decaimento monótonos; teoria de YM sem gap infinito; medida OS sem decaimento infinito (necessário, não suficiente)",
+  "gate_nao_decide": "gate_hodge_nao_decide, gate_ym_nao_decide: há modelos que passam no gate com a conjectura verdadeira e outros com ela falsa",
+  "auditado_rejeita_triviais": "FINAL_ROOT auditado vazio para hodgeTudo, vacuousHodge, ymTudo, vacuousYM",
+  "auditado_implica_original": "a auditoria só restringe"
+ },
+ "pendente": [
+  "Polimorfismo de universo em Lacunas/SReal/FolhasAbertas para admitir os modelos concretos da Mathlib (HodgeModel.{1,0}, YMModel.{1,0,1}); toca ClosedMathReal, FinalRootSpec, Folhas e consumidores",
+  "Compilação integral e #print axioms no kernel real (CI parado; precisa de Actions funcionando ou de máquina com o cache da Mathlib)",
+  "Decisão do autor: contar herança externa (RH via grh-lean, NS (C) via OpenAI) com estatuto herancaExterna",
+  "Decisão do autor: alvo NS do FINAL_ROOT = A (atual) ou o enunciado do Clay A ∨ B ∨ C ∨ D",
+  "Reconciliação de IDs e contagens com o registro mestre (M-private, fora desta sessão): pedir ao Dot"
+ ]
+}

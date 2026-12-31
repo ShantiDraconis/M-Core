@@ -456,6 +456,12 @@ import ATK.DLVP.Base
 import ATK.DLVP.Landau
 import ATK.DLVP.Regiao
 import ATK.Oraculo.RegiaoDLVP20261229
+import ATK.Oraculo.Fidelidade20261230
+import ATK.Oraculo.GateFidelidade20261230
+import ATK.Oraculo.Universos20261230
+import ATK.Oraculo.NavierStokesAlvos20261230
+import ATK.Oraculo.NavierStokesHeranca20261230
+import ATK.LEGI.HierarquiaTipada20261230
 import ATK.OrientedZero
 import ATK.NSFechamentoC
 import ATK.MellinExactDomain

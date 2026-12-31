@@ -1,0 +1,967 @@
+{
+ "schema": "mcore.manifesto-reconciliacao.v1",
+ "data": "2026-12-30",
+ "para": "Dot (registro mestre, M-private, 448 pendências)",
+ "origem": {
+  "repositorio": "ShantiDraconis/M-Core",
+  "pr": 499,
+  "branch": "auditoria/fidelidade-final-root-20261230",
+  "base_main": "6034c3bc7e56dbbb9d5965555008e859e2ca9009"
+ },
+ "arquivos": {
+  "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean": "4b32e70338fc099b90c3d03c146f2ae28efc1c65215a760e523e2e4cb16106bd",
+  "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean": "ac02bd583fd242bcc5c698ab6e193a56598cf5976e357218ab7716b1a9ab15d8",
+  "atk-kernel/ATK/Oraculo/Universos20261230.lean": "ff6034ca74da0f17b4f3df4aeebc68f6d02fcf74874d69a3a9d8ad7f8812a968",
+  "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean": "2527119865580dcc06e0ec428b2137818289e22e5d1bda212782bb29c22e56f7",
+  "atk-kernel/ATK/Oraculo/NavierStokesHeranca20261230.lean": "c5bb9310f21ba58dff03d2c19e7cbfc35013b5af943310a536e08fe0e01851f8",
+  "atk-kernel/ATK/Oraculo/HerancaFolhas20261230.lean": "ef650501d96a6ed927f6d02696d30c87352f9636ed526744ddf30636590d9d5d",
+  "registro/AUDITORIA_FIDELIDADE_20261230.json": "233903ab41c471c9997f3f03e9c0dcf399ac9cb78920adaebcd55a8bde10cff9",
+  "registro/INSTANCIAS_CERTIFICADAS_20261230.json": "a54f52c5f9fbd6523ea0c6dee80caee5cfd87cdfb1edf6610d852874eaeb21c9",
+  "registro/FECHAMENTOS_20261230.json": "bb8773f1b4a6b7cc8c4bb52a7283f0070757f11c3601cd27fcfcb3cf678fd750",
+  "registro/KERNEL_DELTA.json": "48cb70d1fdcc559f015a2446209cc8f6f14b605e67e8a115bbb03efb7bd8431f",
+  "atk-kernel/mcnf/verificar_metadados_20261230.py": "b2f7e4bf7cce824d6c0202b61ce11576b6f1d6de39a8cc8e656121aaddf52987"
+ },
+ "produtores": [
+  {
+   "id": "AUD-Fidelidade-metadado_falso_esvazia",
+   "nome_lean": "ATK.Oraculo.Fidelidade.metadado_falso_esvazia",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) (f pr e : Prop) : ¬ Nonempty (FINAL_ROOT (SReal H Y False f pr e))",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-metadados_verdadeiros",
+   "nome_lean": "ATK.Oraculo.Fidelidade.metadados_verdadeiros",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Nonempty (FINAL_ROOT (SReal H Y True True True True)) ↔ ATK.ClosedMathReal.Lacunas H Y",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-hodgeTudo",
+   "nome_lean": "ATK.Oraculo.Fidelidade.hodgeTudo",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": HodgeModel.{0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-hodgeNada",
+   "nome_lean": "ATK.Oraculo.Fidelidade.hodgeNada",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": HodgeModel.{0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-b5_tudo",
+   "nome_lean": "ATK.Oraculo.Fidelidade.b5_tudo",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ATK.Termos.Hodge.ponteB5 hodgeTudo",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-o5_tudo",
+   "nome_lean": "ATK.Oraculo.Fidelidade.o5_tudo",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ATK.Termos.Hodge.produtorO5 hodgeTudo",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-nao_b5_nada",
+   "nome_lean": "ATK.Oraculo.Fidelidade.nao_b5_nada",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ¬ ATK.Termos.Hodge.ponteB5 hodgeNada",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-nao_o5_nada",
+   "nome_lean": "ATK.Oraculo.Fidelidade.nao_o5_nada",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ¬ ATK.Termos.Hodge.produtorO5 hodgeNada",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-ymTudo",
+   "nome_lean": "ATK.Oraculo.Fidelidade.ymTudo",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": YMModel.{0, 0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-ymNada",
+   "nome_lean": "ATK.Oraculo.Fidelidade.ymNada",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": YMModel.{0, 0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-b7_tudo",
+   "nome_lean": "ATK.Oraculo.Fidelidade.b7_tudo",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ATK.Termos.YM.ponteB7 ymTudo",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-o8_tudo",
+   "nome_lean": "ATK.Oraculo.Fidelidade.o8_tudo",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ATK.Termos.YM.produtorO8 ymTudo",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-nao_b7_nada",
+   "nome_lean": "ATK.Oraculo.Fidelidade.nao_b7_nada",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ¬ ATK.Termos.YM.ponteB7 ymNada",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-nao_o8_nada",
+   "nome_lean": "ATK.Oraculo.Fidelidade.nao_o8_nada",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": ¬ ATK.Termos.YM.produtorO8 ymNada",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-folhas_hodge_ym_nao_decididas",
+   "nome_lean": "ATK.Oraculo.Fidelidade.folhas_hodge_ym_nao_decididas",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": (ATK.Termos.Hodge.ponteB5 hodgeTudo ∧ ¬ ATK.Termos.Hodge.ponteB5 hodgeNada) ∧ (ATK.Termos.Hodge.produtorO5 hodgeTudo ∧ ¬ ATK.Termos.Hodge.produtorO5 hodgeNada) ∧ (ATK.Termos.YM.ponteB7 ymTudo ∧ ¬ ATK.Termos.YM.ponteB7 ymNada) ∧ (ATK.Termos.YM.produtorO8 ymTudo ∧ ¬ ATK.Termos.YM.produtorO8 ymNada)",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-alvo_hodge_ym_trivial",
+   "nome_lean": "ATK.Oraculo.Fidelidade.alvo_hodge_ym_trivial",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": HodgeConjecture hodgeTudo ∧ ClayYM ymTudo",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-tudo_eq_trivial",
+   "nome_lean": "ATK.Oraculo.Fidelidade.tudo_eq_trivial",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": hodgeTudo = ATK.ModelFidelity.trivialHodge ∧ ymTudo = ATK.ModelFidelity.trivialYM",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-Fidelidade-final_root_trivial_iff",
+   "nome_lean": "ATK.Oraculo.Fidelidade.final_root_trivial_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Fidelidade20261230.lean",
+   "enunciado": ": Nonempty (FINAL_ROOT (SReal hodgeTudo ymTudo True True True True)) ↔ (ATK.Termos.RH.produtor ∧ ATK.Termos.Beal.produtor ∧ ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS ∧ ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ∧ ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto ∧ ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto ∧ ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto)",
+   "dependencias": [
+    "ATK.Oraculo.Folhas20261229",
+    "ATK.ModelFidelity"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-Estatuto",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.Estatuto",
+   "tipo": "inductive",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-Estatuto.fecha",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.Estatuto.fecha",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": Estatuto → Bool | .universal => true | .terminal => true | _ => false theorem instancia_nao_fecha : Estatuto.fecha .instancia = false",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-abstrato_nao_fecha",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.abstrato_nao_fecha",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": Estatuto.fecha .abstrato = false",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-condicional_nao_fecha",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.condicional_nao_fecha",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": Estatuto.fecha .condicional = false",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-GateHodge",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.GateHodge",
+   "tipo": "structure",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) : Prop",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-nao_gate_hodgeTudo",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.nao_gate_hodgeTudo",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": ¬ GateHodge hodgeTudo",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-nao_gate_hodgeNada",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.nao_gate_hodgeNada",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": ¬ GateHodge hodgeNada",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-nao_gate_vacuousHodge",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.nao_gate_vacuousHodge",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": ¬ GateHodge ATK.ModelFidelity.vacuousHodge",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-hodgeGateSim",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.hodgeGateSim",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": HodgeModel.{0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-hodgeGateNao",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.hodgeGateNao",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": HodgeModel.{0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-gate_hodgeGateSim",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.gate_hodgeGateSim",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": GateHodge hodgeGateSim",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-gate_hodgeGateNao",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.gate_hodgeGateNao",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": GateHodge hodgeGateNao",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-gate_hodge_nao_decide",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.gate_hodge_nao_decide",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": (GateHodge hodgeGateSim ∧ HodgeConjecture hodgeGateSim) ∧ (GateHodge hodgeGateNao ∧ ¬ HodgeConjecture hodgeGateNao ∧ ¬ ATK.Termos.Hodge.ponteB5 hodgeGateNao)",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-GateYM",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.GateYM",
+   "tipo": "structure",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(Y : YMModel.{a, b, c}) : Prop",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-nao_gate_ymTudo",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.nao_gate_ymTudo",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": ¬ GateYM ymTudo",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-nao_gate_vacuousYM",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.nao_gate_vacuousYM",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": ¬ GateYM ATK.ModelFidelity.vacuousYM",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-ymGateSim",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.ymGateSim",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": YMModel.{0, 0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-ymGateNao",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.ymGateNao",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": YMModel.{0, 0, 0}",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-gate_ymGateSim",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.gate_ymGateSim",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": GateYM ymGateSim",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-gate_ymGateNao",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.gate_ymGateNao",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": GateYM ymGateNao",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-gate_ym_nao_decide",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.gate_ym_nao_decide",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": ": (GateYM ymGateSim ∧ ClayYM ymGateSim) ∧ (GateYM ymGateNao ∧ ¬ ClayYM ymGateNao)",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-Completa",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.Completa",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Prop",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-completa",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.completa",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Completa H Y",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-SRealAuditado",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.SRealAuditado",
+   "tipo": "abbrev",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : VerificationSpec",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-auditado_nonempty_iff",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.auditado_nonempty_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Nonempty (FINAL_ROOT (SRealAuditado H Y)) ↔ GateHodge H ∧ GateYM Y ∧ ATK.ClosedMathReal.Lacunas H Y",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-auditado_rejeita_triviais",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.auditado_rejeita_triviais",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "(Y : YMModel.{0, 0, 0}) (H : HodgeModel.{0, 0}) : ¬ Nonempty (FINAL_ROOT (SRealAuditado hodgeTudo Y)) ∧ ¬ Nonempty (FINAL_ROOT (SRealAuditado ATK.ModelFidelity.vacuousHodge Y)) ∧ ¬ Nonempty (FINAL_ROOT (SRealAuditado H ymTudo)) ∧ ¬ Nonempty (FINAL_ROOT (SRealAuditado H ATK.ModelFidelity.vacuousYM))",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-GateFidelidade-auditado_implica_original",
+   "nome_lean": "ATK.Oraculo.GateFidelidade.auditado_implica_original",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/GateFidelidade20261230.lean",
+   "enunciado": "{H : HodgeModel.{0, 0}} {Y : YMModel.{0, 0, 0}} (r : FINAL_ROOT (SRealAuditado H Y)) : Nonempty (FINAL_ROOT (SReal H Y True True True True))",
+   "dependencias": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-Universos-LacunasU",
+   "nome_lean": "ATK.Oraculo.Universos.LacunasU",
+   "tipo": "structure",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) : Prop",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-FolhasAbertasU",
+   "nome_lean": "ATK.Oraculo.Universos.FolhasAbertasU",
+   "tipo": "structure",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) : Prop",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-lacunasU_de_folhasU",
+   "nome_lean": "ATK.Oraculo.Universos.lacunasU_de_folhasU",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "{H : HodgeModel.{u, v}} {Y : YMModel.{a, b, c}} (f : FolhasAbertasU H Y) : LacunasU H Y",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-folhasU_de_lacunasU",
+   "nome_lean": "ATK.Oraculo.Universos.folhasU_de_lacunasU",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "{H : HodgeModel.{u, v}} {Y : YMModel.{a, b, c}} (l : LacunasU H Y) : FolhasAbertasU H Y",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-lacunasU_iff",
+   "nome_lean": "ATK.Oraculo.Universos.lacunasU_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : LacunasU H Y ↔ ATK.ClosedMathReal.Lacunas H Y",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-SRealU",
+   "nome_lean": "ATK.Oraculo.Universos.SRealU",
+   "tipo": "abbrev",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) (cp fa pr em : Prop) : VerificationSpec",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-final_rootU_nonempty_iff",
+   "nome_lean": "ATK.Oraculo.Universos.final_rootU_nonempty_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) (cp fa pr em : Prop) : Nonempty (FINAL_ROOT (SRealU H Y cp fa pr em)) ↔ cp ∧ fa ∧ pr ∧ em ∧ LacunasU H Y",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-final_rootU_iff_legado",
+   "nome_lean": "ATK.Oraculo.Universos.final_rootU_iff_legado",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) (cp fa pr em : Prop) : Nonempty (FINAL_ROOT (SRealU H Y cp fa pr em)) ↔ Nonempty (FINAL_ROOT (SReal H Y cp fa pr em))",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-CompletaU",
+   "nome_lean": "ATK.Oraculo.Universos.CompletaU",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) : Prop",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-completaU",
+   "nome_lean": "ATK.Oraculo.Universos.completaU",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) : CompletaU H Y",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-SRealAuditadoU",
+   "nome_lean": "ATK.Oraculo.Universos.SRealAuditadoU",
+   "tipo": "abbrev",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) : VerificationSpec",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-auditadoU_nonempty_iff",
+   "nome_lean": "ATK.Oraculo.Universos.auditadoU_nonempty_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{u, v}) (Y : YMModel.{a, b, c}) : Nonempty (FINAL_ROOT (SRealAuditadoU H Y)) ↔ GateHodge H ∧ GateYM Y ∧ LacunasU H Y",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-auditadoU_iff_auditado",
+   "nome_lean": "ATK.Oraculo.Universos.auditadoU_iff_auditado",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Nonempty (FINAL_ROOT (SRealAuditadoU H Y)) ↔ Nonempty (FINAL_ROOT (SRealAuditado H Y))",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-concreto_admissivel",
+   "nome_lean": "ATK.Oraculo.Universos.concreto_admissivel",
+   "tipo": "noncomputable def",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(D : ATK.Oraculo.ModelosConcretos.DadosHodge) (E : ATK.Oraculo.ModelosConcretos.DadosYM) : VerificationSpec",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-Universos-concreto_nonempty_iff",
+   "nome_lean": "ATK.Oraculo.Universos.concreto_nonempty_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/Universos20261230.lean",
+   "enunciado": "(D : ATK.Oraculo.ModelosConcretos.DadosHodge) (E : ATK.Oraculo.ModelosConcretos.DadosYM) : Nonempty (FINAL_ROOT (concreto_admissivel D E)) ↔ GateHodge (ATK.Oraculo.ModelosConcretos.modeloHodge D) ∧ GateYM (ATK.Oraculo.ModelosConcretos.modeloYM E) ∧ LacunasU (ATK.Oraculo.ModelosConcretos.modeloHodge D) (ATK.Oraculo.ModelosConcretos.modeloYM E)",
+   "dependencias": [
+    "ATK.Oraculo.GateFidelidade20261230",
+    "ATK.Oraculo.ModelosConcretos20261229"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-alvoClay",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.alvoClay",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": ": Prop",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-regularidadeSemForcaExact",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.regularidadeSemForcaExact",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": ": Prop",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-regularidadeSemForcaReal",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.regularidadeSemForcaReal",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": ": Prop",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-regularidadeToro",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.regularidadeToro",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": ": Prop",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-explosaoForcadaR3",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.explosaoForcadaR3",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": ": Prop",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-explosaoForcadaToro",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.explosaoForcadaToro",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": ": Prop",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-clay_de_A",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.clay_de_A",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": "(h : regularidadeSemForcaExact) : alvoClay",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-clay_de_B",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.clay_de_B",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": "(h : regularidadeToro) : alvoClay",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-clay_de_C",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.clay_de_C",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": "(h : explosaoForcadaR3) : alvoClay",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-clay_de_D",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.clay_de_D",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": "(h : explosaoForcadaToro) : alvoClay",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesAlvos-final_root_exige_A",
+   "nome_lean": "ATK.Oraculo.NavierStokesAlvos.final_root_exige_A",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesAlvos20261230.lean",
+   "enunciado": "{H : ATK.Conditional.Hodge.HodgeModel.{0, 0}} {Y : ATK.Conditional.YangMills.YMModel.{0, 0, 0}} {c f pr e : Prop} (r : ATK.FinalRootSpec.FINAL_ROOT (ATK.FinalRootSpec.SReal H Y c f pr e)) : regularidadeSemForcaReal",
+   "dependencias": [
+    "ATK.Exact",
+    "ATK.FinalRootSpec",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesHeranca-explosaoForcadaR3_herdada",
+   "nome_lean": "ATK.Oraculo.NavierStokesHeranca.explosaoForcadaR3_herdada",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesHeranca20261230.lean",
+   "enunciado": ": explosaoForcadaR3",
+   "dependencias": [
+    "ATK.NSFechamentoC",
+    "ATK.Oraculo.NavierStokesAlvos20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesHeranca-alvoClay_herdado",
+   "nome_lean": "ATK.Oraculo.NavierStokesHeranca.alvoClay_herdado",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesHeranca20261230.lean",
+   "enunciado": ": alvoClay",
+   "dependencias": [
+    "ATK.NSFechamentoC",
+    "ATK.Oraculo.NavierStokesAlvos20261230"
+   ]
+  },
+  {
+   "id": "AUD-NavierStokesHeranca-estatuto",
+   "nome_lean": "ATK.Oraculo.NavierStokesHeranca.estatuto",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/NavierStokesHeranca20261230.lean",
+   "enunciado": ": ATK.Oraculo.GateFidelidade.Estatuto",
+   "dependencias": [
+    "ATK.NSFechamentoC",
+    "ATK.Oraculo.NavierStokesAlvos20261230"
+   ]
+  },
+  {
+   "id": "AUD-HerancaFolhas-folha_rh",
+   "nome_lean": "ATK.Oraculo.HerancaFolhas.folha_rh",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/HerancaFolhas20261230.lean",
+   "enunciado": ": ATK.Termos.RH.produtor",
+   "dependencias": [
+    "ATK.HerancaRH",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-HerancaFolhas-estatuto_rh",
+   "nome_lean": "ATK.Oraculo.HerancaFolhas.estatuto_rh",
+   "tipo": "def",
+   "arquivo": "atk-kernel/ATK/Oraculo/HerancaFolhas20261230.lean",
+   "enunciado": ": Estatuto",
+   "dependencias": [
+    "ATK.HerancaRH",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-HerancaFolhas-estatuto_rh_nao_fecha",
+   "nome_lean": "ATK.Oraculo.HerancaFolhas.estatuto_rh_nao_fecha",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/HerancaFolhas20261230.lean",
+   "enunciado": ": estatuto_rh.fecha = false",
+   "dependencias": [
+    "ATK.HerancaRH",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  },
+  {
+   "id": "AUD-HerancaFolhas-auditado_com_heranca_iff",
+   "nome_lean": "ATK.Oraculo.HerancaFolhas.auditado_com_heranca_iff",
+   "tipo": "theorem",
+   "arquivo": "atk-kernel/ATK/Oraculo/HerancaFolhas20261230.lean",
+   "enunciado": "(H : HodgeModel.{0, 0}) (Y : YMModel.{0, 0, 0}) : Nonempty (FINAL_ROOT (SRealAuditado H Y)) ↔ GateHodge H ∧ GateYM Y ∧ (ATK.Termos.Beal.produtor ∧ ATK.Termos.NS.produtorO3 ATK.LigacaoNS.modeloNS ∧ ATK.Termos.PNP.produtorO4 ATK.ModeloPNP.modeloPNP ATK.ModeloPNP.SAT ∧ ATK.Termos.BSD.ponteB6 ATK.BSDRefinada.modeloCompleto ∧ ATK.Termos.BSD.produtorO6 ATK.BSDRefinada.modeloCompleto ∧ ATK.Termos.BSD.produtorO7 ATK.BSDRefinada.modeloCompleto ∧ ATK.Termos.Hodge.ponteB5 H ∧ ATK.Termos.Hodge.produtorO5 H ∧ ATK.Termos.YM.ponteB7 Y ∧ ATK.Termos.YM.produtorO8 Y)",
+   "dependencias": [
+    "ATK.HerancaRH",
+    "ATK.Oraculo.GateFidelidade20261230"
+   ]
+  }
+ ],
+ "consumidores_afetados": {
+  "ATKExtra.lean": [
+   "ATK.Oraculo.Fidelidade20261230",
+   "ATK.Oraculo.GateFidelidade20261230",
+   "ATK.Oraculo.Universos20261230",
+   "ATK.Oraculo.NavierStokesAlvos20261230",
+   "ATK.Oraculo.NavierStokesHeranca20261230"
+  ],
+  "ATKExterno.lean": [
+   "ATK.Oraculo.HerancaFolhas20261230"
+  ],
+  "importados_por_modulo": {
+   "ATK.Oraculo.Folhas20261229": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ],
+   "ATK.ModelFidelity": [
+    "ATK.Oraculo.Fidelidade20261230"
+   ],
+   "ATK.Oraculo.Fidelidade20261230": [
+    "ATK.Oraculo.GateFidelidade20261230"
+   ],
+   "ATK.Oraculo.GateFidelidade20261230": [
+    "ATK.Oraculo.Universos20261230",
+    "ATK.Oraculo.NavierStokesAlvos20261230",
+    "ATK.Oraculo.HerancaFolhas20261230"
+   ],
+   "ATK.Oraculo.ModelosConcretos20261229": [
+    "ATK.Oraculo.Universos20261230"
+   ],
+   "ATK.Exact": [
+    "ATK.Oraculo.NavierStokesAlvos20261230"
+   ],
+   "ATK.FinalRootSpec": [
+    "ATK.Oraculo.NavierStokesAlvos20261230"
+   ],
+   "ATK.NSFechamentoC": [
+    "ATK.Oraculo.NavierStokesHeranca20261230"
+   ],
+   "ATK.Oraculo.NavierStokesAlvos20261230": [
+    "ATK.Oraculo.NavierStokesHeranca20261230"
+   ],
+   "ATK.HerancaRH": [
+    "ATK.Oraculo.HerancaFolhas20261230"
+   ]
+  }
+ },
+ "obrigacoes_potencialmente_satisfeitas": [
+  {
+   "obrigacao": "folha rh (O1 do FINAL_ROOT real)",
+   "via": "FECH-RH (herança externa)",
+   "condicao": "reproduzir ATKExterno",
+   "nao_satisfaz": "O1 do atlas legado (UniformLogBound: D_N ≤ K/log N), que é mais forte que RH; continua aberta"
+  },
+  {
+   "obrigacao": "alvo do Clay para Navier–Stokes",
+   "via": "FECH-NS-CLAY (herança externa)",
+   "nao_satisfaz": "nsO3/NSReal (alternativa A)"
+  },
+  {
+   "obrigacao": "test_sem_nulos (KERNEL_DELTA.json, ATK.NSFechamentoC.commit_fonte)",
+   "via": "valor real 1f27158325ef529c1cc1fcfed7605e2859d277a1 (commit cujo arquivo tem o sha256 registrado)",
+   "estado": "SATISFEITA (39/39 testes Python)"
+  }
+ ],
+ "parametros_determinados": "registro/INSTANCIAS_CERTIFICADAS_20261230.json (todos com estatuto instancia ou parametro_exato)",
+ "certificados": {
+  "replica_sem_mathlib": "Lean 4.35.0 core: 6 módulos, 23 #print axioms, sem sorry; ℝ trocado por ℤ (teste preliminar, não certificação)",
+  "kernel_real": "PENDENTE: executor alternativo ShantiDraconis/clay-riemann-proof@ci/mcore-kernel-check (job na fila)",
+  "metadados": "atk-kernel/mcnf/verificar_metadados_20261230.py: 18/18"
+ },
+ "cruzamento_pr500": {
+  "geradores_minimos": [
+   "B8",
+   "B10",
+   "O7",
+   "Beal",
+   "L3",
+   "B5",
+   "O5",
+   "O3",
+   "O1",
+   "O8",
+   "B7",
+   "L5",
+   "BSD",
+   "L4",
+   "PNP"
+  ],
+  "L3_L5": "a auditoria confirma: B5/O5/B7/O8 não são decididas enquanto L3/L5 (fidelidade de H e Y) não forem construídas; os gates são condições necessárias, não substituem L3/L5",
+  "O1": "UniformLogBound é mais forte que RH; a herança de RH dá D_N → 0 (ATK.HerancaRH.herdado_DN), não D_N ≤ K/log N",
+  "B10": "contagem de zeros distintos N(T)/T → ∞ decorre de resultados publicados (fração positiva de zeros simples: Levinson, Conrey); candidato a ponte publicada a formalizar",
+  "RH": "não aparece entre os 15 geradores; a folha rh tem herança externa disponível (FECH-RH)",
+  "Beal_PNP_BSD_O3_O7_O8": "seguem OPEN_MATH; nenhuma baixa por esta auditoria"
+ },
+ "pendencias_para_dot": [
+  "reconciliar IDs AUD-* com as 448 pendências",
+  "decidir a contagem de FECH-RH e FECH-NS-CLAY no registro mestre",
+  "aplicar a migração SReal → SRealAuditado/SRealAuditadoU nos consumidores depois do build real"
+ ]
+}

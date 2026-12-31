@@ -1,0 +1,77 @@
+{
+ "schema": "mcore.auditoria-fecho-imports.v1",
+ "data": "2026-12-31",
+ "metodo": "fecho transitivo de imports a partir de cada raiz do lakefile (só módulos do atk-kernel); varredura sem comentários de sorry, admit, axiom, native_decide, implemented_by, @[extern], unsafe, ofReduceBool. Sintático: não substitui #print axioms no kernel.",
+ "script": "atk-kernel/mcnf/auditoria_fecho_imports_20261231.py",
+ "main_172f156": {
+  "ATK": {
+   "modulos_no_fecho": 518,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  },
+  "ATKExtra": {
+   "modulos_no_fecho": 1469,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  },
+  "ATKExterno": {
+   "modulos_no_fecho": 266,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": [
+    "Main"
+   ]
+  },
+  "ATKClosureAudit": {
+   "modulos_no_fecho": 268,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  },
+  "FINAL_ROOT": {
+   "modulos_no_fecho": 341,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  }
+ },
+ "pr499_antes_do_merge_6461f0f": {
+  "ATK": {
+   "modulos_no_fecho": 515,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  },
+  "ATKExtra": {
+   "modulos_no_fecho": 1405,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  },
+  "ATKExterno": {
+   "modulos_no_fecho": 281,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": [
+    "Main"
+   ]
+  },
+  "ATKClosureAudit": {
+   "modulos_no_fecho": 259,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  },
+  "FINAL_ROOT": {
+   "modulos_no_fecho": 339,
+   "marcadores": {},
+   "onde": {},
+   "imports_externos_nao_mathlib": []
+  }
+ },
+ "conclusao": "nenhum marcador em nenhuma das 5 raízes (ATK, ATKExtra, ATKExterno, ATKClosureAudit, FINAL_ROOT), no main e no PR #499; único import externo fora da Mathlib: Main (grh-lean) no fecho de ATKExterno. Os 398 sorry e 150 axiomas do inventário estão fora dessas rotas (kernelaudit/, recuperado/, lean/MCore, horizon-prime---framework).",
+ "confirmacao_cruzada": "PR #502 (main): ATK.FolhasModeloAbstrato prova, compilado no pino, que hodgeB5, hodgeO5, ymB7 e ymO8 valem num modelo abstrato e falham em outro — mesmo achado de ATK.Oraculo.Fidelidade20261230.folhas_hodge_ym_nao_decididas",
+ "infra": "GitHub Actions da conta ShantiDraconis: 'The job was not started because your account is locked due to a billing issue' (anotação do job 163570305331, clay-riemann-proof, 2026-12-30)"
+}
