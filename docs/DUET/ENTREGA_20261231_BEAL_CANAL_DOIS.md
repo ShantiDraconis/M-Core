@@ -63,3 +63,10 @@ Beal F4 ∪ F6: excluir o canal em toda solução (p ímpar e p = 2); orientaç�
 - `q3_44q_de_ben`: `PonteBEN → a⁴ + b⁴ ≠ c^q` (q ≥ 4, coprimos positivos). Axiomas [propext, Quot.sound]; leanchecker 0; ciclos 0.
 - Estado: CONDICIONAL (equivalente a usar o teorema publicado como hipótese; não é baixa). Ficam fora: q = 3 e as orientações (4,q,4), (q,4,4).
 - Busca prévia no ATK por "Ellenberg" / `A ^ 4 + B ^ 2`: nenhuma ocorrência anterior.
+
+## Adendo (M-Core #530): Q3 (4,q,4) e (q,4,4) sob ponte publicada — CONDICIONAL
+`ATK/BealQ3PonteDarmon20261231.lean` `1adae456128c34b8d536f15b3d278517813218a5a4765b5e337ab0ae6bd5f314`
+- `PonteDarmon44p` (hipótese): H. Darmon, "The equation x⁴ − y⁴ = z^p", Teorema I (sob Shimura–Taniyama): p ≥ 11 primo, gcd(x,y) = 1, sem solução não trivial se p ≡ 1 mod 4, e sem solução com z par. Texto conferido no PDF da página do autor (McGill).
+- `q3_4q4_de_darmon`, `q3_q44_de_darmon`: a⁴ + b^q = c⁴ (e a simétrica) sem solução coprima para q ≥ 11 primo com q ≡ 1 mod 4 ou base par. Axiomas padrão; leanchecker 0; ciclos 0.
+- Estado: CONDICIONAL. Fora: q ≡ 3 mod 4 com base ímpar; q ∈ {3,5,7}.
+- Arquivos com `x⁴ − y⁴` no ATK tratam expoente 2 (`≠ z²`); não é duplicata.
