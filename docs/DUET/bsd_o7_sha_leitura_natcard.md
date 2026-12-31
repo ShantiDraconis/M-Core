@@ -35,6 +35,8 @@ Regra de veto (mantida, na forma corrigida): qualquer entrega que trate `#Ш = 0
 aritmética, por exemplo concluir `Ш = ∅` ou usar `#Ш = 0` numa fórmula BSD como fator nulo, é descartada
 e marcada INDETERMINADO.
 
+Veto explícito (versão do usuário, 31/12 20:34): ler `#Ш = 0` como "Ш tem 0 elementos" é proibido.
+
 ## 2. Equivalência central — PR #514
 
 Ш é finito exatamente quando o crescimento de Selmer é limitado em toda escala `n_k`:
