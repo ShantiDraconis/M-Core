@@ -34,3 +34,12 @@ Beal F4 ∪ F6: excluir o canal em toda solução (p ímpar e p = 2); orientaç�
 
 ## Autoauditoria
 1 Não. 2 Não. 3 Não. 4 Não (busca por `orderOf_eq_prime_pow` e afins no ATK: só este arquivo). 5 Não.
+
+
+## Adendo (M-Core #526): orientações diferença com p = 2
+`ATK/BealCanalDoisDif20261231.lean` `62b7014a56c8f2a2071e1cfafb127822dfe48dec4aae7effc84b7dbfb22a31e9`
+- `canal_dois_diferenca`: `k ≥ 1`, `2^(k+1) ∣ y`, `2^(k+1) ∣ z`, solução coprima ⇒ existe primo `l ∣ a` com `2^(k+1) ∣ l − 1` (S = C^(2^k) + B^(2^k) divide aˣ, S ≡ 1 ou 2 mod 4, S > 2).
+- `canal_dois_diferenca'`: a outra orientação (canal em `b`).
+- Auxiliares: `sq_mod_four_of_odd`, `existe_primo_impar`.
+- Axiomas: [propext, Classical.choice, Quot.sound]; leanchecker 0; ATKExtra rc 0; ciclos 0.
+- Com `canal_dois_soma` (#525), as três orientações têm restrição para p = 2 (a soma como restrição nos primos ímpares de c; as diferenças como canal existente, com expoente 2^(k+1) e k ≥ 1). O caso k = 0 nas diferenças fica aberto (C + B pode ser potência de 2). Não exclui família.
