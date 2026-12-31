@@ -626,3 +626,4 @@ import ATK.BealCanalBase23p20261231
 import ATK.MatrizE
 import ATK.BealCanalDois20261231
 import ATK.BealCanalDoisDif20261231
+import ATK.BealCanalDoisExiste20261231
