@@ -472,6 +472,7 @@ import ATK.TransportesClassicaQ
 import ATK.LEGI.CoupledResidual
 import ATK.LEGI.Evolution
 import ATK.LEGI.QuantumCosmic
+import ATK.BSDSelmerRankBound20261231
 -- PR #504 (outra frente) convertido à convenção do #461
 import ATK.BSDCompletionEmbedding20261230
 import ATK.BSDCompletionInertiaRange20261230
