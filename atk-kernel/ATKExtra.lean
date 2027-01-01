@@ -633,3 +633,4 @@ import ATK.BealQ3PonteDarmon20261231
 import ATK.BealQ3Completa20261231
 import ATK.RHTuringJanela20270101
 import ATK.Correspondencia11_20270101
+import ATK.RHFaseRS20270101
