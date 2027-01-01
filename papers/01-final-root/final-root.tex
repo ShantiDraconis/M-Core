@@ -5,7 +5,7 @@
 no-null status discipline for proof obligations\\
 in a multi-repository Lean~4 development}
 \author{\mcoreauthor\\ \small\mcoreorcid}
-\date{Draft of 21 December 2026 \\ \small Source snapshot: \repo{} at commit \basecommit}
+\date{Draft of 21 December 2026, revised \mcorerevdate \\ \small Source snapshot: \repo{} at commit \basecommit; states re-checked at \statecommit}
 
 \begin{document}
 \maketitle
@@ -34,6 +34,18 @@ Lean kernel in a recorded build with only the standard axioms \lean{propext},
 \lean{Classical.choice}, \lean{Quot.sound}. Theorems marked \st{VERIFICATION\_REQUIRED} are
 complete Lean proofs (no \lean{sorry}, no new \lean{axiom}) for which no build record exists
 in the repository at the snapshot; their pen-and-paper proofs are given here in full. No repository build was re-run for this paper; one illustrative file was checked locally (Section~\ref{sec:addendum}). Section~\ref{sec:evidence} lists every source.}
+
+\statusbox{\textbf{Revision of \mcorerevdate{} (states at \statecommit).} The states in the body are
+those of the snapshot \basecommit{} unless another commit is named. After the snapshot the main branch
+changed \file{ATK/ClosedMathReal.lean}, \file{ATK/ModeloPNP.lean}, \file{ATK/BealCompleto.lean},
+\file{ATK/Conditional/Riemann.lean} and \file{ATK/ResidualResolution.lean}; at \statecommit{} no axiom
+print of their current content is recorded, so \lean{closedMath\_real}, \lean{Lacunas},
+\lean{ModeloPNP.modeloPNP}, \lean{ModeloPNP.fielL2} (obligation L2) and the residual-resolution
+proposition are \st{VERIFICATION\_REQUIRED} there. \lean{FinalRootSpec.lean} and
+\lean{GlobalVerification.lean} remain \st{VERIFICATION\_REQUIRED}. The obligation-level statements
+\lean{ObligationsClosed.B1}, \lean{B3}, \lean{B4}, \lean{B9} and \lean{LigacaoNS.clayA\_iff} are in
+unchanged files and keep \st{VERIFIED}. At \statecommit{} the classical closure is still $0/7$:
+\lean{FINAL\_ROOT} is not inhabited for the pinned specification.}
 
 \section{Introduction}
 
@@ -207,7 +219,7 @@ $\mathbb R^3$; \lean{ModeloPNP.modeloPNP} for P vs NP, built on Mathlib's
 \lean{Turing.FinTM2} with Karp reductions; \lean{BSDRefinada.modeloCompleto} for BSD), the
 published bridges stated over the same models, and the Hodge and Yang--Mills data over model
 parameters $H$, $Y$ for which Mathlib does not yet provide the objects (obligations L3, L5).
-\lean{closedMath\_real} (\st{VERIFIED}) derives the target statements from \lean{Lacunas};
+\lean{closedMath\_real} (\st{VERIFIED} at the snapshot; \st{VERIFICATION\_REQUIRED} at \statecommit) derives the target statements from \lean{Lacunas};
 \lean{final\_root\_real\_nonempty\_iff} is Theorem~\ref{thm:exact} for this $S$.
 
 The faithfulness of the genuine models is itself a theorem. For example,
@@ -215,7 +227,7 @@ The faithfulness of the genuine models is itself a theorem. For example,
 \lean{modeloNS} is equivalent to: for every $\nu>0$ and every divergence-free Schwartz field
 $u_0$ on $\mathbb R^3$ there is a global smooth solution with finite energy, which is
 statement (A) of the official problem description \cite{ClayMillennium2006}. Similarly
-\lean{ATK.ModeloPNP.fielL2} (\st{VERIFIED}) identifies the parametric $P\neq NP$ with the
+\lean{ATK.ModeloPNP.fielL2} (\st{VERIFIED} at the snapshot; \st{VERIFICATION\_REQUIRED} at \statecommit) identifies the parametric $P\neq NP$ with the
 statement over Turing machines.
 
 \section{A status discipline without ``null''}\label{sec:states}
@@ -265,7 +277,7 @@ B3 & \lean{EnstrophyBlowupCriterion modeloNS} (Leray \cite{Leray1934}) & \st{VER
 B4 & \lean{CookLevin modeloPNP SAT} \cite{Cook1971,Levin1973} & \st{VERIFIED}: \lean{ObligationsClosed.B4}\\
 B9 & \lean{TeoremaBohrLandau} \cite{BohrLandau1914} & \st{VERIFIED}: \lean{ObligationsClosed.B9}\\
 L1 & \lean{modeloNS} faithful to Clay (A) & \st{VERIFIED}: \lean{LigacaoNS.clayA\_iff}\\
-L2 & \lean{modeloPNP} faithful to $P\ne NP$ & \st{VERIFIED}: \lean{ModeloPNP.fielL2}\\
+L2 & \lean{modeloPNP} faithful to $P\ne NP$ & \st{VERIFIED}: \lean{ModeloPNP.fielL2} (at the snapshot; see the revision box)\\
 B2 & Fermat's Last Theorem & \st{PROOF\_REQUIRED} (partial in the lane model)\\
 B5--B8, B10 & Lefschetz $(1,1)$; Gross--Zagier--Kolyvagin; Osterwalder--Schrader reconstruction; Darmon--Merel; zero-counting growth & \st{PROOF\_REQUIRED} (published, not formalised)\\
 L4 & BSD model faithful & \st{PROOF\_REQUIRED} (rank part in the kernel)\\
@@ -310,7 +322,7 @@ function $\prod_{i}\mathrm{Outcome}(P\,i)$ (\lean{TerminalWitness}).
 (\lean{chain\_transfer}, \lean{refutation\_backwards}, \lean{compose}, \lean{transferOutcome},
 \lean{exclusive}, \lean{transferTerminal}) with no axioms at all.
 
-\begin{proposition}[residual resolution; \st{VERIFICATION\_REQUIRED} at \sha{282228a}]\label{prop:residual}
+\begin{proposition}[residual resolution; \st{VERIFICATION\_REQUIRED} at \statecommit]\label{prop:residual}
 If $P\leftrightarrow C\wedge R$ and $C$ holds, then $P\leftrightarrow R$
 (\lean{residual\_equiv}); hence every $\mathrm{Outcome}(R)$ yields an $\mathrm{Outcome}(P)$
 (\lean{residualResolution}). Outcomes of $P$ and $Q$ yield an outcome of $P\wedge Q$, refuted
@@ -415,7 +427,7 @@ File (blob) & Commit & Record and state\\\midrule
 \file{ATK/ResidualResolution.lean} (\sha{55d9fcb605}) & \sha{0553372} &
   deployment \sha{7c1b5b8f} at \sha{5182e73}, SUCCESS (log 20:30~UTC); four declarations with
   no axioms, \lean{residual\_lower\_bound} with the standard axioms. \st{VERIFIED} for that source;
-  the file changed afterwards (\sha{857377b}), so at \sha{282228a} it is \st{VERIFICATION\_REQUIRED}\\
+  the file changed afterwards (\sha{857377b}), so at \statecommit{} it is \st{VERIFICATION\_REQUIRED}\\
 \file{ATK/FinalRootDirect.lean} (\sha{d83daa076f}), \file{ATK/FinalRootDirectV2.lean}
   (\sha{1f4f2bfa59}) & \sha{ed181b4} &
   deployment \sha{b7aceb49}, standard axioms; unchanged at PR head \sha{be82615}.

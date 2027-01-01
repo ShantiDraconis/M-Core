@@ -68,7 +68,7 @@ Lean core library and can be checked with `lean Veritas_lote003.lean` under Lean
 ## Authorship
 
 The author block is defined once, in `common/mcore-paper.sty` (`\mcoreauthor`, `\mcoreorcid`).
-It currently uses the name and ORCID already listed in `CITATION.cff`.
+Since the revision of 1 January 2027 the printed name is "Tiago FAGLIARI" (the author's choice for scientific documents); the ORCID is the one in `CITATION.cff`, whose structured `family-names`/`given-names` fields keep the form Fagliari, Tiago.
 
 ## Not done
 
@@ -93,7 +93,7 @@ operators and number classes, multidimensional geometry, the seven problems, evi
 reproducibility, human–AI collaboration, research school, Earth–Ocean–Moon, funding) and a
 10-slide executive presentation, generated from the repository and the statement map, with a
 SHA-256 manifest. Each volume separates kernel-checked mathematics, research proposals and
-applications or plans. Author: Tiago Fagliari.
+applications or plans. Author: Tiago FAGLIARI.
 
 ## Correção dos estados e pacotes do Zenodo (27–28/12/2026)
 
@@ -107,3 +107,23 @@ adendo) e a lacuna de NS do livro foram corrigidos à mão. Divergências entre 
 `zenodo/montar_pacotes.py COMMIT SAIDA` monta os dois pacotes de depósito (artigos 01–03; sete
 artigos e livro) a partir de um commit: PDFs, zip das fontes, metadados, LEIA-ME e SHA256SUMS. Não
 envia nada.
+
+## Revisão de 1 de janeiro de 2027 (estados no main `2cc44fd`)
+
+O mapa de enunciados foi recalculado no main `2cc44fd` (`python3 mapa-enunciados/gen_mapa.py`; nada compilado em Lean).
+Os commits de 29/12/2026 (LURNI #456, consumidor das folhas #453, cadeia #443–#449) mudaram arquivos citados depois da
+auditoria de axiomas; 42 unidades que os PDFs imprimiam como `VERIFIED` passaram a `VERIFICATION_REQUIRED`:
+
+- tabelas de rota dos sete artigos e do livro e a seção 2 regeneradas com
+  `make solucoes-tabelas PIN=8a92fc1 MVEI=<clone> STATE_PIN=2cc44fd`; o critério de Leray na seção 2 de NS deixou de
+  ser impresso como `VERIFIED` (estado agora lido do mapa em `gen_secao2.py`);
+- artigo 03: Teoremas 2.1 e 5.1, `riemann_of_uniformLogBound` e a tabela de rotas condicionais marcados como
+  `VERIFICATION_REQUIRED` em `2cc44fd` (`VERIFIED` no snapshot), caixa de revisão e resumo ajustados;
+- artigo 01: `closedMath_real` e L2 (`fielL2`) com o estado de `2cc44fd`, caixa de revisão; Proposição 8.3 aponta para `2cc44fd`;
+- sete artigos: parágrafo de revisão na seção 1 com os arquivos alterados, frases "aceito pelo kernel" datadas na
+  auditoria, e a caixa de estado diz que `CLOSED_FDE`, `VERIFIED_EXTERNAL` e `CLOSED_AXIOM` não são `CLOSED_MATH`;
+- livro: caixa de revisão no prefácio; edição internacional regenerada (pino `2cc44fd`).
+
+Divergências PDF × mapa: 0. Fechamento clássico: 0/7. Autor impresso: "Tiago FAGLIARI". Data de versão de todos os
+documentos e dos pacotes do Zenodo: 2027-01-01; `publication_date` continua A_CONFIRMAR (é a data do envio, decisão do
+autor). `CITATION.cff` não muda: o seu `date-released` (2026-09-24) é o do registro do Figshare já publicado.

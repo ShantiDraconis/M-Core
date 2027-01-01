@@ -152,7 +152,7 @@ of size $2^n/(8n)$. What the approach must supply is such hardness for a functio
 statement there are models in which $\mathrm{P}\neq\mathrm{NP}$ holds and models in which it fails.""",
 'NS': r"""The target is statement (A) of the Clay description, identified with the model by
 \D{ATK.EnunciadosOficiais.ns_iff_clay} and \D{ATK.LigacaoNS.clayA_iff}. The approach controls the
-enstrophy $y(t)$. The blow-up criterion \D{ATK.NSCriterio.criterio} (Leray, field B3, \st{VERIFIED})
+enstrophy $y(t)$. The blow-up criterion \D{ATK.NSCriterio.criterio} (Leray, field B3, NSCRITSTATE)
 reduces global regularity to the a priori enstrophy bound NS.2
 (\D{ATK.Conditional.NavierStokes.EnstrophyAPrioriBound}): the reduction is
 \D{ATK.Conditional.NavierStokes.ns_conditional}, used by the route of the last subsection. For the model inequality
@@ -297,6 +297,10 @@ MW_NOTE = (r'registry state \st{CLOSED_MATH} at commit \texttt{' + SPIN + r'}, a
            if GS_STATE['obrigacoes'].get('MW', {}).get('estado') == 'CLOSED_MATH' else
            'at this commit the registry asks for a new compilation, because files of its import closure changed after the seal')
 IDEA['BSD'] = IDEA['BSD'].replace('MWSTATE', MW_NOTE)
+_nsst = estado_hoje.decl_state(H, 'ATK.NSCriterio.criterio', 'VERIFIED')
+IDEA['NS'] = IDEA['NS'].replace('NSCRITSTATE', r'\st{' + _nsst + '}' + ('' if _nsst == 'VERIFIED' else
+    r'; registry \st{VERIFIED}; at commit \texttt{' + SPIN + r'} ' + estado_hoje.reason(H['decl']['ATK.NSCriterio.criterio'][1], 'en')))
+
 
 for p in SLUG:
     with open(os.path.join(OUT, SLUG[p] + '-sec2-en.tex'), 'w') as f:

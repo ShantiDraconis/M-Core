@@ -5,13 +5,13 @@
 Bohr--Landau, and the status of the conditional routes:\\
 a Lean~4/Mathlib formalisation report}
 \author{\mcoreauthor\\ \small\mcoreorcid}
-\date{Draft of 21 December 2026 \\ \small Source snapshot: \repo{} at commit \basecommit}
+\date{Draft of 21 December 2026, revised \mcorerevdate \\ \small Source snapshot: \repo{} at commit \basecommit; states re-checked at \statecommit}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We report kernel-checked formalisations, in Lean~4 with Mathlib, of classical results around
+We report formalisations, in Lean~4 with Mathlib, checked by the Lean kernel at the source snapshot, of classical results around
 the Riemann hypothesis (RH) and of three ``bridge'' theorems used elsewhere in the M-Core
 project. For the B\'aez-Duarte distance
 $D_N=\inf_{c}\int_0^\infty\bigl(\chi(t)-\sum_{k\le N}c_k\{1/(kt)\}\bigr)^2dt$ we formalise
@@ -24,7 +24,8 @@ Cook--Levin theorem over faithful models, and two fidelity theorems linking thos
 the official problem statements. Every result cited is either unconditional or an equivalence;
 \textbf{none of them proves RH or any other open problem}, and we list the conditional routes
 present in the repository together with their premises, all of which are RH itself, an
-equivalent of it, or a statement stronger than it.
+equivalent of it, or a statement stronger than it. Several of the source files changed after the
+snapshot; at the revision commit the affected statements are recorded as awaiting re-verification.
 \end{abstract}
 
 \statusbox{\textbf{Status of the claims in this paper.} Every theorem marked \st{VERIFIED} appears
@@ -34,6 +35,17 @@ in the repository's kernel audit \file{atk-kernel/audits/auditoria_axiomas.tsv} 
 (commit \sha{8fd79d7}, 2026-12-09); the source files have not changed since the port. These are
 local builds recorded in the repository; independent reproduction from the pinned manifest is
 pending. No build was re-run for this paper.}
+
+\statusbox{\textbf{Revision of \mcorerevdate{} (states at \statecommit).} The claims above refer to the
+blobs of the snapshot \basecommit, listed in Section~\ref{sec:evidence}. After the snapshot, six of the
+cited source files were changed in the main branch: \file{BaezDuarteBridge.lean} (last change
+\sha{d76c8bc}), \file{Conditional/Riemann.lean}, \file{NSCriterio.lean}, \file{CookLevinNP.lean},
+\file{ModeloPNP.lean} (\sha{2aba5c8}) and \file{ForaDaLinha.lean}. At \statecommit{} no axiom print of
+their current content is recorded, so Theorem~\ref{thm:bd}, items (a), (c) and (d) of
+Theorem~\ref{thm:bridges}, \lean{riemann\_of\_uniformLogBound} and the first and third rows of the table
+of Section~\ref{sec:cond} are \st{VERIFICATION\_REQUIRED} there; the change does not refute them.
+\file{NecessidadeRH.lean}, \file{BLProva.lean}, \file{BohrLandau.lean} and \file{LigacaoNS.lean} are
+unchanged, so Theorems~\ref{thm:nec} and~\ref{thm:bl} and item (b) keep the state \st{VERIFIED}.}
 
 \section{Setting}
 
@@ -57,7 +69,7 @@ which is why this check matters. Also $D_0=\|\chi\|^2=1$.
 
 \section{Sufficiency: \texorpdfstring{$D_N\to0\Rightarrow\mathrm{RH}$}{D_N -> 0 implies RH}}
 
-\begin{theorem}[\lean{ATK.BaezDuarteBridge.baezDuarteCriterion}, \st{VERIFIED}]
+\begin{theorem}[\lean{ATK.BaezDuarteBridge.baezDuarteCriterion}, \st{VERIFICATION\_REQUIRED} at \statecommit; \st{VERIFIED} at the snapshot]\label{thm:bd}
 If $D_N\to0$ then \lean{RiemannHypothesis}.
 \end{theorem}
 
@@ -84,7 +96,7 @@ commit \sha{9e27bb5}) follows the standard argument.
 
 \section{Necessity: \texorpdfstring{$\mathrm{RH}\Rightarrow D_N\to0$}{RH implies D_N -> 0}}
 
-\begin{theorem}[\lean{ATK.NecessidadeRH.necessidade}, \lean{rh\_iff\_DN}, \lean{rh\_iff\_iInf\_DN}, \st{VERIFIED}]
+\begin{theorem}[\lean{ATK.NecessidadeRH.necessidade}, \lean{rh\_iff\_DN}, \lean{rh\_iff\_iInf\_DN}, \st{VERIFIED}]\label{thm:nec}
 \lean{RiemannHypothesis} implies $D_N\to0$. Consequently
 \[
 \mathrm{RH}\iff D_N\to0\iff \inf_N D_N=0 .
@@ -122,7 +134,7 @@ application of dominated convergence gives $J(\varepsilon)\to0$ (\lean{tendsto\_
 The equivalence is a reformulation: it moves the difficulty of RH into the statement
 $D_N\to0$ (registry obligation O1m), which is therefore exactly as open as RH. The stronger
 rate $D_N\le K/\log(N+2)$ (obligation O1, \lean{UniformLogBound}) implies RH
-(\lean{riemann\_of\_uniformLogBound}, \st{VERIFIED}); a rate of order $1/\log N$ is the
+(\lean{riemann\_of\_uniformLogBound}, \st{VERIFIED} at the snapshot, \st{VERIFICATION\_REQUIRED} at \statecommit); a rate of order $1/\log N$ is the
 conjectured behaviour, and lower bounds of this order for the related distances are known
 \cite{BBLS2000,Burnol2002}.
 \end{remark}
@@ -136,7 +148,7 @@ This is a single value of $N$, is not a kernel proof, and says nothing about the
 
 \section{Bohr--Landau}
 
-\begin{theorem}[\lean{ATK.BLProva.bohrLandau} = \lean{ObligationsClosed.B9}, \st{VERIFIED}]
+\begin{theorem}[\lean{ATK.BLProva.bohrLandau} = \lean{ObligationsClosed.B9}, \st{VERIFIED}]\label{thm:bl}
 For every $\delta>0$ there is $C$ such that for all $T\ge2$ the number of non-trivial zeros
 $\rho$ with $\operatorname{Re}\rho>\tfrac12+\delta$ and $0<\operatorname{Im}\rho\le T$ is at
 most $CT$.
@@ -157,7 +169,7 @@ single zero off the line.
 These are used as hypotheses elsewhere in the project and are recorded here because they are
 proved.
 
-\begin{theorem}[\st{VERIFIED}]
+\begin{theorem}[\st{VERIFICATION\_REQUIRED} at \statecommit{} for (a), (c), (d); \st{VERIFIED} at the snapshot]\label{thm:bridges}
 \begin{enumerate}[label=(\alph*)]
 \item (B3, \lean{ObligationsClosed.B3} via \lean{NSCriterio.criterio}) In the model
   \lean{LigacaoNS.modeloNS} (divergence-free Schwartz data on $\mathbb R^3$, $\nu>0$): if a datum
@@ -178,11 +190,11 @@ proved.
 None of (a)--(d) bears on the open producers: the Navier--Stokes producer is an a~priori
 enstrophy bound (O3) and the P vs NP producer is $\mathrm{SAT}\notin P$ (O4); both are open.
 
-\section{Conditional routes to RH in the repository}
+\section{Conditional routes to RH in the repository}\label{sec:cond}
 
 A search of the project's repositories for internal routes ending in \lean{RiemannHypothesis}
 finds only implications whose premise is RH, an equivalent of RH, or a statement stronger than
-RH. Representative kernel-checked instances:
+RH. Representative instances, kernel-checked at the snapshot:
 \begin{center}\small
 \begin{tabular}{@{}p{5.3cm}p{4.4cm}p{4.6cm}@{}}\toprule
 Declaration & Premise & Relation to RH\\\midrule
@@ -197,7 +209,7 @@ that does not use RH; no such route exists in the repository at the snapshot. No
 $\neg\mathrm{RH}$. The repository also contains a gate module that imports a third-party
 development; it is outside the scope of this report and nothing here depends on it.
 
-\section{Evidence}
+\section{Evidence}\label{sec:evidence}
 
 \begin{center}\small
 \begin{tabular}{@{}llll@{}}\toprule
@@ -217,7 +229,7 @@ File & Blob & Last change & Audit\\\midrule
 $^{*}$Additive change after the audit (four new declarations; the definitions of $D_N$ and
 the criterion are unchanged); included in the Lean~4.35.0 port.
 All commits in the table are ancestors of the port commit \sha{8fd79d7}, which is an ancestor
-of the snapshot \basecommit; the files have not changed after the commits listed.
+of the snapshot \basecommit; at the snapshot the files had not changed after the commits listed (for later changes see the revision box on the first page).
 Pinned toolchain for the Lean~4.35.0 port: Mathlib revision \sha{56a005855ea17e0b0958f73ec801ae140b0a1679}.
 
 \bibliographystyle{plain}
