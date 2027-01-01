@@ -35,3 +35,11 @@ A Mathlib do pino não tem 1 nem 2. Estimativa: semanas de formalização.
 
 ## Autoauditoria
 1 Não. 2 Não. 3 Não. 4 Não (nenhum `omega`/`hardyZ_eq_re` no ATK antes; a outra frente usa a forma mas não prova a relação). 5 Não.
+
+## Adendo (M-Core #537): tijolo 2, fator χ e ω²χ = 1
+`ATK/RHChiRS20270101.lean` `f675df1f89e863541ec687888689001a6833aa7cfa89af5dc199613eb2bf623d`
+- `chi s = Γℝ(1−s)/Γℝ(s)`; `zeta_eq_chi_mul_reta : ζ(½+it) = χ(½+it)·ζ(½−it)` (da equação funcional da Mathlib).
+- `omega_sq_mul_chi : ω(t)²·χ(½+it) = 1` (χ = e^{−2iθ} sem ramo); `omega_mul_chi_conj : ω·χ = conj ω`.
+- É o passo algébrico que junta as duas somas da equação funcional aproximada em 2·Re(ω Σ n^{−½−it}).
+- Axiomas padrão; leanchecker 0; ATKExtra rc 0; ciclos 0.
+- Falta (análise, não álgebra): a equação funcional aproximada com resto exato e o ponto de sela do resto. O kernel já tem a primeira aproximação ζ(s) = Σ_{n≤N} n^{−s} + N^{1−s}/(s−1) − s∫_N^∞ {u}u^{−s−1}du (`ZetaTruncada.zeta_truncada`, #285), que dá |ζ| ≪ log t, mas não a soma de tamanho √t de Riemann–Siegel.
