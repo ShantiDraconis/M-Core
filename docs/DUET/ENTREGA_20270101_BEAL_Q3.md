@@ -34,3 +34,8 @@ Q3: as quatro pontes como teoremas no kernel (pedem modularidade / curvas de Fre
 
 ## Autoauditoria
 1 Não. 2 Não (as pontes são hipóteses explícitas, nenhuma é Q3). 3 Não. 4 Não (q3_443_de_dm e q3_44q_de_ben são reusados, não repetidos). 5 Não.
+
+## Adendo 01/01 19:30 — fonte de `Ponte344`
+- O PDF da página de H. Cohen (math.u-bordeaux.fr, `numthrybook.pdf`) traz só o sumário dos dois volumes, não o texto.
+- No sumário, 14.6.6 é "The Equation x⁴ − y⁶ = z²". A seção que trata x⁴ − y⁴ = z³ (assinatura (3,4,4)) e x⁴ + y⁴ = z³ é a **14.6.3, "The Equations x⁴ ± y⁴ = z³"**. A citação "Prop. 14.6.6" do survey parece trocada.
+- O enunciado da 14.6.3 não foi lido (texto do livro não disponível de graça). `Ponte344` segue **NÃO_VERIFICADO**. Duas tentativas de fonte (survey, página do autor) sem o enunciado primário: rota trocada; reabre só com o texto do livro.
