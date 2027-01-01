@@ -631,3 +631,4 @@ import ATK.BealQ3CanalDois20261231
 import ATK.BealQ3PonteBEN20261231
 import ATK.BealQ3PonteDarmon20261231
 import ATK.BealQ3Completa20261231
+import ATK.RHTuringJanela20270101
