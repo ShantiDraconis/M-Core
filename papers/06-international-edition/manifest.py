@@ -17,7 +17,7 @@ for stem, title in TITLES.items():
     b = open(f, 'rb').read()
     pages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', f], capture_output=True, text=True).stdout).group(1))
     rows.append({'arquivo': stem + '.pdf', 'titulo': title, 'paginas': pages, 'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()})
-man = {'schema': 'mcore.edicao-internacional.v1', 'autor': 'Tiago Fagliari', 'idioma': 'en', 'commit_fontes': pin,
+man = {'schema': 'mcore.edicao-internacional.v1', 'autor': 'Tiago FAGLIARI', 'idioma': 'en', 'commit_fontes': pin,
        'gerado_por': 'papers/06-international-edition (gen_data.py, *.tex, manifest.py)',
        'nota': 'Edição editorial gerada do repositório; nenhum PDF é certificado de prova. Fechamento clássico 0/7.',
        'total_pdfs': len(rows), 'total_paginas': sum(r['paginas'] for r in rows), 'arquivos': rows}
