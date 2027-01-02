@@ -648,3 +648,4 @@ import ATK.RHEFA20270102
 import ATK.RHGabckeResto20270102
 import ATK.RHMordell20270102
 import ATK.BSDE27Eta20270102
+import ATK.RHMordellExata20270102
