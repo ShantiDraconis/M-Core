@@ -638,3 +638,5 @@ import ATK.RHChiRS20270101
 import ATK.RHIntegralBose20270102
 import ATK.RHHankel20270102
 import ATK.RHHankelInteira20270102
+import ATK.RHHankelGeral20270102
+import ATK.RHZetaResto20270102
